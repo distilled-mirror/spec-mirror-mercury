@@ -1486,7 +1486,7 @@
     },
     "/books/bill/{billId}": {
       "get": {
-        "description": "Returns a single bill, i.e. an accounts payable (AP) record of money the organization owes a vendor, by its ID. The bill is in the same shape as an item of the list endpoint (getBooksBills): its `id`, `referenceNumber` (the bill number), `vendor` (with `id` and `name`; omitted when the bill has no recorded vendor), `effectiveDate` (bill date), `dueDate`, `status`, `displayStatus`, `grossAmount` (total of all lines), `amountRemaining` (still owed after applied payments), `lines` (each with its ledger ID, i.e. general ledger (GL) account, description, and amount), and `paymentApplications` (each a line entry ID and the amount applied). `status` is the stored lifecycle status (`draft`, `open`, `processing`, `paid`, `cancelled`); `displayStatus` is what users see, which also distinguishes `overdue` and `partiallyPaid`. A vendor's `id` is a Books counterparty ID, not a recipient ID. Amounts are in dollars. The ID must be a bill: an unknown id or an invoice returns 404, and an id from another Books instance returns 403. To discover bill IDs, use the list endpoint (getBooksBills).",
+        "description": "Returns a single bill, i.e. an accounts payable (AP) record of money the organization owes a vendor, by its ID. The bill is in the same shape as an item of the list endpoint (getBooksBills): its `id`, `referenceNumber` (the bill number), `vendor` (with `id` and `name`; omitted when the bill has no recorded vendor), `effectiveDate` (bill date), `dueDate`, `status`, `displayStatus`, `grossAmount` (total of all lines), `amountRemaining` (still owed after applied payments), `lines` (each with its ledger ID, i.e. general ledger (GL) account, description, and amount), and `paymentApplications` (each a line entry ID and the amount applied). `status` is the stored lifecycle status (`draft`, `open`, `processing`, `paid`, `cancelled`); `displayStatus` is what users see, which also distinguishes `overdue` and `partiallyPaid`. A vendor's `id` is a Books counterparty ID, not a recipient ID; it matches `counterpartyId` from getBooksVendors. Amounts are in dollars. The ID must be a bill: an unknown id or an invoice returns 404, and an id from another Books instance returns 403. To discover bill IDs, use the list endpoint (getBooksBills).",
         "operationId": "getBooksBill",
         "parameters": [
           {
@@ -1536,7 +1536,7 @@
         "x-business-only": true
       },
       "patch": {
-        "description": "Edits an existing bill, i.e. an accounts payable record, and returns the updated bill. Every field is optional; an omitted field is left unchanged. Editable fields: `vendor` (an existing Books counterparty id — unlike create, a recipient alias is not accepted on edit), `referenceNumber`, `effectiveDate` and `dueDate` (both YYYY-MM-DD), `notes`, and `lineChanges`. `lineChanges` has three optional lists: `create` (new lines, each with a `ledgerId`, `description`, and dollar `amount`), `update` (existing lines by `id`, each field optional), and `delete` (existing line `id`s). As with create, a line amount may be negative, zero-amount lines are ignored, and the lines must total more than zero. The response is the updated bill, in the same shape the create and retrieve endpoints return. Limits: a cancelled bill cannot be edited. A paid bill accepts only changes to existing lines' `ledgerId`. A bill matched to a transaction that is not yet fully paid (partially paid) can still be edited, but its total and each line's amount cannot drop below what has already been paid on it, and a line with payments cannot be deleted (Teal enforces these). A paid or matched bill with accrual schedules cannot be edited. A bill created from Bill Pay may only have its line categories (`ledgerId`) changed; any other change is rejected. Request errors are returned as an HTTP error status and change nothing: the token lacks the scope to update accrual sources, a line ledger is outside the Books instance or read-only, or the vendor counterparty does not belong to this organization. The `id` must be a bill: editing an invoice through this endpoint returns 404, as does an unknown id. To make retries safe, send an `Idempotency-Key` header: a `lineChanges.create` is not naturally idempotent, so without a key a retry after a timeout can append duplicate lines; a replay with the same key and body returns the original result instead (a reused key with a different body is rejected with 422).",
+        "description": "Edits an existing bill, i.e. an accounts payable record, and returns the updated bill. Every field is optional; an omitted field is left unchanged. Editable fields: `vendor` (an existing Books counterparty id, i.e. a `counterpartyId` from getBooksVendors — unlike create, a recipient alias is not accepted on edit), `referenceNumber`, `effectiveDate` and `dueDate` (both YYYY-MM-DD), `notes`, and `lineChanges`. `lineChanges` has three optional lists: `create` (new lines, each with a `ledgerId`, `description`, and dollar `amount`), `update` (existing lines by `id`, each field optional), and `delete` (existing line `id`s). As with create, a line amount may be negative, zero-amount lines are ignored, and the lines must total more than zero. The response is the updated bill, in the same shape the create and retrieve endpoints return. Limits: a cancelled bill cannot be edited. A paid bill accepts only changes to existing lines' `ledgerId`. A bill matched to a transaction that is not yet fully paid (partially paid) can still be edited, but its total and each line's amount cannot drop below what has already been paid on it, and a line with payments cannot be deleted (Teal enforces these). A paid or matched bill with accrual schedules cannot be edited. A bill created from Bill Pay may only have its line categories (`ledgerId`) changed; any other change is rejected. Request errors are returned as an HTTP error status and change nothing: the token lacks the scope to update accrual sources, a line ledger is outside the Books instance or read-only, or the vendor counterparty does not belong to this organization. The `id` must be a bill: editing an invoice through this endpoint returns 404, as does an unknown id. To make retries safe, send an `Idempotency-Key` header: a `lineChanges.create` is not naturally idempotent, so without a key a retry after a timeout can append duplicate lines; a replay with the same key and body returns the original result instead (a reused key with a different body is rejected with 422).",
         "operationId": "updateBooksBill",
         "parameters": [
           {
@@ -1605,7 +1605,7 @@
     },
     "/books/bills": {
       "get": {
-        "description": "Returns one page of a Books instance's bills: accounts payable (AP), money the organization owes vendors. Each item has its `id`, `referenceNumber` (the bill number), `vendor` (the vendor the bill is owed to, with its `id` and `name`; omitted when the bill has no recorded vendor), `effectiveDate` (bill date), `dueDate`, `status`, `displayStatus`, `grossAmount` (total of all lines), `amountRemaining` (still owed after applied payments), `lines` (each with its ledger ID, i.e. general ledger (GL) account, description, and amount), and `paymentApplications` (each a line entry ID, such as a bank transaction's line, and the amount of it applied). `status` is the stored lifecycle status (`draft`, `open`, `processing`, `paid`, `cancelled`); `displayStatus` is what users see, which also distinguishes `overdue` (open and past due) and `partiallyPaid` (open with some payment applied). A vendor's `id` is a Books counterparty ID, which is not a recipient ID. Amounts are in dollars. Each response is one page of at most `limit` items (default 100, at most 1000). To see every match, pass `nextPageToken` back as pageToken with the same other parameters, and repeat until a response has no `nextPageToken`. To read specific bills by ID, pass their IDs as `ids`. To discover ledger IDs, use getBooksLedgers.",
+        "description": "Returns one page of a Books instance's bills: accounts payable (AP), money the organization owes vendors. Each item has its `id`, `referenceNumber` (the bill number), `vendor` (the vendor the bill is owed to, with its `id` and `name`; omitted when the bill has no recorded vendor), `effectiveDate` (bill date), `dueDate`, `status`, `displayStatus`, `grossAmount` (total of all lines), `amountRemaining` (still owed after applied payments), `lines` (each with its ledger ID, i.e. general ledger (GL) account, description, and amount), and `paymentApplications` (each a line entry ID, such as a bank transaction's line, and the amount of it applied). `status` is the stored lifecycle status (`draft`, `open`, `processing`, `paid`, `cancelled`); `displayStatus` is what users see, which also distinguishes `overdue` (open and past due) and `partiallyPaid` (open with some payment applied). A vendor's `id` is a Books counterparty ID, which is not a recipient ID; it matches `counterpartyId` from getBooksVendors. Amounts are in dollars. Each response is one page of at most `limit` items (default 100, at most 1000). To see every match, pass `nextPageToken` back as pageToken with the same other parameters, and repeat until a response has no `nextPageToken`. To read specific bills by ID, pass their IDs as `ids`. To discover ledger IDs, use getBooksLedgers.",
         "operationId": "getBooksBills",
         "parameters": [
           {
@@ -1874,7 +1874,7 @@
         "x-business-only": true
       },
       "post": {
-        "description": "Creates a single bill, i.e. an accounts payable record of money the organization owes a vendor, which books the matching journal entries. The bill needs a `vendor` — a tagged object `{\"tag\": ..., \"contents\": ...}` naming either an existing Books counterparty (`{\"tag\": \"counterpartyId\", \"contents\": ...}`) or a banking recipient (`{\"tag\": \"recipientId\", \"contents\": ...}`, resolved to its linked counterparty) — an `effectiveDate` (the bill date) and `dueDate` (both YYYY-MM-DD), and at least one line in `lines`. Each line needs a `ledgerId` (the expense ledger to book it against, from getBooksLedgers), a `description`, and an `amount` in dollars; a line amount may be negative (e.g. a discount); zero-amount lines are ignored, at least one line must be non-zero, and the lines must total more than zero. `referenceNumber` (e.g. the vendor's bill number) and `notes` are optional. The response is the created bill: its `id`, `vendor` (always a counterparty id), `status`, amounts (`grossAmount`, `amountPaid`, `amountOutstanding`), `lines`, and generated `journalEntryIds`. To make retries safe, send an `Idempotency-Key` header: a replay with the same key and body returns the original bill rather than creating a duplicate (a reused key with a different body is rejected). Without one, a retry after a timeout can create a second bill. If a request fails with a server error (HTTP 5xx), the bill may already have been created, so a retry with the same key returns 409 (the original attempt is treated as still in progress); check whether the bill exists rather than retrying with a new key, which could create a duplicate. Request errors are returned as an HTTP error status and create nothing: the token lacks the scope to create accrual sources, a line ledger is outside the Books instance or read-only, the vendor counterparty or recipient does not belong to this organization, or the lines fail Teal's validation.",
+        "description": "Creates a single bill, i.e. an accounts payable record of money the organization owes a vendor, which books the matching journal entries. The bill needs a `vendor` — a tagged object `{\"tag\": ..., \"contents\": ...}` naming either an existing Books counterparty (`{\"tag\": \"counterpartyId\", \"contents\": ...}`) or an active banking recipient (`{\"tag\": \"recipientId\", \"contents\": ...}`, resolved to its linked counterparty, which is created on first use) — an `effectiveDate` (the bill date) and `dueDate` (both YYYY-MM-DD), and at least one line in `lines`. Each line needs a `ledgerId` (the expense ledger to book it against, from getBooksLedgers), a `description`, and an `amount` in dollars; a line amount may be negative (e.g. a discount); zero-amount lines are ignored, at least one line must be non-zero, and the lines must total more than zero. `referenceNumber` (e.g. the vendor's bill number) and `notes` are optional. To find vendor IDs, use getBooksVendors: pass a vendor's `counterpartyId` when it has one, and otherwise its `recipientId`. A `recipientId` is the Books recipient ID from getBooksVendors (or the `vendorId` in the URL of the vendor's page in Books), not the `id` from getRecipients, which is rejected with `Recipient not found`. The response is the created bill: its `id`, `vendor` (always a counterparty id), `status`, amounts (`grossAmount`, `amountPaid`, `amountOutstanding`), `lines`, and generated `journalEntryIds`. To make retries safe, send an `Idempotency-Key` header: a replay with the same key and body returns the original bill rather than creating a duplicate (a reused key with a different body is rejected). Without one, a retry after a timeout can create a second bill. If a request fails with a server error (HTTP 5xx), the bill may already have been created, so a retry with the same key returns 409 (the original attempt is treated as still in progress); check whether the bill exists rather than retrying with a new key, which could create a duplicate. Request errors are returned as an HTTP error status and create nothing: the token lacks the scope to create accrual sources, a line ledger is outside the Books instance or read-only, the vendor counterparty or recipient does not belong to this organization, or the lines fail Teal's validation.",
         "operationId": "createBooksBill",
         "parameters": [
           {
@@ -4925,6 +4925,65 @@
         "x-business-only": true
       }
     },
+    "/books/vendors": {
+      "get": {
+        "description": "Lists the vendors of a Books instance, i.e. a party bills (accounts payable) are owed to, with the IDs it goes by. Use it to find the vendor to pass to createBooksBill. A Books vendor is a banking recipient of the organization; the first time it is used in Books, such as on a bill, it is linked to a Books counterparty. Each vendor has `name` (the recipient's name, also the vendor `name` bills show), `recipientId`, and `counterpartyId`. `recipientId` is the Books recipient ID, which is also the `vendorId` in the URL of the vendor's page in Books. The `id` from getRecipients is not a Books recipient ID: createBooksBill rejects it with `Recipient not found`. `counterpartyId` is the Books counterparty ID, which is also the vendor's `id` on bills (getBooksBills, getBooksBill, createBooksBill, updateBooksBill); it is omitted until the recipient is first used in Books. For createBooksBill's `vendor`, pass `{\"tag\": \"counterpartyId\", \"contents\": <counterpartyId>}` when `counterpartyId` is set, and otherwise `{\"tag\": \"recipientId\", \"contents\": <recipientId>}`, which links the recipient to a new counterparty. updateBooksBill accepts only a `counterpartyId`. The list includes active recipients, and deleted recipients that still have a Books counterparty; for those, only `counterpartyId` works, because createBooksBill accepts a `recipientId` only for an active recipient. Vendors deleted in Books are not listed. Vendors are sorted by `name`, ignoring case. Each response is one page of at most `limit` vendors (default 100, at most 1000). To see every vendor, pass `nextPageToken` back as pageToken with the same other parameters, and repeat until a response has no `nextPageToken`. Vendors can't be created through this API.",
+        "operationId": "getBooksVendors",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "booksId",
+            "required": false,
+            "schema": {
+              "description": "The Books instance to act on. Must be the token organization's own instance, which it defaults to.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageToken",
+            "required": false,
+            "schema": {
+              "description": "token for pagination",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "description": "The maximum number of vendors to return per page, from 1 to 1000. Defaults to 100.",
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetBooksAPIVendorsResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `limit` or `pageToken` or `booksId`"
+          }
+        },
+        "summary": "List vendors with their IDs",
+        "tags": [
+          "Books"
+        ],
+        "x-business-only": true
+      }
+    },
     "/cards": {
       "get": {
         "description": "Retrieve a paginated list of cards.",
@@ -7936,7 +7995,7 @@
     },
     "/spend/reimbursements/{reimbursementId}/approve": {
       "post": {
-        "description": "Approve a submitted reimbursement. The token's user needs the \"Reimbursement approval and submission\" or \"Policy management and approval\" permission, and access to the organization's reimbursement account. The token needs the `reimbursements:manage` scope or Read and Write access. Self-approval works only when the organization allows it or has only one admin.\n\nApproved reimbursements pay out in a batch each weekday at 1:49 PM Eastern. A payout waits for a later batch when the reimbursement account can't cover it or the submitter has no verified payout account.\n\nThe body is optional. Send `{\"requireApproval\": true}` to get an approval request instead of approving. A call from an MCP client always gets one. The response is 202 with the approval request, including a `dashboardLink`, and the reimbursement is approved only after a person confirms it in Mercury.",
+        "description": "Approve a submitted reimbursement. Denied, canceled, and paid-outside-Mercury reimbursements can’t be approved. The token’s user needs the “Reimbursement approval and submission” or “Policy management and approval” permission, and access to the organization’s reimbursement account. The token needs the `reimbursements:manage` scope or Read and Write access. Self-approval works only when the organization allows it or has only one admin.\n\nApproved reimbursements pay out in a batch each weekday at 1:49 PM Eastern. A payout waits for a later batch when the reimbursement account can’t cover it or the submitter has no verified payout account.\n\nThe body is optional. Send `{\"requireApproval\": true}` to get an approval request instead of approving. A call from an MCP client always gets one. The response is 202 with the approval request, including a `dashboardLink`, and the reimbursement is approved only after a person confirms it in Mercury.",
         "operationId": "approveReimbursement",
         "parameters": [
           {
@@ -7997,7 +8056,7 @@
     },
     "/spend/reimbursements/{reimbursementId}/cancel": {
       "post": {
-        "description": "Cancel a reimbursement that is still in review.",
+        "description": "Cancel a reimbursement. The submitter can cancel it while it’s in review, or after approval until its payout starts. Denied reimbursements, reimbursements marked paid outside Mercury, and reimbursements whose payout failed and can’t be retried can’t be canceled.",
         "operationId": "cancelReimbursement",
         "parameters": [
           {
@@ -8090,7 +8149,7 @@
     },
     "/spend/reimbursements/{reimbursementId}/mark-paid": {
       "post": {
-        "description": "Record that the submitter was paid outside Mercury, for example by check or payroll. Mercury won’t pay the reimbursement, and its payment status reads as paidOutsideMercury. Denied or canceled reimbursements, and ones with a Mercury payment in progress or completed, can’t be marked. The optional note is recorded as a reviewer comment. Approving or denying the reimbursement afterwards undoes the mark.",
+        "description": "Record that the submitter was paid outside Mercury, for example by check or payroll. Mercury won’t pay the reimbursement, and its payment status reads as paidOutsideMercury. Denied or canceled reimbursements, and ones with a Mercury payment in progress or completed, can’t be marked. The optional note is recorded as a reviewer comment. Use the unmark-paid endpoint to undo the mark and return the reimbursement to pending review.",
         "operationId": "markReimbursementPaid",
         "parameters": [
           {
@@ -8133,6 +8192,48 @@
           }
         },
         "summary": "Mark a reimbursement as paid outside Mercury",
+        "tags": [
+          "Reimbursements"
+        ],
+        "x-business-only": true
+      }
+    },
+    "/spend/reimbursements/{reimbursementId}/unmark-paid": {
+      "post": {
+        "description": "Undo a paid-outside-Mercury mark and return the reimbursement to pending review. The token’s user needs the “Reimbursement approval and submission” or “Policy management and approval” permission, and the token needs the `reimbursements:manage` scope or Read and Write access. Access to the organization’s reimbursement account isn’t required. Self-unmarking works only when the organization allows self-approval or has only one admin. Reimbursements that aren’t marked paid outside Mercury can’t be unmarked.",
+        "operationId": "unmarkReimbursementPaid",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "reimbursementId",
+            "required": true,
+            "schema": {
+              "description": "ID for the expense",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `Idempotency-Key`"
+          },
+          "404": {
+            "description": "`reimbursementId` not found"
+          }
+        },
+        "summary": "Unmark a reimbursement as paid outside Mercury",
         "tags": [
           "Reimbursements"
         ],
@@ -16424,6 +16525,41 @@
         },
         "type": "object"
       },
+      "BooksAPIVendor": {
+        "description": " A Books vendor: a banking recipient of the organization, with every ID it\n goes by. A recipient is linked to a Books counterparty the first time it is\n used in Books, such as on a bill.",
+        "properties": {
+          "counterpartyId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BooksCounterpartyId"
+              },
+              {
+                "description": " The vendor's Books counterparty ID, which is also the vendor's `id` on bills (`vendor.id`). Pass it to createBooksBill as `{\"tag\": \"counterpartyId\", \"contents\": ...}`, and to updateBooksBill as `vendor`. Omitted until the recipient is first used in Books."
+              }
+            ],
+            "nullable": true
+          },
+          "name": {
+            "description": " The vendor's name: the recipient's name, which is also the `vendor.name` bills show.",
+            "type": "string"
+          },
+          "recipientId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecipientId"
+              },
+              {
+                "description": " The vendor's Books recipient ID, which is also the `vendorId` in the URL of the vendor's page in Books. Pass it to createBooksBill as `{\"tag\": \"recipientId\", \"contents\": ...}` when `counterpartyId` is absent. The `id` from getRecipients is a different ID and is rejected."
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "recipientId"
+        ],
+        "type": "object"
+      },
       "BooksAccrualSourceBaseResponse": {
         "description": " An accrual source is a record of a financial transaction that has been recorded (e.g. invoice or bill)\n It used to generate journal entries in books and tracking payments against it.",
         "properties": {
@@ -18794,7 +18930,7 @@
                 "$ref": "#/components/schemas/CreateBooksAPIBillVendor"
               },
               {
-                "description": " The vendor the bill is owed to."
+                "description": " The vendor the bill is owed to. To find vendor IDs, use getBooksVendors: pass its `counterpartyId` when set, and otherwise its `recipientId`, the Books recipient ID (not the `id` from getRecipients)."
               }
             ]
           }
@@ -20624,6 +20760,27 @@
         ],
         "type": "object"
       },
+      "GetBooksAPIVendorsResponse": {
+        "description": " One page of a Books instance's vendors.",
+        "properties": {
+          "nextPageToken": {
+            "description": " Present when more vendors remain: pass it as `pageToken`, with the same other parameters, to fetch the next page. Omitted on the last page.",
+            "nullable": true,
+            "type": "string"
+          },
+          "vendors": {
+            "description": " The Books instance's vendors on this page, sorted by name, ignoring case.",
+            "items": {
+              "$ref": "#/components/schemas/BooksAPIVendor"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "vendors"
+        ],
+        "type": "object"
+      },
       "GlAllocation": {
         "description": " A GL code allocation on a transaction — a GL code name paired with the amount\n allocated to it. When a transaction is fully categorized, the amounts across all\n allocations sum to the transaction total.",
         "properties": {
@@ -20725,6 +20882,19 @@
         ],
         "type": "object"
       },
+      "InternationalWireArgentinaSpecificData": {
+        "description": " Extra data for Argentine recipients of international wires.\n Column requires it for ARS transfers to banks in Argentina.",
+        "properties": {
+          "legalId": {
+            "description": " The 11-digit CUIL of an individual recipient, or CUIT of a business recipient.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "legalId"
+        ],
+        "type": "object"
+      },
       "InternationalWireAustraliaSpecificData": {
         "properties": {
           "bsbCode": {
@@ -20803,6 +20973,17 @@
       },
       "InternationalWireCountrySpecificData": {
         "properties": {
+          "argentina": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InternationalWireArgentinaSpecificData"
+              },
+              {
+                "description": " The recipient's legal ID, which Column requires for ARS wires to Argentine banks."
+              }
+            ],
+            "nullable": true
+          },
           "australia": {
             "allOf": [
               {
@@ -20863,6 +21044,17 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/InternationalWireIndiaSpecificData"
+              }
+            ],
+            "nullable": true
+          },
+          "indonesia": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InternationalWireIndonesiaSpecificData"
+              },
+              {
+                "description": " The recipient bank's bank and branch code, which Column requires for IDR wires to Indonesian banks."
               }
             ],
             "nullable": true
@@ -20964,6 +21156,19 @@
         },
         "required": [
           "ifscCode"
+        ],
+        "type": "object"
+      },
+      "InternationalWireIndonesiaSpecificData": {
+        "description": " Extra data for Indonesian recipients of international wires.\n Column requires it for IDR transfers to banks in Indonesia.",
+        "properties": {
+          "bankCode": {
+            "description": " The recipient bank's 3-digit bank code followed by its 4-digit branch code.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bankCode"
         ],
         "type": "object"
       },
@@ -23356,7 +23561,14 @@
           "realtimePayment",
           "outgoingRealTimePayment",
           "balanceHold",
-          "linkedMercuryAccountTransfer"
+          "linkedMercuryAccountTransfer",
+          "loanDisbursement",
+          "loanAdvanceFee",
+          "loanInterest",
+          "loanPayment",
+          "loanAdjustment",
+          "loanFunding",
+          "loanRepayment"
         ],
         "type": "string"
       },

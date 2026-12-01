@@ -363,6 +363,19 @@ Retrieve a paginated list of transactions for a specific account. Supports filte
       "ISO3166Alpha2": {
         "type": "string"
       },
+      "InternationalWireArgentinaSpecificData": {
+        "description": " Extra data for Argentine recipients of international wires.\n Column requires it for ARS transfers to banks in Argentina.",
+        "properties": {
+          "legalId": {
+            "description": " The 11-digit CUIL of an individual recipient, or CUIT of a business recipient.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "legalId"
+        ],
+        "type": "object"
+      },
       "InternationalWireAustraliaSpecificData": {
         "properties": {
           "bsbCode": {
@@ -441,6 +454,17 @@ Retrieve a paginated list of transactions for a specific account. Supports filte
       },
       "InternationalWireCountrySpecificData": {
         "properties": {
+          "argentina": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InternationalWireArgentinaSpecificData"
+              },
+              {
+                "description": " The recipient's legal ID, which Column requires for ARS wires to Argentine banks."
+              }
+            ],
+            "nullable": true
+          },
           "australia": {
             "allOf": [
               {
@@ -501,6 +525,17 @@ Retrieve a paginated list of transactions for a specific account. Supports filte
             "allOf": [
               {
                 "$ref": "#/components/schemas/InternationalWireIndiaSpecificData"
+              }
+            ],
+            "nullable": true
+          },
+          "indonesia": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InternationalWireIndonesiaSpecificData"
+              },
+              {
+                "description": " The recipient bank's bank and branch code, which Column requires for IDR wires to Indonesian banks."
               }
             ],
             "nullable": true
@@ -602,6 +637,19 @@ Retrieve a paginated list of transactions for a specific account. Supports filte
         },
         "required": [
           "ifscCode"
+        ],
+        "type": "object"
+      },
+      "InternationalWireIndonesiaSpecificData": {
+        "description": " Extra data for Indonesian recipients of international wires.\n Column requires it for IDR transfers to banks in Indonesia.",
+        "properties": {
+          "bankCode": {
+            "description": " The recipient bank's 3-digit bank code followed by its 4-digit branch code.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bankCode"
         ],
         "type": "object"
       },

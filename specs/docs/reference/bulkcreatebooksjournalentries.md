@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-14T01:57:49.000Z
+updatedAt: 2026-11-30T22:35:44.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -2053,7 +2053,14 @@ Creates one or more journal entries in a Books instance and returns them. Each j
           "realtimePayment",
           "outgoingRealTimePayment",
           "balanceHold",
-          "linkedMercuryAccountTransfer"
+          "linkedMercuryAccountTransfer",
+          "loanDisbursement",
+          "loanAdvanceFee",
+          "loanInterest",
+          "loanPayment",
+          "loanAdjustment",
+          "loanFunding",
+          "loanRepayment"
         ],
         "type": "string"
       },

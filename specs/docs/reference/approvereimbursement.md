@@ -1,14 +1,14 @@
 ---
-updatedAt: 2026-11-13T19:31:44.000Z
+updatedAt: 2026-12-01T00:22:48.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # Approve a reimbursement
 
-Approve a submitted reimbursement. The token's user needs the "Reimbursement approval and submission" or "Policy management and approval" permission, and access to the organization's reimbursement account. The token needs the `reimbursements:manage` scope or Read and Write access. Self-approval works only when the organization allows it or has only one admin.
+Approve a submitted reimbursement. Denied, canceled, and paid-outside-Mercury reimbursements can’t be approved. The token’s user needs the “Reimbursement approval and submission” or “Policy management and approval” permission, and access to the organization’s reimbursement account. The token needs the `reimbursements:manage` scope or Read and Write access. Self-approval works only when the organization allows it or has only one admin.
 
-Approved reimbursements pay out in a batch each weekday at 1:49 PM Eastern. A payout waits for a later batch when the reimbursement account can't cover it or the submitter has no verified payout account.
+Approved reimbursements pay out in a batch each weekday at 1:49 PM Eastern. A payout waits for a later batch when the reimbursement account can’t cover it or the submitter has no verified payout account.
 
 The body is optional. Send `{"requireApproval": true}` to get an approval request instead of approving. A call from an MCP client always gets one. The response is 202 with the approval request, including a `dashboardLink`, and the reimbursement is approved only after a person confirms it in Mercury.
 
@@ -248,7 +248,7 @@ The body is optional. Send `{"requireApproval": true}` to get an approval reques
   "paths": {
     "/spend/reimbursements/{reimbursementId}/approve": {
       "post": {
-        "description": "Approve a submitted reimbursement. The token's user needs the \"Reimbursement approval and submission\" or \"Policy management and approval\" permission, and access to the organization's reimbursement account. The token needs the `reimbursements:manage` scope or Read and Write access. Self-approval works only when the organization allows it or has only one admin.\n\nApproved reimbursements pay out in a batch each weekday at 1:49 PM Eastern. A payout waits for a later batch when the reimbursement account can't cover it or the submitter has no verified payout account.\n\nThe body is optional. Send `{\"requireApproval\": true}` to get an approval request instead of approving. A call from an MCP client always gets one. The response is 202 with the approval request, including a `dashboardLink`, and the reimbursement is approved only after a person confirms it in Mercury.",
+        "description": "Approve a submitted reimbursement. Denied, canceled, and paid-outside-Mercury reimbursements can’t be approved. The token’s user needs the “Reimbursement approval and submission” or “Policy management and approval” permission, and access to the organization’s reimbursement account. The token needs the `reimbursements:manage` scope or Read and Write access. Self-approval works only when the organization allows it or has only one admin.\n\nApproved reimbursements pay out in a batch each weekday at 1:49 PM Eastern. A payout waits for a later batch when the reimbursement account can’t cover it or the submitter has no verified payout account.\n\nThe body is optional. Send `{\"requireApproval\": true}` to get an approval request instead of approving. A call from an MCP client always gets one. The response is 202 with the approval request, including a `dashboardLink`, and the reimbursement is approved only after a person confirms it in Mercury.",
         "operationId": "approveReimbursement",
         "parameters": [
           {

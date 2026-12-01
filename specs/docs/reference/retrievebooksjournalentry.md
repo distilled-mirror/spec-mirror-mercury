@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-14T01:57:49.000Z
+updatedAt: 2026-11-30T22:35:44.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -1969,7 +1969,14 @@ Returns a single journal entry of a Books instance by its journal entry ID. A jo
           "realtimePayment",
           "outgoingRealTimePayment",
           "balanceHold",
-          "linkedMercuryAccountTransfer"
+          "linkedMercuryAccountTransfer",
+          "loanDisbursement",
+          "loanAdvanceFee",
+          "loanInterest",
+          "loanPayment",
+          "loanAdjustment",
+          "loanFunding",
+          "loanRepayment"
         ],
         "type": "string"
       },

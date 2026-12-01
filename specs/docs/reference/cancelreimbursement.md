@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-11-13T19:31:44.000Z
+updatedAt: 2026-12-01T00:22:48.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # Cancel a reimbursement
 
-Cancel a reimbursement that is still in review.
+Cancel a reimbursement. The submitter can cancel it while it’s in review, or after approval until its payout starts. Denied reimbursements, reimbursements marked paid outside Mercury, and reimbursements whose payout failed and can’t be retried can’t be canceled.
 
 # OpenAPI definition
 
@@ -30,7 +30,7 @@ Cancel a reimbursement that is still in review.
   "paths": {
     "/spend/reimbursements/{reimbursementId}/cancel": {
       "post": {
-        "description": "Cancel a reimbursement that is still in review.",
+        "description": "Cancel a reimbursement. The submitter can cancel it while it’s in review, or after approval until its payout starts. Denied reimbursements, reimbursements marked paid outside Mercury, and reimbursements whose payout failed and can’t be retried can’t be canceled.",
         "operationId": "cancelReimbursement",
         "parameters": [
           {

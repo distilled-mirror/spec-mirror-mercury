@@ -1,6 +1,6 @@
 {
   "source": "https://docs.mercury.com/llms.txt",
-  "count": 184,
+  "count": 186,
   "pages": [
     {
       "page": "https://docs.mercury.com/changelog/account-balance-events-via-webhooksevents-endpoints-now-available",
@@ -533,6 +533,11 @@
       "file": "reference/getbookstransactions.md"
     },
     {
+      "page": "https://docs.mercury.com/reference/getbooksvendors",
+      "markdown": "https://docs.mercury.com/reference/getbooksvendors.md",
+      "file": "reference/getbooksvendors.md"
+    },
+    {
       "page": "https://docs.mercury.com/reference/getbudget",
       "markdown": "https://docs.mercury.com/reference/getbudget.md",
       "file": "reference/getbudget.md"
@@ -841,6 +846,11 @@
       "page": "https://docs.mercury.com/reference/unfreezecard",
       "markdown": "https://docs.mercury.com/reference/unfreezecard.md",
       "file": "reference/unfreezecard.md"
+    },
+    {
+      "page": "https://docs.mercury.com/reference/unmarkreimbursementpaid",
+      "markdown": "https://docs.mercury.com/reference/unmarkreimbursementpaid.md",
+      "file": "reference/unmarkreimbursementpaid.md"
     },
     {
       "page": "https://docs.mercury.com/reference/updatebooksbill",

@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-11-13T19:31:44.000Z
+updatedAt: 2026-12-01T00:22:48.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # Mark a reimbursement as paid outside Mercury
 
-Record that the submitter was paid outside Mercury, for example by check or payroll. Mercury won’t pay the reimbursement, and its payment status reads as paidOutsideMercury. Denied or canceled reimbursements, and ones with a Mercury payment in progress or completed, can’t be marked. The optional note is recorded as a reviewer comment. Approving or denying the reimbursement afterwards undoes the mark.
+Record that the submitter was paid outside Mercury, for example by check or payroll. Mercury won’t pay the reimbursement, and its payment status reads as paidOutsideMercury. Denied or canceled reimbursements, and ones with a Mercury payment in progress or completed, can’t be marked. The optional note is recorded as a reviewer comment. Use the unmark-paid endpoint to undo the mark and return the reimbursement to pending review.
 
 # OpenAPI definition
 
@@ -45,7 +45,7 @@ Record that the submitter was paid outside Mercury, for example by check or payr
   "paths": {
     "/spend/reimbursements/{reimbursementId}/mark-paid": {
       "post": {
-        "description": "Record that the submitter was paid outside Mercury, for example by check or payroll. Mercury won’t pay the reimbursement, and its payment status reads as paidOutsideMercury. Denied or canceled reimbursements, and ones with a Mercury payment in progress or completed, can’t be marked. The optional note is recorded as a reviewer comment. Approving or denying the reimbursement afterwards undoes the mark.",
+        "description": "Record that the submitter was paid outside Mercury, for example by check or payroll. Mercury won’t pay the reimbursement, and its payment status reads as paidOutsideMercury. Denied or canceled reimbursements, and ones with a Mercury payment in progress or completed, can’t be marked. The optional note is recorded as a reviewer comment. Use the unmark-paid endpoint to undo the mark and return the reimbursement to pending review.",
         "operationId": "markReimbursementPaid",
         "parameters": [
           {
