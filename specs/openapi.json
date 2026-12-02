@@ -111,6 +111,10 @@
       "name": "Statements"
     },
     {
+      "description": "View the tasks that need action in Mercury",
+      "name": "Tasks"
+    },
+    {
       "description": "Manage transactions",
       "name": "Transactions"
     },
@@ -2679,7 +2683,7 @@
             "name": "expand",
             "required": false,
             "schema": {
-              "description": "Comma-separated list of expandable paths.",
+              "description": "Comma-separated list of expandable paths.  `lineEntriesLinePaymentApplications` is deprecated: it is still accepted and expands `lineEntries`, but no line-level payment applications.",
               "enum": [
                 "lineEntries",
                 "lineEntriesTransactions",
@@ -2919,7 +2923,7 @@
             "name": "expand",
             "required": false,
             "schema": {
-              "description": "Comma-separated list of expandable paths.",
+              "description": "Comma-separated list of expandable paths.  `lineEntriesLinePaymentApplications` is deprecated: it is still accepted and expands `lineEntries`, but no line-level payment applications.",
               "enum": [
                 "lineEntries",
                 "lineEntriesTransactions",
@@ -3041,7 +3045,7 @@
             "name": "expand",
             "required": false,
             "schema": {
-              "description": "Comma-separated list of expandable paths.",
+              "description": "Comma-separated list of expandable paths.  `lineEntriesLinePaymentApplications` is deprecated: it is still accepted and expands `lineEntries`, but no line-level payment applications.",
               "enum": [
                 "lineEntries",
                 "lineEntriesTransactions",
@@ -8281,6 +8285,149 @@
         "summary": "Download account statement PDF",
         "tags": [
           "Statements"
+        ]
+      }
+    },
+    "/tasks": {
+      "get": {
+        "description": "Retrieve a paginated list of tasks for the user who created the API token. Returns active tasks, newest first, by default. Supports filtering by status and category.",
+        "operationId": "listTasks",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": [
+                "active",
+                "completed"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "items": {
+                "description": "Open-ended task category. Current values include approvals, people, transactions, spending, verification, accounting, access, and account. Clients must accept new values.",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "description": "Maximum number of results to return. Allowed range: 1 to 100. Defaults to 50",
+              "format": "int64",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "default": "desc",
+              "description": "Sort order. Can be 'asc' or 'desc'. Defaults to 'desc'",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "start_at",
+            "required": false,
+            "schema": {
+              "description": "The ID of the task to start the page at (inclusive). Cannot be combined with start_after or end_before.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "start_after",
+            "required": false,
+            "schema": {
+              "description": "The ID of the task to start the page after (exclusive). When provided, results will begin with the task immediately following this ID. Use this for standard forward pagination to get the next page of results. Cannot be combined with end_before.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "end_before",
+            "required": false,
+            "schema": {
+              "description": "The ID of the task to end the page before (exclusive). When provided, results will end just before this ID and work backwards. Use this for reverse pagination or to retrieve previous pages. Cannot be combined with start_after.",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TasksResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `end_before` or `start_after` or `start_at` or `order` or `limit` or `category` or `status`"
+          }
+        },
+        "summary": "List tasks",
+        "tags": [
+          "Tasks"
+        ]
+      }
+    },
+    "/tasks/{taskId}": {
+      "get": {
+        "description": "Retrieve an active task by its ID. Returns 404 if the task is completed or is not visible to the user who created the API token.",
+        "operationId": "getTask",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "description": "`taskId` not found"
+          }
+        },
+        "summary": "Get an active task",
+        "tags": [
+          "Tasks"
         ]
       }
     },
@@ -17602,7 +17749,7 @@
             "type": "array"
           },
           "paymentApplications": {
-            "description": " Payments applied using the Line Entry — source-level (bill/invoice/closing\n adjustment) and line-level (payroll), tagged on `type`. Contains only the\n kinds that were expanded: request both `lineEntriesPaymentApplications` and\n `lineEntriesLinePaymentApplications` for the full set.",
+            "description": " Expandable. Payments applied using the Line Entry, to a bill, invoice or\n payroll run, or as a closing adjustment, each tagged `type: paymentApplication`.",
             "items": {
               "$ref": "#/components/schemas/BooksLineEntryPaymentApplication"
             },
@@ -17662,113 +17809,8 @@
         ],
         "type": "object"
       },
-      "BooksLineEntryLinePaymentApplication": {
-        "description": " Line-level (payroll) payment application. The @paymentApplicationLine@\n variant of 'BooksLineEntryPaymentApplication'.",
-        "properties": {
-          "accrualSource": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/BooksLineEntryLinePaymentApplicationAccrualSource"
-              },
-              {
-                "description": " The payroll accrual source (run + pay period) of this payment application"
-              }
-            ]
-          },
-          "linePaymentApplicationId": {
-            "description": " The ID of the line-level payment application",
-            "example": "7JRNsKwy2Lw66caxVU7WGC",
-            "format": "base58 (max length 22)",
-            "type": "string"
-          },
-          "matchedAmount": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Dollar"
-              },
-              {
-                "description": " What amount of the line entry is applied as a payment to the payroll line"
-              }
-            ]
-          },
-          "sourceType": {
-            "description": " The source type of the payment application",
-            "enum": [
-              "bankTransaction",
-              "customerCredit",
-              "manual"
-            ],
-            "type": "string"
-          },
-          "status": {
-            "description": " The status of the payment application",
-            "enum": [
-              "proposed",
-              "confirmed",
-              "rejected"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "linePaymentApplicationId",
-          "matchedAmount",
-          "accrualSource",
-          "status",
-          "sourceType"
-        ],
-        "type": "object"
-      },
-      "BooksLineEntryLinePaymentApplicationAccrualSource": {
-        "description": " Payroll accrual source for a line-level payment application: the run + its\n pay period.",
-        "properties": {
-          "accrualSourceId": {
-            "description": " The ID of the accrual source (the payroll run)",
-            "example": "7JRNsKwy2Lw66caxVU7WGC",
-            "format": "base58 (max length 22)",
-            "type": "string"
-          },
-          "endDate": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Day"
-              },
-              {
-                "description": " The end date of the pay period"
-              }
-            ]
-          },
-          "startDate": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Day"
-              },
-              {
-                "description": " The start date of the pay period"
-              }
-            ]
-          },
-          "type": {
-            "description": " The type of the accrual source. Always `payroll` — line-level\n payment applications only exist for payroll runs.",
-            "enum": [
-              "payroll"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "accrualSourceId",
-          "type",
-          "startDate",
-          "endDate"
-        ],
-        "type": "object"
-      },
       "BooksLineEntryPaymentApplication": {
         "oneOf": [
-          {
-            "$ref": "#/components/schemas/BooksLineEntryLinePaymentApplication"
-          },
           {
             "$ref": "#/components/schemas/BooksLineEntryPaymentApplicationSource"
           }
@@ -23062,6 +23104,328 @@
           "bankName",
           "bankCityState",
           "bankCountry"
+        ],
+        "type": "object"
+      },
+      "Task": {
+        "description": " A task that a user must complete.",
+        "properties": {
+          "amount": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PositiveDollar"
+              },
+              {
+                "description": " The amount in USD that the task is about."
+              }
+            ],
+            "nullable": true
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskCategory"
+              }
+            ]
+          },
+          "completedAt": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UTCTime"
+              }
+            ],
+            "nullable": true
+          },
+          "createdAt": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UTCTime"
+              },
+              {
+                "description": " The date when Mercury created the task."
+              }
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "dueDate": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UTCTime"
+              }
+            ],
+            "nullable": true
+          },
+          "id": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UUID"
+              }
+            ]
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskKind"
+              },
+              {
+                "description": " The type of task. Mercury can add new values. Clients must accept unknown\n values."
+              }
+            ]
+          },
+          "product": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskProduct"
+              }
+            ]
+          },
+          "relatedResource": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskRelatedResource"
+              },
+              {
+                "description": " The resource that the task refers to."
+              }
+            ],
+            "nullable": true
+          },
+          "resolution": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskResolution"
+              }
+            ]
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskNotificationStatus"
+              }
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "urgency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskUrgency"
+              }
+            ]
+          },
+          "webUrl": {
+            "description": " The Mercury URL where you can complete the task.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "category",
+          "product",
+          "urgency",
+          "title",
+          "description",
+          "createdAt",
+          "webUrl",
+          "resolution"
+        ],
+        "type": "object"
+      },
+      "TaskCategory": {
+        "description": "Open-ended task category. Current values include approvals, people, transactions, spending, verification, accounting, access, and account. Clients must accept new values.",
+        "type": "string"
+      },
+      "TaskKind": {
+        "enum": [
+          "approveSendMoneyRequest",
+          "approveBatchSendMoneyRequest",
+          "approveTransferMoneyRequest",
+          "approveWireDrawdownAuthorizationRequest",
+          "approveMoneyMovementLimitRequest",
+          "approveChangeApprovalRulesRequest",
+          "approveChangeApprovalPolicyRequest",
+          "approveUpdateOrgUserPermissionsRequest",
+          "approveRemoveUserRequest",
+          "approveInviteUserRequest",
+          "approveRestoreUserRequest",
+          "approveMfaResetRequest",
+          "userEmailBouncedConfirm",
+          "userEmailBouncedSupport",
+          "confirmDebitCardRollover",
+          "completePersonalApplicationAfterPayrollOnboarding",
+          "updateCompanyLegalAddress",
+          "approveMultiAdminSettingRequest",
+          "approveSeparationOfDutiesRequest",
+          "choiceRolloverInvitation",
+          "choiceRolloverChecklist",
+          "staleAttestation",
+          "pbKycRefresh",
+          "pbTrustResignCertificate",
+          "payrollSelfOnboardingRequired",
+          "pbInvestApplicationInvite",
+          "plaidAccountClassification",
+          "approveAchAuthorization",
+          "checkbookReversePositivePayPendingReview",
+          "replacedDepositoryAccountNumbers",
+          "spendPolicyActionRequired",
+          "userInformationActionRequired",
+          "billingEngineOverduePayment",
+          "partnerBankRolloverChecklist",
+          "partnerBankRolloverKycApproved",
+          "partnerBankRolloverKycRequested",
+          "partnerBankRolloverKycReviewInformation",
+          "partnerBankRolloverInvite",
+          "verifyReimbursementPayoutAccount",
+          "incompleteAccountMapping",
+          "reauthenticateRutterConnection",
+          "updateQuickbooksConnection",
+          "updateXeroConnection",
+          "postOnboardingExpenseOnboardOrganization",
+          "ebbuwAutopay",
+          "requestForInformation",
+          "mobileRedirectToWeb",
+          "approveUpdateOrganizationRoleRequest",
+          "reconnectPlaidLinkForBooks",
+          "reviewAgentProposal",
+          "verifyAutoForwardEmail",
+          "reviewTreasuryPortfolio",
+          "treasuryApprovedSetUpPortfolio",
+          "directDeposit",
+          "reviewAutocatCategorization",
+          "budgetOverspendReview",
+          "approveRiskRuleOverrideInvitation",
+          "approveQueuedPaymentApprovalRequest",
+          "approveActionApprovalRequest",
+          "approveExpenseReimbursement",
+          "reviewCardRequest",
+          "reviewElevatedPermissionAsk",
+          "reviewSpendLimitRequest",
+          "reviewSpendPolicyExceptionRequest",
+          "reviewSpendPolicyUnlockRequest",
+          "reviewBudgetTransactionAssignmentRequest",
+          "addPasskey",
+          "connectGmailForReceiptMatching",
+          "downloadMobileApp",
+          "updatePayrollDirectDeposit",
+          "completeStateTaxWithholding",
+          "insufficientFundsForPayroll",
+          "approveFundPbFromBbTransferRequest"
+        ],
+        "type": "string"
+      },
+      "TaskNotificationStatus": {
+        "enum": [
+          "active",
+          "completed"
+        ],
+        "type": "string"
+      },
+      "TaskProduct": {
+        "description": "Open-ended task product. Current values include banking, books, payroll, general, and command. Clients must accept new values.",
+        "type": "string"
+      },
+      "TaskRelatedResource": {
+        "description": " The resource that the task refers to.",
+        "properties": {
+          "id": {
+            "description": " The ID of the resource. To get the resource, use the API operation for\n its type. That operation requires its own scope.",
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskRelatedResourceType"
+              },
+              {
+                "description": " The type of resource. Mercury can add new values. Clients must accept\n unknown values."
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "type": "object"
+      },
+      "TaskRelatedResourceType": {
+        "enum": [
+          "transaction",
+          "sendMoneyApprovalRequest",
+          "transferMoneyApprovalRequest"
+        ],
+        "type": "string"
+      },
+      "TaskResolution": {
+        "description": " How to complete the task.",
+        "properties": {
+          "method": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskResolutionMethod"
+              }
+            ]
+          },
+          "operations": {
+            "description": " The API operations that can complete the task. Each operation requires\n its own scope. This list is empty when you must complete the task in the\n Mercury app. Mercury can add new values. Clients must accept unknown\n values.",
+            "items": {
+              "$ref": "#/components/schemas/TaskResolutionOperation"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "method",
+          "operations"
+        ],
+        "type": "object"
+      },
+      "TaskResolutionMethod": {
+        "enum": [
+          "api",
+          "mercuryApp"
+        ],
+        "type": "string"
+      },
+      "TaskResolutionOperation": {
+        "enum": [
+          "uploadTransactionAttachment",
+          "updateTransaction"
+        ],
+        "type": "string"
+      },
+      "TaskUrgency": {
+        "description": "Open-ended task urgency. Current values include critical and normal. Clients must accept new values.",
+        "type": "string"
+      },
+      "TasksResponse": {
+        "properties": {
+          "page": {
+            "properties": {
+              "nextPage": {
+                "$ref": "#/components/schemas/UUID"
+              },
+              "previousPage": {
+                "$ref": "#/components/schemas/UUID"
+              }
+            },
+            "type": "object"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "tasks",
+          "page"
         ],
         "type": "object"
       },

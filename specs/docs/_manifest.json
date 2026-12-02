@@ -1,6 +1,6 @@
 {
   "source": "https://docs.mercury.com/llms.txt",
-  "count": 186,
+  "count": 188,
   "pages": [
     {
       "page": "https://docs.mercury.com/changelog/account-balance-events-via-webhooksevents-endpoints-now-available",
@@ -648,6 +648,11 @@
       "file": "reference/getstatementpdf.md"
     },
     {
+      "page": "https://docs.mercury.com/reference/gettask",
+      "markdown": "https://docs.mercury.com/reference/gettask.md",
+      "file": "reference/gettask.md"
+    },
+    {
       "page": "https://docs.mercury.com/reference/gettransaction",
       "markdown": "https://docs.mercury.com/reference/gettransaction.md",
       "file": "reference/gettransaction.md"
@@ -781,6 +786,11 @@
       "page": "https://docs.mercury.com/reference/listsendmoneyapprovalrequests",
       "markdown": "https://docs.mercury.com/reference/listsendmoneyapprovalrequests.md",
       "file": "reference/listsendmoneyapprovalrequests.md"
+    },
+    {
+      "page": "https://docs.mercury.com/reference/listtasks",
+      "markdown": "https://docs.mercury.com/reference/listtasks.md",
+      "file": "reference/listtasks.md"
     },
     {
       "page": "https://docs.mercury.com/reference/listtransactions",

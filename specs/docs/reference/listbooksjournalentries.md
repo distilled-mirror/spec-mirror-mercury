@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T22:35:44.000Z
+updatedAt: 2026-12-02T18:21:21.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -1007,7 +1007,7 @@ Returns the journal entries of a Books instance. A journal entry is a balanced s
             "type": "array"
           },
           "paymentApplications": {
-            "description": " Payments applied using the Line Entry — source-level (bill/invoice/closing\n adjustment) and line-level (payroll), tagged on `type`. Contains only the\n kinds that were expanded: request both `lineEntriesPaymentApplications` and\n `lineEntriesLinePaymentApplications` for the full set.",
+            "description": " Expandable. Payments applied using the Line Entry, to a bill, invoice or\n payroll run, or as a closing adjustment, each tagged `type: paymentApplication`.",
             "items": {
               "$ref": "#/components/schemas/BooksLineEntryPaymentApplication"
             },
@@ -1067,113 +1067,8 @@ Returns the journal entries of a Books instance. A journal entry is a balanced s
         ],
         "type": "object"
       },
-      "BooksLineEntryLinePaymentApplication": {
-        "description": " Line-level (payroll) payment application. The @paymentApplicationLine@\n variant of 'BooksLineEntryPaymentApplication'.",
-        "properties": {
-          "accrualSource": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/BooksLineEntryLinePaymentApplicationAccrualSource"
-              },
-              {
-                "description": " The payroll accrual source (run + pay period) of this payment application"
-              }
-            ]
-          },
-          "linePaymentApplicationId": {
-            "description": " The ID of the line-level payment application",
-            "example": "7JRNsKwy2Lw66caxVU7WGC",
-            "format": "base58 (max length 22)",
-            "type": "string"
-          },
-          "matchedAmount": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Dollar"
-              },
-              {
-                "description": " What amount of the line entry is applied as a payment to the payroll line"
-              }
-            ]
-          },
-          "sourceType": {
-            "description": " The source type of the payment application",
-            "enum": [
-              "bankTransaction",
-              "customerCredit",
-              "manual"
-            ],
-            "type": "string"
-          },
-          "status": {
-            "description": " The status of the payment application",
-            "enum": [
-              "proposed",
-              "confirmed",
-              "rejected"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "linePaymentApplicationId",
-          "matchedAmount",
-          "accrualSource",
-          "status",
-          "sourceType"
-        ],
-        "type": "object"
-      },
-      "BooksLineEntryLinePaymentApplicationAccrualSource": {
-        "description": " Payroll accrual source for a line-level payment application: the run + its\n pay period.",
-        "properties": {
-          "accrualSourceId": {
-            "description": " The ID of the accrual source (the payroll run)",
-            "example": "7JRNsKwy2Lw66caxVU7WGC",
-            "format": "base58 (max length 22)",
-            "type": "string"
-          },
-          "endDate": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Day"
-              },
-              {
-                "description": " The end date of the pay period"
-              }
-            ]
-          },
-          "startDate": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Day"
-              },
-              {
-                "description": " The start date of the pay period"
-              }
-            ]
-          },
-          "type": {
-            "description": " The type of the accrual source. Always `payroll` — line-level\n payment applications only exist for payroll runs.",
-            "enum": [
-              "payroll"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "accrualSourceId",
-          "type",
-          "startDate",
-          "endDate"
-        ],
-        "type": "object"
-      },
       "BooksLineEntryPaymentApplication": {
         "oneOf": [
-          {
-            "$ref": "#/components/schemas/BooksLineEntryLinePaymentApplication"
-          },
           {
             "$ref": "#/components/schemas/BooksLineEntryPaymentApplicationSource"
           }
@@ -2127,7 +2022,7 @@ Returns the journal entries of a Books instance. A journal entry is a balanced s
             "name": "expand",
             "required": false,
             "schema": {
-              "description": "Comma-separated list of expandable paths.",
+              "description": "Comma-separated list of expandable paths.  `lineEntriesLinePaymentApplications` is deprecated: it is still accepted and expands `lineEntries`, but no line-level payment applications.",
               "enum": [
                 "lineEntries",
                 "lineEntriesTransactions",

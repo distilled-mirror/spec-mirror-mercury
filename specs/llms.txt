@@ -63,6 +63,9 @@
   - [List all transactions](https://docs.mercury.com/reference/listtransactions.md): Retrieve a paginated list of all transactions across all accounts. Supports advanced filtering by date ranges, status, categories, and cursor-based pagination.
   - [Get a transaction by ID](https://docs.mercury.com/reference/gettransactionbyid.md): Retrieve a single transaction by its ID. Returns full transaction details including attachments, check images, and related metadata.
   - [Upload a transaction attachment](https://docs.mercury.com/reference/uploadtransactionattachment.md): Upload a file attachment to a transaction. The file is uploaded via multipart/form-data. Supported file types include PDF, images (PNG, JPG, GIF), and common document formats.
+- Tasks
+  - [List tasks](https://docs.mercury.com/reference/listtasks.md): Retrieve a paginated list of tasks for the user who created the API token. Returns active tasks, newest first, by default. Supports filtering by status and category.
+  - [Get an active task](https://docs.mercury.com/reference/gettask.md): Retrieve an active task by its ID. Returns 404 if the task is completed or is not visible to the user who created the API token.
 - Categories
   - [List all categories](https://docs.mercury.com/reference/listcategories.md): Retrieve a paginated list of all available custom expense categories for the organization. Supports cursor-based pagination with limit, order, start_after, and end_before query parameters.
   - [Create a new category](https://docs.mercury.com/reference/createcategory.md): Create a new custom expense category for the organization.

@@ -1,0 +1,400 @@
+---
+updatedAt: 2026-12-02T01:09:47.000Z
+agentTools:
+  projectIndex: https://docs.mercury.com/llms.txt
+---
+
+# Get an active task
+
+Retrieve an active task by its ID. Returns 404 if the task is completed or is not visible to the user who created the API token.
+
+# OpenAPI definition
+
+```json
+{
+  "components": {
+    "schemas": {
+      "PositiveDollar": {
+        "description": "A positive dollar amount with at least 1 cent.",
+        "format": "double",
+        "minimum": 0.01,
+        "type": "number"
+      },
+      "Task": {
+        "description": " A task that a user must complete.",
+        "properties": {
+          "amount": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PositiveDollar"
+              },
+              {
+                "description": " The amount in USD that the task is about."
+              }
+            ],
+            "nullable": true
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskCategory"
+              }
+            ]
+          },
+          "completedAt": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UTCTime"
+              }
+            ],
+            "nullable": true
+          },
+          "createdAt": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UTCTime"
+              },
+              {
+                "description": " The date when Mercury created the task."
+              }
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "dueDate": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UTCTime"
+              }
+            ],
+            "nullable": true
+          },
+          "id": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UUID"
+              }
+            ]
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskKind"
+              },
+              {
+                "description": " The type of task. Mercury can add new values. Clients must accept unknown\n values."
+              }
+            ]
+          },
+          "product": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskProduct"
+              }
+            ]
+          },
+          "relatedResource": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskRelatedResource"
+              },
+              {
+                "description": " The resource that the task refers to."
+              }
+            ],
+            "nullable": true
+          },
+          "resolution": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskResolution"
+              }
+            ]
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskNotificationStatus"
+              }
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "urgency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskUrgency"
+              }
+            ]
+          },
+          "webUrl": {
+            "description": " The Mercury URL where you can complete the task.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "category",
+          "product",
+          "urgency",
+          "title",
+          "description",
+          "createdAt",
+          "webUrl",
+          "resolution"
+        ],
+        "type": "object"
+      },
+      "TaskCategory": {
+        "description": "Open-ended task category. Current values include approvals, people, transactions, spending, verification, accounting, access, and account. Clients must accept new values.",
+        "type": "string"
+      },
+      "TaskKind": {
+        "enum": [
+          "approveSendMoneyRequest",
+          "approveBatchSendMoneyRequest",
+          "approveTransferMoneyRequest",
+          "approveWireDrawdownAuthorizationRequest",
+          "approveMoneyMovementLimitRequest",
+          "approveChangeApprovalRulesRequest",
+          "approveChangeApprovalPolicyRequest",
+          "approveUpdateOrgUserPermissionsRequest",
+          "approveRemoveUserRequest",
+          "approveInviteUserRequest",
+          "approveRestoreUserRequest",
+          "approveMfaResetRequest",
+          "userEmailBouncedConfirm",
+          "userEmailBouncedSupport",
+          "confirmDebitCardRollover",
+          "completePersonalApplicationAfterPayrollOnboarding",
+          "updateCompanyLegalAddress",
+          "approveMultiAdminSettingRequest",
+          "approveSeparationOfDutiesRequest",
+          "choiceRolloverInvitation",
+          "choiceRolloverChecklist",
+          "staleAttestation",
+          "pbKycRefresh",
+          "pbTrustResignCertificate",
+          "payrollSelfOnboardingRequired",
+          "pbInvestApplicationInvite",
+          "plaidAccountClassification",
+          "approveAchAuthorization",
+          "checkbookReversePositivePayPendingReview",
+          "replacedDepositoryAccountNumbers",
+          "spendPolicyActionRequired",
+          "userInformationActionRequired",
+          "billingEngineOverduePayment",
+          "partnerBankRolloverChecklist",
+          "partnerBankRolloverKycApproved",
+          "partnerBankRolloverKycRequested",
+          "partnerBankRolloverKycReviewInformation",
+          "partnerBankRolloverInvite",
+          "verifyReimbursementPayoutAccount",
+          "incompleteAccountMapping",
+          "reauthenticateRutterConnection",
+          "updateQuickbooksConnection",
+          "updateXeroConnection",
+          "postOnboardingExpenseOnboardOrganization",
+          "ebbuwAutopay",
+          "requestForInformation",
+          "mobileRedirectToWeb",
+          "approveUpdateOrganizationRoleRequest",
+          "reconnectPlaidLinkForBooks",
+          "reviewAgentProposal",
+          "verifyAutoForwardEmail",
+          "reviewTreasuryPortfolio",
+          "treasuryApprovedSetUpPortfolio",
+          "directDeposit",
+          "reviewAutocatCategorization",
+          "budgetOverspendReview",
+          "approveRiskRuleOverrideInvitation",
+          "approveQueuedPaymentApprovalRequest",
+          "approveActionApprovalRequest",
+          "approveExpenseReimbursement",
+          "reviewCardRequest",
+          "reviewElevatedPermissionAsk",
+          "reviewSpendLimitRequest",
+          "reviewSpendPolicyExceptionRequest",
+          "reviewSpendPolicyUnlockRequest",
+          "reviewBudgetTransactionAssignmentRequest",
+          "addPasskey",
+          "connectGmailForReceiptMatching",
+          "downloadMobileApp",
+          "updatePayrollDirectDeposit",
+          "completeStateTaxWithholding",
+          "insufficientFundsForPayroll",
+          "approveFundPbFromBbTransferRequest"
+        ],
+        "type": "string"
+      },
+      "TaskNotificationStatus": {
+        "enum": [
+          "active",
+          "completed"
+        ],
+        "type": "string"
+      },
+      "TaskProduct": {
+        "description": "Open-ended task product. Current values include banking, books, payroll, general, and command. Clients must accept new values.",
+        "type": "string"
+      },
+      "TaskRelatedResource": {
+        "description": " The resource that the task refers to.",
+        "properties": {
+          "id": {
+            "description": " The ID of the resource. To get the resource, use the API operation for\n its type. That operation requires its own scope.",
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskRelatedResourceType"
+              },
+              {
+                "description": " The type of resource. Mercury can add new values. Clients must accept\n unknown values."
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "type": "object"
+      },
+      "TaskRelatedResourceType": {
+        "enum": [
+          "transaction",
+          "sendMoneyApprovalRequest",
+          "transferMoneyApprovalRequest"
+        ],
+        "type": "string"
+      },
+      "TaskResolution": {
+        "description": " How to complete the task.",
+        "properties": {
+          "method": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskResolutionMethod"
+              }
+            ]
+          },
+          "operations": {
+            "description": " The API operations that can complete the task. Each operation requires\n its own scope. This list is empty when you must complete the task in the\n Mercury app. Mercury can add new values. Clients must accept unknown\n values.",
+            "items": {
+              "$ref": "#/components/schemas/TaskResolutionOperation"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "method",
+          "operations"
+        ],
+        "type": "object"
+      },
+      "TaskResolutionMethod": {
+        "enum": [
+          "api",
+          "mercuryApp"
+        ],
+        "type": "string"
+      },
+      "TaskResolutionOperation": {
+        "enum": [
+          "uploadTransactionAttachment",
+          "updateTransaction"
+        ],
+        "type": "string"
+      },
+      "TaskUrgency": {
+        "description": "Open-ended task urgency. Current values include critical and normal. Clients must accept new values.",
+        "type": "string"
+      },
+      "UTCTime": {
+        "example": "2016-07-22T00:00:00Z",
+        "format": "yyyy-mm-ddThh:MM:ssZ",
+        "type": "string"
+      },
+      "UUID": {
+        "example": "00000000-0000-0000-0000-000000000000",
+        "format": "uuid",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "description": "Bearer token authentication for Mercury API.\n\nUse your API token in the Authorization header:\n`Authorization: Bearer TOKEN`\n\nExample:\n`Authorization: Bearer secret-token:mercury_production_wma_24SCp4G81X3yHL4Wq8FgzuaP9ye3VKf2mgTDctXyRg5HY_yrucrem`\n\nYour Mercury API token should include the 'secret-token:' prefix.\nTokens can be generated from your Mercury dashboard settings.\n",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Streamline financial tasks with secure account management and transaction processing. Enables user registration, balance tracking, and payment handling.",
+    "title": "Mercury API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/tasks/{taskId}": {
+      "get": {
+        "description": "Retrieve an active task by its ID. Returns 404 if the task is completed or is not visible to the user who created the API token.",
+        "operationId": "getTask",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "description": "`taskId` not found"
+          }
+        },
+        "summary": "Get an active task",
+        "tags": [
+          "Tasks"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "servers": [
+    {
+      "description": "Mercury API URL",
+      "url": "https://api.mercury.com/api/v1"
+    }
+  ],
+  "tags": [
+    {
+      "description": "View the tasks that need action in Mercury",
+      "name": "Tasks"
+    }
+  ]
+}
+```
