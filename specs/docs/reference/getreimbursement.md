@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-11-13T19:31:44.000Z
+updatedAt: 2026-12-03T17:24:40.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # Get a reimbursement
 
-Retrieve details of a specific reimbursement by its id, including its review and payment status. Attachments include an id, a file name, and a presigned download URL. The URL expires after 24 hours. Request the reimbursement again for a new URL.
+Retrieve details of a specific reimbursement by its id, including its review and payment status. Members without permission to view all of the organization's expenses can only retrieve reimbursements they submitted. Attachments include an id, a file name, and a presigned download URL. The URL expires after 24 hours. Request the reimbursement again for a new URL.
 
 # OpenAPI definition
 
@@ -230,7 +230,7 @@ Retrieve details of a specific reimbursement by its id, including its review and
   "paths": {
     "/spend/reimbursements/{reimbursementId}": {
       "get": {
-        "description": "Retrieve details of a specific reimbursement by its id, including its review and payment status. Attachments include an id, a file name, and a presigned download URL. The URL expires after 24 hours. Request the reimbursement again for a new URL.",
+        "description": "Retrieve details of a specific reimbursement by its id, including its review and payment status. Members without permission to view all of the organization's expenses can only retrieve reimbursements they submitted. Attachments include an id, a file name, and a presigned download URL. The URL expires after 24 hours. Request the reimbursement again for a new URL.",
         "operationId": "getReimbursement",
         "parameters": [
           {

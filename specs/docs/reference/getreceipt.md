@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-04T00:30:23.000Z
+updatedAt: 2026-12-03T16:50:28.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -56,6 +56,17 @@ Retrieve a directly uploaded receipt and its auto-matching status by id. Uploade
               }
             ]
           },
+          "matchedAttachmentId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AttachmentId"
+              },
+              {
+                "description": " The attachment this receipt became on `matchedTransactionId`, present only while it is\n still attached there. Absent when the receipt is not matched, the attachment was removed, and\n for some older receipts. Can be briefly absent right after `status` becomes `matched`."
+              }
+            ],
+            "nullable": true
+          },
           "matchedTransactionId": {
             "allOf": [
               {
@@ -102,6 +113,11 @@ Retrieve a directly uploaded receipt and its auto-matching status by id. Uploade
           "notAttempted",
           "failed"
         ],
+        "type": "string"
+      },
+      "AttachmentId": {
+        "description": "ID for the attachment.",
+        "format": "uuid",
         "type": "string"
       },
       "ReceiptId": {

@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-11-13T19:31:44.000Z
+updatedAt: 2026-12-03T17:24:40.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # List reimbursements
 
-Retrieve a paginated list of reimbursements for the organization ordered by creation time, ascending (oldest first) by default. Each reimbursement includes its attachments, with an id, a file name, and a presigned download URL. The URL expires after 24 hours. Request the reimbursement again for a new URL. Supports cursor-based pagination with limit, order, start_at, start_after, and end_before query parameters.
+Retrieve a paginated list of reimbursements for the organization ordered by creation time, ascending (oldest first) by default. Members without permission to view all of the organization's expenses only see reimbursements they submitted. Each reimbursement includes its attachments, with an id, a file name, and a presigned download URL. The URL expires after 24 hours. Request the reimbursement again for a new URL. Supports cursor-based pagination with limit, order, start_at, start_after, and end_before query parameters.
 
 # OpenAPI definition
 
@@ -200,7 +200,7 @@ Retrieve a paginated list of reimbursements for the organization ordered by crea
   "paths": {
     "/spend/reimbursements": {
       "get": {
-        "description": "Retrieve a paginated list of reimbursements for the organization ordered by creation time, ascending (oldest first) by default. Each reimbursement includes its attachments, with an id, a file name, and a presigned download URL. The URL expires after 24 hours. Request the reimbursement again for a new URL. Supports cursor-based pagination with limit, order, start_at, start_after, and end_before query parameters.",
+        "description": "Retrieve a paginated list of reimbursements for the organization ordered by creation time, ascending (oldest first) by default. Members without permission to view all of the organization's expenses only see reimbursements they submitted. Each reimbursement includes its attachments, with an id, a file name, and a presigned download URL. The URL expires after 24 hours. Request the reimbursement again for a new URL. Supports cursor-based pagination with limit, order, start_at, start_after, and end_before query parameters.",
         "operationId": "listReimbursements",
         "parameters": [
           {
