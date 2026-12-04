@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-01T00:22:48.000Z
+updatedAt: 2026-12-04T00:43:25.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -204,7 +204,8 @@ The body is optional. Send `{"requireApproval": true}` to get an approval reques
           "completed",
           "failed",
           "rejected",
-          "cancelled"
+          "cancelled",
+          "expired"
         ],
         "type": "string"
       },

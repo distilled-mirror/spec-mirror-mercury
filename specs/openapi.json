@@ -13092,7 +13092,8 @@
           "completed",
           "failed",
           "rejected",
-          "cancelled"
+          "cancelled",
+          "expired"
         ],
         "type": "string"
       },
