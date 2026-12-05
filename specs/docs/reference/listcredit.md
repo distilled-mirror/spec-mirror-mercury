@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-04-22T13:48:46.000Z
+updatedAt: 2026-12-04T18:28:30.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # List all credit accounts
 
-Retrieve a list of all credit accounts for the organization.
+Retrieve a list of all credit accounts for the organization: its Mercury IO credit card accounts. Each credit account includes its current balance (currentBalance), available balance (availableBalance), and status. This endpoint does not need Books. For checking and savings account balances, use getAccounts.
 
 # OpenAPI definition
 
@@ -106,7 +106,7 @@ Retrieve a list of all credit accounts for the organization.
   "paths": {
     "/credit": {
       "get": {
-        "description": "Retrieve a list of all credit accounts for the organization.",
+        "description": "Retrieve a list of all credit accounts for the organization: its Mercury IO credit card accounts. Each credit account includes its current balance (currentBalance), available balance (availableBalance), and status. This endpoint does not need Books. For checking and savings account balances, use getAccounts.",
         "operationId": "listCredit",
         "responses": {
           "200": {

@@ -30,7 +30,7 @@
   - [Get transaction by ID](https://docs.mercury.com/reference/gettransaction.md)
   - [List account transactions](https://docs.mercury.com/reference/listaccounttransactions.md): Retrieve a paginated list of transactions for a specific account. Supports filtering by date range, status, and search terms.
   - [Send money to a recipient](https://docs.mercury.com/reference/createtransaction.md): Send money from an account to a recipient. Creates a transaction that will be processed immediately or may require approval.
-  - [Get all accounts](https://docs.mercury.com/reference/getaccounts.md): Retrieve a paginated list of accounts. Supports cursor-based pagination with limit, order, start_after, and end_before query parameters.
+  - [Get all accounts](https://docs.mercury.com/reference/getaccounts.md): Retrieve a paginated list of the organization's Mercury bank accounts: its checking and savings deposit accounts. Use this endpoint to get the organization's bank and cash balances. Each account…
   - [Create an internal transfer](https://docs.mercury.com/reference/createinternaltransfer.md): Transfer funds between two accounts within the same organization. Supports transfers between depository accounts (checking/savings), from a depository account to a treasury/investment account, and…
 - Recipients
   - [Get recipient by ID](https://docs.mercury.com/reference/getrecipient.md): Retrieve details of a specific recipient by ID
@@ -53,14 +53,14 @@
   - [List transfer approval requests](https://docs.mercury.com/reference/listtransfermoneyapprovalrequests.md): Retrieve a paginated list of transfer approval requests for the authenticated organization. Supports filtering by source account, destination account, and status.
   - [Get transfer approval request by ID](https://docs.mercury.com/reference/gettransfermoneyapprovalrequest.md): Retrieve a specific transfer approval request by ID.
 - Treasury
-  - [Get all treasury accounts](https://docs.mercury.com/reference/gettreasury.md): Retrieve a paginated list of all treasury accounts associated with the authenticated organization. Use cursor parameters (start_after, end_before) for pagination.
+  - [Get all treasury accounts](https://docs.mercury.com/reference/gettreasury.md): Retrieve a paginated list of all treasury accounts associated with the authenticated organization. Each treasury account includes its current balance (currentBalance), available balance…
   - [Get treasury transactions](https://docs.mercury.com/reference/gettreasurytransactions.md): Retrieve paginated treasury transactions for a specific treasury account.
   - [Get treasury account statements](https://docs.mercury.com/reference/gettreasurystatements.md): Retrieve a paginated list of statements for a specific treasury account. Supports cursor-based pagination and filtering by document type.
 - Statements
   - [Download account statement PDF](https://docs.mercury.com/reference/getstatementpdf.md): Downloads a PDF file for the specified account statement. The response includes a Content-Disposition header for proper file download handling. Returns binary PDF data.
 - Transactions
   - [Update transaction metadata](https://docs.mercury.com/reference/updatetransaction.md): Update the note and/or category of an existing transaction. Use null values to clear existing data.
-  - [List all transactions](https://docs.mercury.com/reference/listtransactions.md): Retrieve a paginated list of all transactions across all accounts. Supports advanced filtering by date ranges, status, categories, and cursor-based pagination.
+  - [List all transactions](https://docs.mercury.com/reference/listtransactions.md): Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking,…
   - [Get a transaction by ID](https://docs.mercury.com/reference/gettransactionbyid.md): Retrieve a single transaction by its ID. Returns full transaction details including attachments, check images, and related metadata.
   - [Upload a transaction attachment](https://docs.mercury.com/reference/uploadtransactionattachment.md): Upload a file attachment to a transaction. The file is uploaded via multipart/form-data. Supported file types include PDF, images (PNG, JPG, GIF), and common document formats.
 - Tasks
@@ -74,7 +74,7 @@
 - Merchants
   - [List merchants](https://docs.mercury.com/reference/listmerchants.md): Retrieve a paginated list of priority merchants that can be used for spend controls like merchant locking. Supports cursor-based pagination with limit, order, start_after, and end_before query…
 - Credit
-  - [List all credit accounts](https://docs.mercury.com/reference/listcredit.md): Retrieve a list of all credit accounts for the organization.
+  - [List all credit accounts](https://docs.mercury.com/reference/listcredit.md): Retrieve a list of all credit accounts for the organization: its Mercury IO credit card accounts. Each credit account includes its current balance (currentBalance), available balance…
   - [Get credit account statements](https://docs.mercury.com/reference/getcreditaccountstatements.md): Retrieve historical IO credit statements with cursor-based pagination. Each statement includes its billing period (startDate and endDate), closing balance (endingBalance), and opening balance…
 - Organization
   - [Get organization information](https://docs.mercury.com/reference/getorganization.md): Retrieve information about your organization including EIN, legal business name, and DBAs.

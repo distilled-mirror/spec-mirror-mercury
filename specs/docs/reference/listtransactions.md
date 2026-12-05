@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-04-22T13:48:46.000Z
+updatedAt: 2026-12-05T00:22:17.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # List all transactions
 
-Retrieve a paginated list of all transactions across all accounts. Supports advanced filtering by date ranges, status, categories, and cursor-based pagination.
+Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking, savings, and credit card accounts. Each transaction includes its amount, status, created date (createdAt), posted date (postedAt), and counterparty name (counterpartyName). This endpoint does not need Books. For treasury account transactions, use getTreasuryTransactions. Supports advanced filtering by date ranges, status, categories, and cursor-based pagination.
 
 # OpenAPI definition
 
@@ -94,6 +94,11 @@ Retrieve a paginated list of all transactions across all accounts. Supports adva
           "country"
         ],
         "type": "object"
+      },
+      "AttachmentId": {
+        "description": "ID for the attachment.",
+        "format": "uuid",
+        "type": "string"
       },
       "CategoryData": {
         "description": " Represents an expense category for transaction classification.",
@@ -1282,6 +1287,17 @@ Retrieve a paginated list of all transactions across all accounts. Supports adva
           "fileName": {
             "type": "string"
           },
+          "id": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AttachmentId"
+              },
+              {
+                "description": " The attachment's ID, the same `attachmentId` the upload endpoint returns. Null for `checkImage` attachments."
+              }
+            ],
+            "nullable": true
+          },
           "url": {
             "type": "string"
           }
@@ -1546,7 +1562,7 @@ Retrieve a paginated list of all transactions across all accounts. Supports adva
   "paths": {
     "/transactions": {
       "get": {
-        "description": "Retrieve a paginated list of all transactions across all accounts. Supports advanced filtering by date ranges, status, categories, and cursor-based pagination.",
+        "description": "Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking, savings, and credit card accounts. Each transaction includes its amount, status, created date (createdAt), posted date (postedAt), and counterparty name (counterpartyName). This endpoint does not need Books. For treasury account transactions, use getTreasuryTransactions. Supports advanced filtering by date ranges, status, categories, and cursor-based pagination.",
         "operationId": "listTransactions",
         "parameters": [
           {

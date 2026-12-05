@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-04-22T13:48:46.000Z
+updatedAt: 2026-12-04T18:28:30.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # Get all accounts
 
-Retrieve a paginated list of accounts. Supports cursor-based pagination with limit, order, start_after, and end_before query parameters.
+Retrieve a paginated list of the organization's Mercury bank accounts: its checking and savings deposit accounts. Use this endpoint to get the organization's bank and cash balances. Each account includes its current balance (currentBalance), available balance (availableBalance), kind (checking or savings), status, account number, and routing number. This endpoint does not need Books. For treasury account balances, use getTreasury. For credit card account balances, use listCredit. Supports cursor-based pagination with limit, order, start_after, and end_before query parameters.
 
 # OpenAPI definition
 
@@ -174,7 +174,7 @@ Retrieve a paginated list of accounts. Supports cursor-based pagination with lim
   "paths": {
     "/accounts": {
       "get": {
-        "description": "Retrieve a paginated list of accounts. Supports cursor-based pagination with limit, order, start_after, and end_before query parameters.",
+        "description": "Retrieve a paginated list of the organization's Mercury bank accounts: its checking and savings deposit accounts. Use this endpoint to get the organization's bank and cash balances. Each account includes its current balance (currentBalance), available balance (availableBalance), kind (checking or savings), status, account number, and routing number. This endpoint does not need Books. For treasury account balances, use getTreasury. For credit card account balances, use listCredit. Supports cursor-based pagination with limit, order, start_after, and end_before query parameters.",
         "operationId": "getAccounts",
         "parameters": [
           {

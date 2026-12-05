@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-10-02T20:50:18.000Z
+updatedAt: 2026-12-05T00:22:17.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -175,6 +175,11 @@ Note that attempting to create a duplicate transaction (same recipient, same acc
           "country"
         ],
         "type": "object"
+      },
+      "AttachmentId": {
+        "description": "ID for the attachment.",
+        "format": "uuid",
+        "type": "string"
       },
       "CategoryData": {
         "description": " Represents an expense category for transaction classification.",
@@ -1482,6 +1487,17 @@ Note that attempting to create a duplicate transaction (same recipient, same acc
           },
           "fileName": {
             "type": "string"
+          },
+          "id": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AttachmentId"
+              },
+              {
+                "description": " The attachment's ID, the same `attachmentId` the upload endpoint returns. Null for `checkImage` attachments."
+              }
+            ],
+            "nullable": true
           },
           "url": {
             "type": "string"

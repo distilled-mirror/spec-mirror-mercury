@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-04-22T13:48:46.000Z
+updatedAt: 2026-12-04T18:28:30.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # Get all treasury accounts
 
-Retrieve a paginated list of all treasury accounts associated with the authenticated organization. Use cursor parameters (start_after, end_before) for pagination.
+Retrieve a paginated list of all treasury accounts associated with the authenticated organization. Each treasury account includes its current balance (currentBalance), available balance (availableBalance), status, and monthly net returns (netReturns) with dividend and fee details. This endpoint does not need Books. For checking and savings account balances, use getAccounts. Use cursor parameters (start_after, end_before) for pagination.
 
 # OpenAPI definition
 
@@ -234,7 +234,7 @@ Retrieve a paginated list of all treasury accounts associated with the authentic
   "paths": {
     "/treasury": {
       "get": {
-        "description": "Retrieve a paginated list of all treasury accounts associated with the authenticated organization. Use cursor parameters (start_after, end_before) for pagination.",
+        "description": "Retrieve a paginated list of all treasury accounts associated with the authenticated organization. Each treasury account includes its current balance (currentBalance), available balance (availableBalance), status, and monthly net returns (netReturns) with dividend and fee details. This endpoint does not need Books. For checking and savings account balances, use getAccounts. Use cursor parameters (start_after, end_before) for pagination.",
         "operationId": "getTreasury",
         "parameters": [
           {
