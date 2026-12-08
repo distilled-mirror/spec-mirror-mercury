@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-20T19:21:40.000Z
+updatedAt: 2026-12-07T22:48:01.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -36,6 +36,7 @@ Mercury MCP is available as an official integration on:
 * Microsoft 365 Copilot
 * Notion
 * Replit
+* Muse
 
 <br />Click a link above to add the Mercury MCP or search for Mercury in your platform's connectors, plugins, or integrations directory, then follow the prompts to connect your account.
 

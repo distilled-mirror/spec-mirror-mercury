@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-05T00:22:17.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -1589,7 +1589,8 @@ Update the note and/or category of an existing transaction. Use null values to c
                 "$ref": "#/components/schemas/ApiUpdateTransactionRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

@@ -201,7 +201,8 @@
                 "$ref": "#/components/schemas/SendMoneyAPIRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -549,7 +550,8 @@
                 "$ref": "#/components/schemas/PostTransactionAPIRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -771,7 +773,8 @@
                 "$ref": "#/components/schemas/ApiV1ArCustomerCreateRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -854,7 +857,8 @@
                 "$ref": "#/components/schemas/ApiV1ArCustomerUpdateRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -997,7 +1001,8 @@
                 "$ref": "#/components/schemas/ApiV1ArInvoiceCreateRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -1080,7 +1085,8 @@
                 "$ref": "#/components/schemas/ApiV1ArInvoiceUpdateRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -1346,7 +1352,8 @@
                 "$ref": "#/components/schemas/ApiV1ArProductCreateRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -1580,7 +1587,8 @@
                 "$ref": "#/components/schemas/UpdateBooksAPIBillRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -1907,7 +1915,8 @@
                 "$ref": "#/components/schemas/CreateBooksAPIBillRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -1990,7 +1999,8 @@
                 "$ref": "#/components/schemas/CreateBooksAPICloseRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -2153,7 +2163,7 @@
         "x-business-only": true
       },
       "patch": {
-        "description": "Edits an existing invoice, i.e. an accounts receivable (AR) record of money a customer owes the organization, and returns the updated invoice in the same shape the create (createBooksInvoice), retrieve (getBooksInvoice), and list (getBooksInvoices) endpoints return: its `id`, `referenceNumber`, `customer`, dates, `status`, `displayStatus`, amounts, `lines`, `notes`, and `paymentApplications`. Every field is optional; an omitted field is left unchanged. Editable fields: `referenceNumber` (the invoice number), `customer` (a Mercury Invoicing customer ID of this organization, from the Mercury Invoicing customers API, `/ar/customers`), `effectiveDate` (invoice date) and `dueDate` (both YYYY-MM-DD), `notes`, and `lineChanges`. `lineChanges` has three optional lists: `create` (new lines, each with a `ledgerId`, i.e. a general ledger (GL) account such as a revenue ledger, a `description`, and a dollar `amount`), `update` (existing lines by `id`, each other field optional), and `delete` (existing line `id`s). A line amount may be negative, and the lines must total more than zero. Limits: a cancelled invoice cannot be edited. A paid invoice, and an invoice synced with Mercury Invoicing that is paid or partially paid, accepts only changes to existing lines' `ledgerId`. Any other invoice matched to a transaction (partially paid) can still be edited, but its total and each line's amount cannot drop below what has already been paid on it, and a line with payments cannot be deleted (Teal enforces these). A paid or matched invoice with accrual schedules cannot be edited. If an edit to an invoice synced with Mercury Invoicing is saved there but has not synced to Books yet, the response is HTTP 202 with `syncStatus: pending`, the invoice `id`, and a `message`; read the invoice back with getBooksInvoice once it has synced instead of sending the edit again. On an invoice synced with Mercury Invoicing, `customer` may be sent only as the invoice's current customer, which is accepted; a different customer is rejected with an error on `customer`. Request errors are returned as an HTTP error status and change nothing: the token lacks the scope to update accrual sources, a line ledger is outside the Books instance or read-only, or the customer does not belong to this organization. The `id` must be an invoice: a bill ID returns 404 (use updateBooksBill to edit bills), as does an unknown id. To make retries safe, send an `Idempotency-Key` header: a `lineChanges.create` is not naturally idempotent, so without a key a retry after a timeout can append duplicate lines; a replay with the same key and body returns the original result instead (a reused key with a different body is rejected with 422).",
+        "description": "Edits an existing invoice, i.e. an accounts receivable (AR) record of money a customer owes the organization, and returns the updated invoice in the same shape the create (createBooksInvoice), retrieve (getBooksInvoice), and list (getBooksInvoices) endpoints return: its `id`, `referenceNumber`, `customer`, dates, `status`, `displayStatus`, amounts, `lines`, `notes`, and `paymentApplications`. Every field is optional; an omitted field is left unchanged. Editable fields: `referenceNumber` (the invoice number), `customer` (a Mercury Invoicing customer ID of this organization, from the Mercury Invoicing customers API, `/ar/customers`), `effectiveDate` (invoice date) and `dueDate` (both YYYY-MM-DD), `notes` (internal note), and `lineChanges`. `lineChanges` has three optional lists: `create` (new lines, each with a `ledgerId`, i.e. a general ledger (GL) account such as a revenue ledger, a `description`, and a dollar `amount`), `update` (existing lines by `id`, each other field optional), and `delete` (existing line `id`s). A line amount may be negative, and the lines must total more than zero. Limits: a cancelled invoice cannot be edited. A paid invoice, and an invoice synced with Mercury Invoicing that is paid or partially paid, accepts only changes to existing lines' `ledgerId`. Any other invoice matched to a transaction (partially paid) can still be edited, but its total and each line's amount cannot drop below what has already been paid on it, and a line with payments cannot be deleted (Teal enforces these). A paid or matched invoice with accrual schedules cannot be edited. If an edit to an invoice synced with Mercury Invoicing is saved there but has not synced to Books yet, the response is HTTP 202 with `syncStatus: pending`, the invoice `id`, and a `message`; read the invoice back with getBooksInvoice once it has synced instead of sending the edit again. On an invoice synced with Mercury Invoicing, `customer` may be sent only as the invoice's current customer, which is accepted; a different customer is rejected with an error on `customer`. Request errors are returned as an HTTP error status and change nothing: the token lacks the scope to update accrual sources, a line ledger is outside the Books instance or read-only, or the customer does not belong to this organization. The `id` must be an invoice: a bill ID returns 404 (use updateBooksBill to edit bills), as does an unknown id. To make retries safe, send an `Idempotency-Key` header: a `lineChanges.create` is not naturally idempotent, so without a key a retry after a timeout can append duplicate lines; a replay with the same key and body returns the original result instead (a reused key with a different body is rejected with 422).",
         "operationId": "updateBooksInvoice",
         "parameters": [
           {
@@ -2193,7 +2203,8 @@
                 "$ref": "#/components/schemas/UpdateBooksAPIInvoiceRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -2501,7 +2512,7 @@
         "x-business-only": true
       },
       "post": {
-        "description": "Creates a single invoice, i.e. an accounts receivable record of money a customer owes the organization, which books the matching journal entries. It takes the same input as the Books create-invoice form in Mercury. `referenceNumber` is the invoice number (the form's Invoice number field, for example `INV-1042`): required, 1 to 299 characters. `customer` is the customer to bill: a Mercury Invoicing customer ID from the Mercury Invoicing customers API (`/ar/customers`). `effectiveDate` is the invoice date and `dueDate` the due date (both YYYY-MM-DD). `lines` are the line items, at least one, each with a `description`, a `ledgerId` (the ledger account, such as a revenue ledger, from getBooksLedgers), and an `amount` in dollars; an amount may be negative (for example a discount), zero-amount lines are ignored, at least one line must be non-zero, and the line items must total more than zero. `notes` is an optional note. The invoice is created open; drafts, attachments, and service periods are not supported. When the organization uses the Mercury Invoicing integration, the invoice is also created in Mercury Invoicing, without emailing the customer, and its invoice number must be unique among all of the organization's Mercury invoices, of any status (a duplicate is rejected with HTTP 400). Without the integration the invoice is stored only in Books, which rejects a second invoice with the same invoice number for the same customer. The response is usually the created invoice (HTTP 200): its `id`, `referenceNumber`, `customer` (`id` and `name`), `effectiveDate`, `dueDate`, `status`, `displayStatus`, `grossAmount`, `amountRemaining`, `lines`, `notes` (omitted when none), and `paymentApplications`. If the invoice was created in Mercury Invoicing but has not synced to Books yet, the response is HTTP 202 with `syncStatus` `pending`, a `message`, and no `id`: the invoice exists, so do not create it again; once it has synced, find it in the invoice list by its invoice number (`referenceNumber`). To make retries safe, send an `Idempotency-Key` header: a replay with the same key and body returns the original status and body rather than creating a duplicate (a reused key with a different body is rejected with 422). If a request fails with a server error (HTTP 5xx), the invoice may already exist, so check for it rather than retrying with a new key. Request errors are returned as an HTTP error status and create nothing: a missing or invalid field, or a deleted customer (400); a token without the scope to create accrual sources, a customer that is not in the Books instance's organization (including one that does not exist), or a line ledger outside the Books instance or read-only (403); or, with the integration, an organization without a checking account to receive the invoice's payments (409).",
+        "description": "Creates a single invoice, i.e. an accounts receivable record of money a customer owes the organization, which books the matching journal entries. It takes the same input as the Books create-invoice form in Mercury. `referenceNumber` is the invoice number (the form's Invoice number field, for example `INV-1042`): required, 1 to 299 characters. `customer` is the customer to bill: a Mercury Invoicing customer ID from the Mercury Invoicing customers API (`/ar/customers`). `effectiveDate` is the invoice date and `dueDate` the due date (both YYYY-MM-DD). `lines` are the line items, at least one, each with a `description`, a `ledgerId` (the ledger account, such as a revenue ledger, from getBooksLedgers), and an `amount` in dollars; an amount may be negative (for example a discount), zero-amount lines are ignored, at least one line must be non-zero, and the line items must total more than zero. `notes` is an optional internal note, not shown to the customer. The invoice is created open; drafts, attachments, and service periods are not supported. When the organization uses the Mercury Invoicing integration, the invoice is also created in Mercury Invoicing, without emailing the customer, and its invoice number must be unique among all of the organization's Mercury invoices, of any status (a duplicate is rejected with HTTP 400). Without the integration the invoice is stored only in Books, which rejects a second invoice with the same invoice number for the same customer. The response is usually the created invoice (HTTP 200): its `id`, `referenceNumber`, `customer` (`id` and `name`), `effectiveDate`, `dueDate`, `status`, `displayStatus`, `grossAmount`, `amountRemaining`, `lines`, `notes` (omitted when none), and `paymentApplications`. If the invoice was created in Mercury Invoicing but has not synced to Books yet, the response is HTTP 202 with `syncStatus` `pending`, a `message`, and no `id`: the invoice exists, so do not create it again; once it has synced, find it in the invoice list by its invoice number (`referenceNumber`). To make retries safe, send an `Idempotency-Key` header: a replay with the same key and body returns the original status and body rather than creating a duplicate (a reused key with a different body is rejected with 422). If a request fails with a server error (HTTP 5xx), the invoice may already exist, so check for it rather than retrying with a new key. Request errors are returned as an HTTP error status and create nothing: a missing or invalid field, or a deleted customer (400); a token without the scope to create accrual sources, a customer that is not in the Books instance's organization (including one that does not exist), or a line ledger outside the Books instance or read-only (403); or, with the integration, an organization without a checking account to receive the invoice's payments (409).",
         "operationId": "createBooksInvoice",
         "parameters": [
           {
@@ -2530,7 +2541,8 @@
                 "$ref": "#/components/schemas/CreateBooksAPIInvoiceRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -2885,7 +2897,8 @@
                 "$ref": "#/components/schemas/UpdateBooksAPIJournalEntriesRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -2949,7 +2962,8 @@
                 "type": "array"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -2994,7 +3008,8 @@
                 "$ref": "#/components/schemas/DeleteBooksAPIJournalEntriesRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -3359,7 +3374,8 @@
                 "$ref": "#/components/schemas/UpdateBooksAPILedgersRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -3404,7 +3420,8 @@
                 "$ref": "#/components/schemas/CreateBooksAPILedgersRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -3449,7 +3466,8 @@
                 "$ref": "#/components/schemas/DeleteBooksAPILedgersRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -3496,7 +3514,8 @@
                 "$ref": "#/components/schemas/SetBooksAPILedgerOpeningBalancesRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -3726,7 +3745,8 @@
                 "$ref": "#/components/schemas/CreateBooksAPIPaymentApplicationsRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -4096,7 +4116,8 @@
                 "$ref": "#/components/schemas/MatchBooksAPIPayrollPaymentRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "204": {
@@ -4115,7 +4136,7 @@
     },
     "/books/reports/balance-sheet": {
       "get": {
-        "description": "Returns the balance sheets for every period (daily, monthly, quarterly, or yearly) in a date range, one column per period. Each column reports balances as of its last day. The response has a list of columns, each with a label, startDate, endDate, and isPartial flag; a tree of rows; and retainedEarnings. Each row has a name, a rowKind, amounts (the row's own balance for each column, excluding its children), totalAmounts (the row's balance for each column, including all of its children), and nested children; the amount lists are ordered to match the columns. Column labels are YYYY-MM-DD for daily, YYYY-MM for monthly, YYYY-Qn (such as 2024-Q1) for quarterly, and YYYY for yearly columns. The rowKind is ledger for a single ledger, i.e. a general ledger (GL) account; summary for a heading that groups ledgers by type or subtype; or computed for a calculated metric. retainedEarnings has, for each column, the system-calculated retained earnings and current year earnings that are added to the Retained Earnings and Current Year Earnings ledger rows. The requested dates are widened to the boundaries of the periods containing them, so a monthly report ending mid-month reports balances as of the end of that month. Each column's startDate and endDate are clamped to the Books entries window (the entries start date through today, in UTC) and describe the days on which posted entries can exist, but journal entries dated in the future can still appear in the column containing today. endDate defaults to today (UTC), or the latest date the span limit allows for startDate, whichever is earlier, but never before startDate, startDate defaults to endDate, and period defaults to daily, so a request without dates returns today's balance sheet as a single column. includeEmpty defaults to false, and includeOnlyClosed defaults to false. Daily reports can span at most 1 year and all other reports at most 5 years; longer ranges fail with the reportDateRangeTooLarge error. To look up the ledgers referenced by ledgerId in the rows, use the list ledgers endpoint (getBooksLedgers).",
+        "description": "Returns the balance sheets for every period (daily, monthly, quarterly, or yearly) in a date range, one column per period. Each column reports balances as of its last day. The response has a list of columns, each with a label, startDate, endDate, and isPartial flag; a tree of rows; and retainedEarnings. Each row has a name, a rowKind, amounts (the row's own balance for each column, excluding its children), totalAmounts (the row's balance for each column, including all of its children), and nested children; the amount lists are ordered to match the columns. Column labels are YYYY-MM-DD for daily, YYYY-MM for monthly, YYYY-Qn (such as 2024-Q1) for quarterly, and YYYY for yearly columns. The rowKind is ledger for a single ledger, i.e. a general ledger (GL) account; summary for a heading that groups ledgers by type or subtype; or computed for a calculated metric. Amounts are not signed for display. Each row's amounts and totalAmounts are positive on the row's own debitCredit side and negative on the opposite side. A ledger row's totalAmounts are its own amounts plus the totalAmounts of each child, but a child whose debitCredit is opposite to the ledger's is subtracted. A summary row's debitCredit is the normal side of its type (debit for asset and expense; credit for liability, equity, and revenue). Its amounts are zero, and its totalAmounts add all ledgers in its group, but a ledger whose debitCredit is opposite to that side, such as an accumulated depreciation ledger, is subtracted. To show a ledger row with the sign that it adds to its section, negate its amounts and totalAmounts when its debitCredit is opposite to the normal side of its type. retainedEarnings has, for each column, the system-calculated retained earnings and current year earnings that are added to the Retained Earnings and Current Year Earnings ledger rows. The requested dates are widened to the boundaries of the periods containing them, so a monthly report ending mid-month reports balances as of the end of that month. Each column's startDate and endDate are clamped to the Books entries window (the entries start date through today, in UTC) and describe the days on which posted entries can exist, but journal entries dated in the future can still appear in the column containing today. endDate defaults to today (UTC), or the latest date the span limit allows for startDate, whichever is earlier, but never before startDate, startDate defaults to endDate, and period defaults to daily, so a request without dates returns today's balance sheet as a single column. includeEmpty defaults to false, and includeOnlyClosed defaults to false. Daily reports can span at most 1 year and all other reports at most 5 years; longer ranges fail with the reportDateRangeTooLarge error. To look up the ledgers referenced by ledgerId in the rows, use the list ledgers endpoint (getBooksLedgers).",
         "operationId": "getBooksBalanceSheet",
         "parameters": [
           {
@@ -4288,7 +4309,7 @@
     },
     "/books/reports/profit-and-loss": {
       "get": {
-        "description": "Returns a profit and loss statement (P&L), i.e. an income statement, for a date range, either as a single column covering the whole range or broken down by period (daily, monthly, quarterly, or yearly). The response has a list of columns, each with a label, startDate, endDate, and isPartial flag, and a tree of rows. Each row has a name, a rowKind, amounts (the row's own amount for each column, excluding its children), totalAmounts (the row's amount for each column, including all of its children), and nested children; the amount lists are ordered to match the columns. Column labels are YYYY-MM-DD for daily, YYYY-MM for monthly, YYYY-Qn (such as 2024-Q1) for quarterly, and YYYY for yearly columns, and YYYY-MM-DD - YYYY-MM-DD for a single column covering the whole range. The response has no total across columns: the Total column on the Books Reports page is computed client-side, and totalAmounts still has one amount per column. To total a range, sum a row's per-column amounts, or omit period to get a single column covering the whole range. The rowKind is ledger for a single ledger, i.e. a general ledger (GL) account; summary for a heading that groups ledgers by type or subtype; or computed for a calculated metric such as gross profit or net profit. Column amounts are full-period totals: the requested dates are widened to the boundaries of the periods containing them, so a monthly report starting mid-month still covers the whole first month. Each column's startDate and endDate are clamped to the Books entries window (the entries start date through today, in UTC) and describe the days on which posted entries can exist, but journal entries dated in the future can still appear in the column containing today. startDate defaults to the entries start date (or the earliest date the span limit allows for the end date, whichever is later, but never after the end date), endDate defaults to today (UTC), or the latest date the span limit allows for startDate, whichever is earlier, but never before startDate, omitting period returns a single column covering the whole range, includeEmpty defaults to false, and includeOnlyClosed defaults to false. Daily reports can span at most 1 year and all other reports at most 5 years; longer ranges fail with the reportDateRangeTooLarge error. To look up the ledgers referenced by ledgerId in the rows, use the list ledgers endpoint (getBooksLedgers).",
+        "description": "Returns a profit and loss statement (P&L), i.e. an income statement, for a date range, either as a single column covering the whole range or broken down by period (daily, monthly, quarterly, or yearly). The response has a list of columns, each with a label, startDate, endDate, and isPartial flag, and a tree of rows. Each row has a name, a rowKind, amounts (the row's own amount for each column, excluding its children), totalAmounts (the row's amount for each column, including all of its children), and nested children; the amount lists are ordered to match the columns. Column labels are YYYY-MM-DD for daily, YYYY-MM for monthly, YYYY-Qn (such as 2024-Q1) for quarterly, and YYYY for yearly columns, and YYYY-MM-DD - YYYY-MM-DD for a single column covering the whole range. The response has no total across columns: the Total column on the Books Reports page is computed client-side, and totalAmounts still has one amount per column. To total a range, sum a row's per-column amounts, or omit period to get a single column covering the whole range. The rowKind is ledger for a single ledger, i.e. a general ledger (GL) account; summary for a heading that groups ledgers by type or subtype; or computed for a calculated metric such as gross profit or net profit. Amounts are not signed for display. Each row's amounts and totalAmounts are positive on the row's own debitCredit side and negative on the opposite side. A ledger row's totalAmounts are its own amounts plus the totalAmounts of each child, but a child whose debitCredit is opposite to the ledger's is subtracted. A summary row's debitCredit is the normal side of its type (debit for asset and expense; credit for liability, equity, and revenue). Its amounts are zero, and its totalAmounts add all ledgers in its group, but a ledger whose debitCredit is opposite to that side, such as a contra-revenue ledger, is subtracted. To show a ledger row with the sign that it adds to its section, negate its amounts and totalAmounts when its debitCredit is opposite to the normal side of its type. Computed rows have debitCredit credit: a positive amount is a profit and a negative amount is a loss. Column amounts are full-period totals: the requested dates are widened to the boundaries of the periods containing them, so a monthly report starting mid-month still covers the whole first month. Each column's startDate and endDate are clamped to the Books entries window (the entries start date through today, in UTC) and describe the days on which posted entries can exist, but journal entries dated in the future can still appear in the column containing today. startDate defaults to the entries start date (or the earliest date the span limit allows for the end date, whichever is later, but never after the end date), endDate defaults to today (UTC), or the latest date the span limit allows for startDate, whichever is earlier, but never before startDate, omitting period returns a single column covering the whole range, includeEmpty defaults to false, and includeOnlyClosed defaults to false. Daily reports can span at most 1 year and all other reports at most 5 years; longer ranges fail with the reportDateRangeTooLarge error. To look up the ledgers referenced by ledgerId in the rows, use the list ledgers endpoint (getBooksLedgers).",
         "operationId": "getBooksProfitAndLoss",
         "parameters": [
           {
@@ -4501,7 +4522,8 @@
                 "$ref": "#/components/schemas/CreateBooksAPICategorizationRuleRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -4905,7 +4927,8 @@
                 "$ref": "#/components/schemas/CategorizeBooksAPITransactionsRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -5163,7 +5186,8 @@
                 "$ref": "#/components/schemas/CreateCardRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -5244,7 +5268,8 @@
                 "$ref": "#/components/schemas/UpdateCardRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -5507,7 +5532,8 @@
                 "$ref": "#/components/schemas/CreateCategoryApiRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "201": {
@@ -5553,7 +5579,8 @@
                 "$ref": "#/components/schemas/EditCategoryApiRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -5798,7 +5825,8 @@
                 "savingsAccount",
                 "treasuryAccount",
                 "investmentAccount",
-                "creditAccount"
+                "creditAccount",
+                "approvalRequest"
               ],
               "type": "string"
             }
@@ -6165,7 +6193,8 @@
                 "$ref": "#/components/schemas/EditRecipientRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -6353,7 +6382,7 @@
         ]
       },
       "post": {
-        "description": "Create a new recipient for making payments",
+        "description": "Create a new recipient for making payments. Returns 200 with the recipient, or 202 with a pending approval request when the call needs approval.",
         "operationId": "createRecipient",
         "requestBody": {
           "content": {
@@ -6362,7 +6391,8 @@
                 "$ref": "#/components/schemas/AddRecipientRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -6370,6 +6400,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RecipientInfo"
+                }
+              }
+            },
+            "description": ""
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalRequestResponse"
                 }
               }
             },
@@ -6554,7 +6594,8 @@
                 "$ref": "#/components/schemas/CreateRecipientInviteApiRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "201": {
@@ -6887,7 +6928,8 @@
                 "$ref": "#/components/schemas/TransferMoneyApprovalRequestAPIRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -7160,7 +7202,8 @@
                 "$ref": "#/components/schemas/ApiV1CreateBudgetRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -7251,7 +7294,8 @@
                 "$ref": "#/components/schemas/ApiV1UpdateBudgetRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -7351,7 +7395,8 @@
                 "$ref": "#/components/schemas/ApiV1AssignTransactionRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "204": {
@@ -7671,7 +7716,8 @@
                 "$ref": "#/components/schemas/ApiV1ReceiptUploadUrlRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -7879,7 +7925,8 @@
                 "$ref": "#/components/schemas/ApiV1CreateReimbursementRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -7970,7 +8017,8 @@
                 "$ref": "#/components/schemas/ApiV1CreateReimbursementRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -8028,7 +8076,8 @@
                 "$ref": "#/components/schemas/ApiV1ApproveReimbursementRequest"
               }
             }
-          }
+          },
+          "required": false
         },
         "responses": {
           "202": {
@@ -8131,7 +8180,8 @@
                 "$ref": "#/components/schemas/ApiV1DenyReimbursementRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "204": {
@@ -8182,7 +8232,8 @@
                 "$ref": "#/components/schemas/ApiV1MarkReimbursementPaidRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "204": {
@@ -8489,7 +8540,8 @@
                 "$ref": "#/components/schemas/ApiUpdateTransactionRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -8782,7 +8834,8 @@
                 "$ref": "#/components/schemas/InternalTransferAPIRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -9281,7 +9334,8 @@
                 "$ref": "#/components/schemas/CreateWebhookParams"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -9362,7 +9416,8 @@
                 "$ref": "#/components/schemas/UpdateWebhookParams"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -9439,7 +9494,8 @@
                 "$ref": "#/components/schemas/VerifyWebhookParams"
               }
             }
-          }
+          },
+          "required": false
         },
         "responses": {
           "204": {
@@ -10117,6 +10173,10 @@
               }
             ],
             "description": "Information needed to send a real-time payment."
+          },
+          "requireApproval": {
+            "description": "Set to true to submit the recipient for approval instead of creating it. A call is also submitted for approval when the credential only has the recipients:request scope or your organization requires approval for this connection. Mercury creates the recipient once the request is approved.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -10273,7 +10333,8 @@
           "savingsAccount",
           "treasuryAccount",
           "investmentAccount",
-          "creditAccount"
+          "creditAccount",
+          "approvalRequest"
         ],
         "type": "string"
       },
@@ -11159,9 +11220,21 @@
             "description": " Whether or not the invoice can be paid via ach debit.",
             "type": "boolean"
           },
+          "adjustments": {
+            "description": " The amount adjusted off the invoice, in USD. Currently always 0. Null when the invoice's currencyCode isn't USD.",
+            "multipleOf": 0.01,
+            "nullable": true,
+            "type": "number"
+          },
           "amount": {
             "description": " The total amount of the invoice line items plus taxes.",
             "multipleOf": 0.01,
+            "type": "number"
+          },
+          "amountPaid": {
+            "description": " The amount paid toward the invoice, in USD. Never more than the invoice amount. Null when the invoice's currencyCode isn't USD.",
+            "multipleOf": 0.01,
+            "nullable": true,
             "type": "number"
           },
           "canceledAt": {
@@ -11275,6 +11348,12 @@
               "$ref": "#/components/schemas/ApiV1ArLineItemData"
             },
             "type": "array"
+          },
+          "outstandingBalance": {
+            "description": " The amount still owed on the invoice, in the invoice's currency (see currencyCode). Never less than 0, even if the invoice is overpaid. Currently null when currencyCode isn't USD.",
+            "multipleOf": 0.01,
+            "nullable": true,
+            "type": "number"
           },
           "payerMemo": {
             "description": " Memo for the payer of the invoice.",
@@ -11537,9 +11616,21 @@
             "description": " Whether or not the invoice can be paid via ach debit.",
             "type": "boolean"
           },
+          "adjustments": {
+            "description": " The amount adjusted off the invoice, in USD. Currently always 0. Null when the invoice's currencyCode isn't USD.",
+            "multipleOf": 0.01,
+            "nullable": true,
+            "type": "number"
+          },
           "amount": {
             "description": " The total amount of the invoice line items plus taxes",
             "multipleOf": 0.01,
+            "type": "number"
+          },
+          "amountPaid": {
+            "description": " The amount paid toward the invoice, in USD. Never more than the invoice amount. Null when the invoice's currencyCode isn't USD.",
+            "multipleOf": 0.01,
+            "nullable": true,
             "type": "number"
           },
           "canceledAt": {
@@ -11646,6 +11737,12 @@
             "maxLength": 299,
             "minLength": 1,
             "type": "string"
+          },
+          "outstandingBalance": {
+            "description": " The amount still owed on the invoice, in the invoice's currency (see currencyCode). Never less than 0, even if the invoice is overpaid. Currently null when currencyCode isn't USD.",
+            "multipleOf": 0.01,
+            "nullable": true,
+            "type": "number"
           },
           "payerMemo": {
             "description": " Memo for the payer of the invoice.",
@@ -14639,7 +14736,7 @@
             "type": "array"
           },
           "notes": {
-            "description": " The invoice's note, as shown in the Note field of the Books invoice in Mercury. Omitted when it has none.",
+            "description": " The invoice's internal note, not shown to the customer. Omitted when it has none.",
             "nullable": true,
             "type": "string"
           },
@@ -15907,7 +16004,7 @@
         "description": " A row in an income statement or balance sheet.",
         "properties": {
           "amounts": {
-            "description": " The row's own amount for each column, excluding its children.",
+            "description": " The row's own amount for each column, excluding its children. Not signed for display: positive on the row's\n @debitCredit@ side and negative on the opposite side. Zero on summary rows.",
             "items": {
               "$ref": "#/components/schemas/Dollar"
             },
@@ -15926,7 +16023,7 @@
                 "$ref": "#/components/schemas/BooksDebitCredit"
               },
               {
-                "description": " Whether the row's amounts have a natural debit or credit balance."
+                "description": " The side on which the row's @amounts@ and @totalAmounts@ are positive. On a ledger row, it is the ledger's\n own side. On a summary row, it is the normal side of its type: debit for asset and expense, and credit for\n liability, equity, and revenue. On a computed row of a profit and loss statement, it is credit, so a positive\n amount is a profit. To show a ledger row with the sign that it adds to its section, negate its @amounts@ and\n @totalAmounts@ when this side is opposite to the normal side of its type."
               }
             ]
           },
@@ -15975,7 +16072,7 @@
             "nullable": true
           },
           "totalAmounts": {
-            "description": " The row's amount for each column, including all of its children.",
+            "description": " The row's amount for each column, including all of its children, positive on the row's @debitCredit@ side.\n A child, or on a summary row a ledger in its group, whose @debitCredit@ is opposite to this row's is subtracted.",
             "items": {
               "$ref": "#/components/schemas/Dollar"
             },
@@ -16814,7 +16911,7 @@
             "type": "array"
           },
           "notes": {
-            "description": " Optional notes or memo for the accrual source",
+            "description": " Internal note, not shown to customers or vendors",
             "nullable": true,
             "type": "string"
           },
@@ -17190,7 +17287,7 @@
             "nullable": true
           },
           "notes": {
-            "description": " Optional notes or memo for the accrual source",
+            "description": " Internal note, not shown to customers or vendors",
             "nullable": true,
             "type": "string"
           },
@@ -19197,7 +19294,7 @@
             "type": "array"
           },
           "notes": {
-            "description": " An optional note (the Note field of the form).",
+            "description": " An optional internal note, not shown to the customer.",
             "nullable": true,
             "type": "string"
           },
@@ -23322,6 +23419,7 @@
           "reviewBudgetTransactionAssignmentRequest",
           "addPasskey",
           "connectGmailForReceiptMatching",
+          "setUpReceiptMatching",
           "downloadMobileApp",
           "updatePayrollDirectDeposit",
           "completeStateTaxWithholding",
@@ -25059,7 +25157,7 @@
             "nullable": true
           },
           "notes": {
-            "description": " A new note for the invoice.",
+            "description": " A new internal note, not shown to the customer.",
             "nullable": true,
             "type": "string"
           },
@@ -25445,7 +25543,9 @@
           "savingsAccount.balance.updated",
           "treasuryAccount.balance.updated",
           "investmentAccount.balance.updated",
-          "creditAccount.balance.updated"
+          "creditAccount.balance.updated",
+          "approvalRequest.created",
+          "approvalRequest.updated"
         ],
         "type": "string"
       },

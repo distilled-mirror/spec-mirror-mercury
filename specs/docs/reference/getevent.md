@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-04-22T13:48:46.000Z
+updatedAt: 2026-12-07T20:04:50.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -32,7 +32,8 @@ agentTools:
           "savingsAccount",
           "treasuryAccount",
           "investmentAccount",
-          "creditAccount"
+          "creditAccount",
+          "approvalRequest"
         ],
         "type": "string"
       },

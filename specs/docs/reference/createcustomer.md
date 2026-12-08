@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-04-22T13:48:46.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -277,7 +277,8 @@ Create a new customer for the organization
                 "$ref": "#/components/schemas/ApiV1ArCustomerCreateRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

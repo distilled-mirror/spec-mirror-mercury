@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-04-27T22:46:01.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -132,7 +132,8 @@ Update an existing custom expense category for the organization.
                 "$ref": "#/components/schemas/EditCategoryApiRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

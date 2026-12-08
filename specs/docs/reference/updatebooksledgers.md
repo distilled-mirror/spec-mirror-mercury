@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-14T01:57:49.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -484,7 +484,8 @@ Updates up to 100 existing ledgers, i.e. general ledger (GL) accounts, in the or
                 "$ref": "#/components/schemas/UpdateBooksAPILedgersRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

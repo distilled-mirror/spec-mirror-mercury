@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-24T16:48:38.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -96,7 +96,8 @@ Closes the books through `closeDate` (`YYYY-MM-DD`), which must be today or earl
                 "$ref": "#/components/schemas/CreateBooksAPICloseRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-10-16T21:30:03.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -144,7 +144,8 @@ Create a budget as a draft. Add members and publish it from the Mercury dashboar
                 "$ref": "#/components/schemas/ApiV1CreateBudgetRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

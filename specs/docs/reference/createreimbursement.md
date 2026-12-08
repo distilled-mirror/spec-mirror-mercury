@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-13T19:31:44.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -142,7 +142,8 @@ Submit a new reimbursement as the token's user. Only that user can edit or cance
                 "$ref": "#/components/schemas/ApiV1CreateReimbursementRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

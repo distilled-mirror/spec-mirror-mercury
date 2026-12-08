@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-04-22T13:48:46.000Z
+updatedAt: 2026-12-07T20:04:50.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -191,7 +191,9 @@ Update the configuration of an existing webhook endpoint. A webhook that has bee
           "savingsAccount.balance.updated",
           "treasuryAccount.balance.updated",
           "investmentAccount.balance.updated",
-          "creditAccount.balance.updated"
+          "creditAccount.balance.updated",
+          "approvalRequest.created",
+          "approvalRequest.updated"
         ],
         "type": "string"
       },
@@ -241,7 +243,8 @@ Update the configuration of an existing webhook endpoint. A webhook that has bee
                 "$ref": "#/components/schemas/UpdateWebhookParams"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

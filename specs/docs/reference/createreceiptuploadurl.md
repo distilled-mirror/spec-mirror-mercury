@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-04T00:30:23.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -91,7 +91,8 @@ Request a presigned URL to upload a receipt file. The URL expires after five min
                 "$ref": "#/components/schemas/ApiV1ReceiptUploadUrlRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-04T00:43:25.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -278,7 +278,8 @@ The body is optional. Send `{"requireApproval": true}` to get an approval reques
                 "$ref": "#/components/schemas/ApiV1ApproveReimbursementRequest"
               }
             }
-          }
+          },
+          "required": false
         },
         "responses": {
           "202": {

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-06-26T16:08:56.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -249,7 +249,8 @@ Create an invite for a recipient to submit their payment details. Supply a recip
                 "$ref": "#/components/schemas/CreateRecipientInviteApiRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "201": {

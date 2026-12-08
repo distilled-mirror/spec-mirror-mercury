@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-14T01:57:49.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -483,7 +483,8 @@ Edits an existing bill, i.e. an accounts payable record, and returns the updated
                 "$ref": "#/components/schemas/UpdateBooksAPIBillRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

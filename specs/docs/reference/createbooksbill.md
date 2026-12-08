@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-14T01:57:49.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -444,7 +444,8 @@ Creates a single bill, i.e. an accounts payable record of money the organization
                 "$ref": "#/components/schemas/CreateBooksAPIBillRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

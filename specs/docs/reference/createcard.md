@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-06-22T18:02:02.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -557,7 +557,8 @@ Issue a new virtual card.
                 "$ref": "#/components/schemas/CreateCardRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

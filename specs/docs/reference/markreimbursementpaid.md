@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-01T00:22:48.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -74,7 +74,8 @@ Record that the submitter was paid outside Mercury, for example by check or payr
                 "$ref": "#/components/schemas/ApiV1MarkReimbursementPaidRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "204": {

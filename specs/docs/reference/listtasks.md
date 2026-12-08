@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-02T01:09:47.000Z
+updatedAt: 2026-12-07T23:07:41.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -223,6 +223,7 @@ Retrieve a paginated list of tasks for the user who created the API token. Retur
           "reviewBudgetTransactionAssignmentRequest",
           "addPasskey",
           "connectGmailForReceiptMatching",
+          "setUpReceiptMatching",
           "downloadMobileApp",
           "updatePayrollDirectDeposit",
           "completeStateTaxWithholding",

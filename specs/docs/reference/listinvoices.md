@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-04-22T13:48:46.000Z
+updatedAt: 2026-12-07T23:41:00.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -21,9 +21,21 @@ Retrieve a paginated list of invoices. Supports cursor-based pagination with lim
             "description": " Whether or not the invoice can be paid via ach debit.",
             "type": "boolean"
           },
+          "adjustments": {
+            "description": " The amount adjusted off the invoice, in USD. Currently always 0. Null when the invoice's currencyCode isn't USD.",
+            "multipleOf": 0.01,
+            "nullable": true,
+            "type": "number"
+          },
           "amount": {
             "description": " The total amount of the invoice line items plus taxes",
             "multipleOf": 0.01,
+            "type": "number"
+          },
+          "amountPaid": {
+            "description": " The amount paid toward the invoice, in USD. Never more than the invoice amount. Null when the invoice's currencyCode isn't USD.",
+            "multipleOf": 0.01,
+            "nullable": true,
             "type": "number"
           },
           "canceledAt": {
@@ -130,6 +142,12 @@ Retrieve a paginated list of invoices. Supports cursor-based pagination with lim
             "maxLength": 299,
             "minLength": 1,
             "type": "string"
+          },
+          "outstandingBalance": {
+            "description": " The amount still owed on the invoice, in the invoice's currency (see currencyCode). Never less than 0, even if the invoice is overpaid. Currently null when currencyCode isn't USD.",
+            "multipleOf": 0.01,
+            "nullable": true,
+            "type": "number"
           },
           "payerMemo": {
             "description": " Memo for the payer of the invoice.",

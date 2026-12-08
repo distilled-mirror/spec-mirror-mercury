@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-13T19:31:44.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -152,7 +152,8 @@ Replace the fields of an existing reimbursement. Only reimbursements still in re
                 "$ref": "#/components/schemas/ApiV1CreateReimbursementRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-14T01:57:49.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -217,7 +217,8 @@ Sets or clears the opening balance of up to 100 ledgers, i.e. general ledger (GL
                 "$ref": "#/components/schemas/SetBooksAPILedgerOpeningBalancesRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

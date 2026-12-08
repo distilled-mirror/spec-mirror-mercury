@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-02T18:21:21.000Z
+updatedAt: 2026-12-07T20:49:01.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -109,7 +109,7 @@ Returns the journal entries of a Books instance. A journal entry is a balanced s
             "type": "array"
           },
           "notes": {
-            "description": " Optional notes or memo for the accrual source",
+            "description": " Internal note, not shown to customers or vendors",
             "nullable": true,
             "type": "string"
           },
@@ -485,7 +485,7 @@ Returns the journal entries of a Books instance. A journal entry is a balanced s
             "nullable": true
           },
           "notes": {
-            "description": " Optional notes or memo for the accrual source",
+            "description": " Internal note, not shown to customers or vendors",
             "nullable": true,
             "type": "string"
           },

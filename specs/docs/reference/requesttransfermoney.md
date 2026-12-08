@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-09-01T22:39:58.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -251,7 +251,8 @@ Create a transfer between two accounts in your organization that will require ap
                 "$ref": "#/components/schemas/TransferMoneyApprovalRequestAPIRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

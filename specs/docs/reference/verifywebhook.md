@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-04-22T13:48:46.000Z
+updatedAt: 2026-12-07T20:04:50.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -39,7 +39,9 @@ Send a test event to verify the webhook endpoint is properly configured and reac
           "savingsAccount.balance.updated",
           "treasuryAccount.balance.updated",
           "investmentAccount.balance.updated",
-          "creditAccount.balance.updated"
+          "creditAccount.balance.updated",
+          "approvalRequest.created",
+          "approvalRequest.updated"
         ],
         "type": "string"
       }
@@ -82,7 +84,8 @@ Send a test event to verify the webhook endpoint is properly configured and reac
                 "$ref": "#/components/schemas/VerifyWebhookParams"
               }
             }
-          }
+          },
+          "required": false
         },
         "responses": {
           "204": {

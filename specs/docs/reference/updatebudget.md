@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-10-16T21:30:03.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -152,7 +152,8 @@ Update a budget's fields. A draft is edited in place; a published budget gets a 
                 "$ref": "#/components/schemas/ApiV1UpdateBudgetRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

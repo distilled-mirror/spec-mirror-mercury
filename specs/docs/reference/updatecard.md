@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-06-22T18:02:11.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -470,7 +470,8 @@ Update a card's nickname or spending limits.
                 "$ref": "#/components/schemas/UpdateCardRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

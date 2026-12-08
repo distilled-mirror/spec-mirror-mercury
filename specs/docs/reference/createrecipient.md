@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-04-22T13:48:46.000Z
+updatedAt: 2026-12-07T21:59:35.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # Add a new recipient
 
-Create a new recipient for making payments
+Create a new recipient for making payments. Returns 200 with the recipient, or 202 with a pending approval request when the call needs approval.
 
 # OpenAPI definition
 
@@ -78,6 +78,10 @@ Create a new recipient for making payments
               }
             ],
             "description": "Information needed to send a real-time payment."
+          },
+          "requireApproval": {
+            "description": "Set to true to submit the recipient for approval instead of creating it. A call is also submitted for approval when the credential only has the recipients:request scope or your organization requires approval for this connection. Mercury creates the recipient once the request is approved.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -206,6 +210,203 @@ Create a new recipient for making payments
           "country"
         ],
         "type": "object"
+      },
+      "ApprovalActionType": {
+        "description": "The action an approval request runs once approved, such as createRecipient. Mercury can add new values. Clients must accept unknown values.",
+        "enum": [
+          "createRecipient",
+          "approveReimbursement"
+        ],
+        "type": "string"
+      },
+      "ApprovalRequestFailure": {
+        "description": " Why an approved request's action failed.",
+        "properties": {
+          "code": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalRequestFailureCode"
+              },
+              {
+                "description": " What kind of failure stopped the action."
+              }
+            ]
+          },
+          "message": {
+            "description": " Why the action failed, in words. Present only for actions that share their failure reasons.",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
+      "ApprovalRequestFailureCode": {
+        "enum": [
+          "validationFailed",
+          "executionFailed"
+        ],
+        "type": "string"
+      },
+      "ApprovalRequestId": {
+        "description": "ID for the approval request",
+        "format": "uuid",
+        "type": "string"
+      },
+      "ApprovalRequestInput": {
+        "description": "The action's input as submitted, in the shape of the action's own create request body.",
+        "type": "object"
+      },
+      "ApprovalRequestResponse": {
+        "description": " An action that waits for a person's approval before Mercury runs it.",
+        "properties": {
+          "actionType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalActionType"
+              },
+              {
+                "description": " The action Mercury runs once the request is approved, such as @createRecipient@."
+              }
+            ]
+          },
+          "dashboardLink": {
+            "description": " A link to the page in the Mercury app where the request can be approved or rejected.",
+            "type": "string"
+          },
+          "failure": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalRequestFailure"
+              },
+              {
+                "description": " Why the action failed. Present only when the status is @failed@."
+              }
+            ],
+            "nullable": true
+          },
+          "id": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalRequestId"
+              },
+              {
+                "description": " The approval request's id."
+              }
+            ]
+          },
+          "input": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalRequestInput"
+              },
+              {
+                "description": " The action's input as submitted. Present only while the request is pending and your token can read\n the action's resource, such as with @recipients:read@ for @createRecipient@."
+              }
+            ],
+            "nullable": true
+          },
+          "requirement": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalRequirement"
+              },
+              {
+                "description": " Who must approve the request, as decided when it was submitted."
+              }
+            ]
+          },
+          "resourceType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalResourceType"
+              },
+              {
+                "description": " The kind of resource the action creates, such as @recipient@."
+              }
+            ]
+          },
+          "result": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalRequestResult"
+              },
+              {
+                "description": " What the action produced. Present only when the status is @completed@."
+              }
+            ],
+            "nullable": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalRequestStatus"
+              },
+              {
+                "description": " Where the request stands."
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "actionType",
+          "resourceType",
+          "requirement",
+          "dashboardLink"
+        ],
+        "type": "object"
+      },
+      "ApprovalRequestResult": {
+        "description": " What an approved request's action produced once it completed.",
+        "properties": {
+          "resourceId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UUID"
+              },
+              {
+                "description": " The id of the resource the action created, of the request's @resourceType@."
+              }
+            ]
+          }
+        },
+        "required": [
+          "resourceId"
+        ],
+        "type": "object"
+      },
+      "ApprovalRequestStatus": {
+        "enum": [
+          "pending",
+          "approved",
+          "completed",
+          "failed",
+          "rejected",
+          "cancelled",
+          "expired"
+        ],
+        "type": "string"
+      },
+      "ApprovalRequirement": {
+        "enum": [
+          "requesterOrAdmin",
+          "requester",
+          "oneAdmin",
+          "twoAdmins"
+        ],
+        "type": "string"
+      },
+      "ApprovalResourceType": {
+        "description": "The kind of resource an approval request's action creates or acts on, such as recipient. Mercury can add new values. Clients must accept unknown values.",
+        "enum": [
+          "recipient",
+          "reimbursement"
+        ],
+        "type": "string"
       },
       "CheckInfo": {
         "properties": {
@@ -1175,6 +1376,11 @@ Create a new recipient for making payments
         "example": "2016-07-22T00:00:00Z",
         "format": "yyyy-mm-ddThh:MM:ssZ",
         "type": "string"
+      },
+      "UUID": {
+        "example": "00000000-0000-0000-0000-000000000000",
+        "format": "uuid",
+        "type": "string"
       }
     },
     "securitySchemes": {
@@ -1194,7 +1400,7 @@ Create a new recipient for making payments
   "paths": {
     "/recipients": {
       "post": {
-        "description": "Create a new recipient for making payments",
+        "description": "Create a new recipient for making payments. Returns 200 with the recipient, or 202 with a pending approval request when the call needs approval.",
         "operationId": "createRecipient",
         "requestBody": {
           "content": {
@@ -1203,7 +1409,8 @@ Create a new recipient for making payments
                 "$ref": "#/components/schemas/AddRecipientRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -1211,6 +1418,16 @@ Create a new recipient for making payments
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RecipientInfo"
+                }
+              }
+            },
+            "description": ""
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalRequestResponse"
                 }
               }
             },

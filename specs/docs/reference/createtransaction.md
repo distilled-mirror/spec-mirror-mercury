@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-05T00:22:17.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -1753,7 +1753,8 @@ Note that attempting to create a duplicate transaction (same recipient, same acc
                 "$ref": "#/components/schemas/PostTransactionAPIRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-10-16T21:30:03.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -86,7 +86,8 @@ Assign a transaction to a budget so its spend counts against the cycle containin
                 "$ref": "#/components/schemas/ApiV1AssignTransactionRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "204": {

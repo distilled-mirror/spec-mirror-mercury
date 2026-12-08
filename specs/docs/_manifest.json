@@ -3,54 +3,54 @@
   "count": 188,
   "pages": [
     {
-      "page": "https://docs.mercury.com/changelog/account-balance-events-via-webhooksevents-endpoints-now-available",
-      "markdown": "https://docs.mercury.com/changelog/account-balance-events-via-webhooksevents-endpoints-now-available.md",
-      "file": "changelog/account-balance-events-via-webhooksevents-endpoints-now-available.md"
+      "page": "https://docs.mercury.com/changelog/books-api-now-available",
+      "markdown": "https://docs.mercury.com/changelog/books-api-now-available.md",
+      "file": "changelog/books-api-now-available.md"
     },
     {
-      "page": "https://docs.mercury.com/changelog/attachment-uploads-api-now-available",
-      "markdown": "https://docs.mercury.com/changelog/attachment-uploads-api-now-available.md",
-      "file": "changelog/attachment-uploads-api-now-available.md"
+      "page": "https://docs.mercury.com/changelog/budgets-api-now-available",
+      "markdown": "https://docs.mercury.com/changelog/budgets-api-now-available.md",
+      "file": "changelog/budgets-api-now-available.md"
     },
     {
-      "page": "https://docs.mercury.com/changelog/cards-api-now-available",
-      "markdown": "https://docs.mercury.com/changelog/cards-api-now-available.md",
-      "file": "changelog/cards-api-now-available.md"
+      "page": "https://docs.mercury.com/changelog/create-recipients-with-approval-and-approval-requests-api",
+      "markdown": "https://docs.mercury.com/changelog/create-recipients-with-approval-and-approval-requests-api.md",
+      "file": "changelog/create-recipients-with-approval-and-approval-requests-api.md"
     },
     {
-      "page": "https://docs.mercury.com/changelog/categories-api-now-available",
-      "markdown": "https://docs.mercury.com/changelog/categories-api-now-available.md",
-      "file": "changelog/categories-api-now-available.md"
+      "page": "https://docs.mercury.com/changelog/invoicing-api-product-catalog-and-payment-history",
+      "markdown": "https://docs.mercury.com/changelog/invoicing-api-product-catalog-and-payment-history.md",
+      "file": "changelog/invoicing-api-product-catalog-and-payment-history.md"
     },
     {
-      "page": "https://docs.mercury.com/changelog/credit-statement-endpoint-updated-balance-and-transaction-behavior",
-      "markdown": "https://docs.mercury.com/changelog/credit-statement-endpoint-updated-balance-and-transaction-behavior.md",
-      "file": "changelog/credit-statement-endpoint-updated-balance-and-transaction-behavior.md"
+      "page": "https://docs.mercury.com/changelog/issue-single-use-cards-via-api",
+      "markdown": "https://docs.mercury.com/changelog/issue-single-use-cards-via-api.md",
+      "file": "changelog/issue-single-use-cards-via-api.md"
     },
     {
-      "page": "https://docs.mercury.com/changelog/n8n-community-node-launch",
-      "markdown": "https://docs.mercury.com/changelog/n8n-community-node-launch.md",
-      "file": "changelog/n8n-community-node-launch.md"
+      "page": "https://docs.mercury.com/changelog/receipts-api-upload-and-match-receipts",
+      "markdown": "https://docs.mercury.com/changelog/receipts-api-upload-and-match-receipts.md",
+      "file": "changelog/receipts-api-upload-and-match-receipts.md"
     },
     {
-      "page": "https://docs.mercury.com/changelog/safe-api-now-available",
-      "markdown": "https://docs.mercury.com/changelog/safe-api-now-available.md",
-      "file": "changelog/safe-api-now-available.md"
+      "page": "https://docs.mercury.com/changelog/reimbursements-api-now-available",
+      "markdown": "https://docs.mercury.com/changelog/reimbursements-api-now-available.md",
+      "file": "changelog/reimbursements-api-now-available.md"
     },
     {
-      "page": "https://docs.mercury.com/changelog/send-money-api-now-supports-checks-and-domestic-wires-as-payment-methods",
-      "markdown": "https://docs.mercury.com/changelog/send-money-api-now-supports-checks-and-domestic-wires-as-payment-methods.md",
-      "file": "changelog/send-money-api-now-supports-checks-and-domestic-wires-as-payment-methods.md"
+      "page": "https://docs.mercury.com/changelog/send-money-api-wire-fee-options-and-new-countries",
+      "markdown": "https://docs.mercury.com/changelog/send-money-api-wire-fee-options-and-new-countries.md",
+      "file": "changelog/send-money-api-wire-fee-options-and-new-countries.md"
     },
     {
-      "page": "https://docs.mercury.com/changelog/treasury-statements-now-avaliable",
-      "markdown": "https://docs.mercury.com/changelog/treasury-statements-now-avaliable.md",
-      "file": "changelog/treasury-statements-now-avaliable.md"
+      "page": "https://docs.mercury.com/changelog/tasks-api-now-available",
+      "markdown": "https://docs.mercury.com/changelog/tasks-api-now-available.md",
+      "file": "changelog/tasks-api-now-available.md"
     },
     {
-      "page": "https://docs.mercury.com/changelog/vault-api-retrieve-agent-card-credentials",
-      "markdown": "https://docs.mercury.com/changelog/vault-api-retrieve-agent-card-credentials.md",
-      "file": "changelog/vault-api-retrieve-agent-card-credentials.md"
+      "page": "https://docs.mercury.com/changelog/transactions-api-accounting-status-and-new-transaction-types",
+      "markdown": "https://docs.mercury.com/changelog/transactions-api-accounting-status-and-new-transaction-types.md",
+      "file": "changelog/transactions-api-accounting-status-and-new-transaction-types.md"
     },
     {
       "page": "https://docs.mercury.com/docs/api-token-security-policies",

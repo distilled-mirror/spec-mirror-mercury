@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-14T01:57:49.000Z
+updatedAt: 2026-12-07T20:49:01.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -93,7 +93,7 @@ Returns one page of a Books instance's invoices: accounts receivable (AR), money
             "type": "array"
           },
           "notes": {
-            "description": " The invoice's note, as shown in the Note field of the Books invoice in Mercury. Omitted when it has none.",
+            "description": " The invoice's internal note, not shown to the customer. Omitted when it has none.",
             "nullable": true,
             "type": "string"
           },

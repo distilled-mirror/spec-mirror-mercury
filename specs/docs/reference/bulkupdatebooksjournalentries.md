@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-14T01:57:49.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -309,7 +309,8 @@ Updates one or more existing journal entries of a Books instance. Each update na
                 "$ref": "#/components/schemas/UpdateBooksAPIJournalEntriesRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

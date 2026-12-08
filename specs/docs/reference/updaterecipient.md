@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-04-22T13:48:46.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -1210,7 +1210,8 @@ Update an existing recipient's information
                 "$ref": "#/components/schemas/EditRecipientRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

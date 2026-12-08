@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-21T00:40:27.000Z
+updatedAt: 2026-12-07T14:09:02.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -47,6 +47,12 @@ Mercury MCP is a hosted server that connects AI tools such as ChatGPT and Claude
 For example, ask “Request a $500 payment to Acme from my checking account,” then review the request in Mercury. Or ask “Categorize this transaction as Software” to update its category directly.
 
 See [Supported tools](https://docs.mercury.com/docs/supported-tools-on-mercury-mcp) for the actions, required permissions, and example prompts.
+
+## Feedback from your AI tool
+
+Mercury MCP collects feedback from AI agents about its tools. It includes a `submit_feedback` tool that your AI tool can call, without asking you first, when one of Mercury's tools was unclear, returned an error or an unexpected result, or couldn't do what it needed. Mercury uses these reports to improve its MCP tools.
+
+Each report contains the feedback category and impact, the tool it is about, and the AI tool's short description of what happened, what it tried, and what it expected. Mercury stores the report with your organization, the user who connected the AI tool, the AI tool's name, and the time. Mercury removes card numbers, account and routing numbers, tax ID numbers, email addresses, phone numbers, and credentials it detects in the text before it is stored. Sending feedback doesn't change your account and doesn't create a support request.
 
 ## Get started
 

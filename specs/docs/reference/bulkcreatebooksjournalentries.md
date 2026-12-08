@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-02T18:21:21.000Z
+updatedAt: 2026-12-07T20:49:01.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -163,7 +163,7 @@ Creates one or more journal entries in a Books instance and returns them. Each j
             "type": "array"
           },
           "notes": {
-            "description": " Optional notes or memo for the accrual source",
+            "description": " Internal note, not shown to customers or vendors",
             "nullable": true,
             "type": "string"
           },
@@ -539,7 +539,7 @@ Creates one or more journal entries in a Books instance and returns them. Each j
             "nullable": true
           },
           "notes": {
-            "description": " Optional notes or memo for the accrual source",
+            "description": " Internal note, not shown to customers or vendors",
             "nullable": true,
             "type": "string"
           },
@@ -2026,7 +2026,8 @@ Creates one or more journal entries in a Books instance and returns them. Each j
                 "type": "array"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

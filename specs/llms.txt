@@ -32,52 +32,6 @@
   - [Send money to a recipient](https://docs.mercury.com/reference/createtransaction.md): Send money from an account to a recipient. Creates a transaction that will be processed immediately or may require approval.
   - [Get all accounts](https://docs.mercury.com/reference/getaccounts.md): Retrieve a paginated list of the organization's Mercury bank accounts: its checking and savings deposit accounts. Use this endpoint to get the organization's bank and cash balances. Each account…
   - [Create an internal transfer](https://docs.mercury.com/reference/createinternaltransfer.md): Transfer funds between two accounts within the same organization. Supports transfers between depository accounts (checking/savings), from a depository account to a treasury/investment account, and…
-- Recipients
-  - [Get recipient by ID](https://docs.mercury.com/reference/getrecipient.md): Retrieve details of a specific recipient by ID
-  - [Get all recipients](https://docs.mercury.com/reference/getrecipients.md): Retrieve a paginated list of all recipients. Use cursor parameters (start_after, end_before) for pagination.
-  - [Edit information about a specific recipient](https://docs.mercury.com/reference/updaterecipient.md): Update an existing recipient's information
-  - [Add a new recipient](https://docs.mercury.com/reference/createrecipient.md): Create a new recipient for making payments
-  - [Upload a recipient attachment](https://docs.mercury.com/reference/uploadrecipientattachment.md): Upload a tax form attachment for a recipient. The file is uploaded via multipart/form-data. Supported file types include PDF, images (PNG, JPG, GIF), and common document formats. The attachment will…
-  - [List all recipient attachments](https://docs.mercury.com/reference/listrecipientsattachments.md): Retrieve a paginated list of all recipient tax form attachments across all recipients in the organization. Use cursor parameters (start_after, end_before) for pagination.
-  - [Delete a recipient](https://docs.mercury.com/reference/deleterecipient.md): Delete a specific recipient by ID. Fails if the recipient is blocked by scheduled payments, pending approvals, or active ACH authorizations.
-  - Invites
-    - [Create a recipient invite](https://docs.mercury.com/reference/createrecipientinvite.md): Create an invite for a recipient to submit their payment details. Supply a recipientId to invite an existing recipient; omit it to invite someone new, in which case the recipient is created when the…
-    - [Get recipient invite by ID](https://docs.mercury.com/reference/getrecipientinvite.md): Retrieve details of a specific recipient invite by ID.
-    - [List recipient invites](https://docs.mercury.com/reference/listrecipientinvites.md): Retrieve a paginated list of all recipient invites for your organization. Supports filtering by status.
-    - [Delete a recipient invite](https://docs.mercury.com/reference/deleterecipientinvite.md): Delete an active recipient invite.
-- Send Money Requests
-  - [List send money approval requests](https://docs.mercury.com/reference/listsendmoneyapprovalrequests.md): Retrieve a paginated list of send money approval requests for the authenticated organization. Supports filtering by account and status.
-  - [Get send money approval request by ID](https://docs.mercury.com/reference/getsendmoneyapprovalrequest.md)
-- Transfer Money Requests
-  - [Request to transfer money](https://docs.mercury.com/reference/requesttransfermoney.md): Create a transfer between two accounts in your organization that will require approval based on your organization's approval policies.
-  - [List transfer approval requests](https://docs.mercury.com/reference/listtransfermoneyapprovalrequests.md): Retrieve a paginated list of transfer approval requests for the authenticated organization. Supports filtering by source account, destination account, and status.
-  - [Get transfer approval request by ID](https://docs.mercury.com/reference/gettransfermoneyapprovalrequest.md): Retrieve a specific transfer approval request by ID.
-- Treasury
-  - [Get all treasury accounts](https://docs.mercury.com/reference/gettreasury.md): Retrieve a paginated list of all treasury accounts associated with the authenticated organization. Each treasury account includes its current balance (currentBalance), available balance…
-  - [Get treasury transactions](https://docs.mercury.com/reference/gettreasurytransactions.md): Retrieve paginated treasury transactions for a specific treasury account.
-  - [Get treasury account statements](https://docs.mercury.com/reference/gettreasurystatements.md): Retrieve a paginated list of statements for a specific treasury account. Supports cursor-based pagination and filtering by document type.
-- Statements
-  - [Download account statement PDF](https://docs.mercury.com/reference/getstatementpdf.md): Downloads a PDF file for the specified account statement. The response includes a Content-Disposition header for proper file download handling. Returns binary PDF data.
-- Transactions
-  - [Update transaction metadata](https://docs.mercury.com/reference/updatetransaction.md): Update the note and/or category of an existing transaction. Use null values to clear existing data.
-  - [List all transactions](https://docs.mercury.com/reference/listtransactions.md): Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking,…
-  - [Get a transaction by ID](https://docs.mercury.com/reference/gettransactionbyid.md): Retrieve a single transaction by its ID. Returns full transaction details including attachments, check images, and related metadata.
-  - [Upload a transaction attachment](https://docs.mercury.com/reference/uploadtransactionattachment.md): Upload a file attachment to a transaction. The file is uploaded via multipart/form-data. Supported file types include PDF, images (PNG, JPG, GIF), and common document formats.
-- Tasks
-  - [List tasks](https://docs.mercury.com/reference/listtasks.md): Retrieve a paginated list of tasks for the user who created the API token. Returns active tasks, newest first, by default. Supports filtering by status and category.
-  - [Get an active task](https://docs.mercury.com/reference/gettask.md): Retrieve an active task by its ID. Returns 404 if the task is completed or is not visible to the user who created the API token.
-- Categories
-  - [List all categories](https://docs.mercury.com/reference/listcategories.md): Retrieve a paginated list of all available custom expense categories for the organization. Supports cursor-based pagination with limit, order, start_after, and end_before query parameters.
-  - [Create a new category](https://docs.mercury.com/reference/createcategory.md): Create a new custom expense category for the organization.
-  - [Edit a category](https://docs.mercury.com/reference/editcategory.md): Update an existing custom expense category for the organization.
-  - [Delete a category](https://docs.mercury.com/reference/deletecategory.md): Delete a custom expense category for the organization.
-- Merchants
-  - [List merchants](https://docs.mercury.com/reference/listmerchants.md): Retrieve a paginated list of priority merchants that can be used for spend controls like merchant locking. Supports cursor-based pagination with limit, order, start_after, and end_before query…
-- Credit
-  - [List all credit accounts](https://docs.mercury.com/reference/listcredit.md): Retrieve a list of all credit accounts for the organization: its Mercury IO credit card accounts. Each credit account includes its current balance (currentBalance), available balance…
-  - [Get credit account statements](https://docs.mercury.com/reference/getcreditaccountstatements.md): Retrieve historical IO credit statements with cursor-based pagination. Each statement includes its billing period (startDate and endDate), closing balance (endingBalance), and opening balance…
-- Organization
-  - [Get organization information](https://docs.mercury.com/reference/getorganization.md): Retrieve information about your organization including EIN, legal business name, and DBAs.
 - [Accounts Receivable](https://docs.mercury.com/reference/accounts_receivable.md): API for creating and managing invoices
   - Customers
     - [List all customers](https://docs.mercury.com/reference/listcustomers.md): Retrieve a paginated list of customers. Supports cursor-based pagination with limit, order, start_after, and end_before query parameters.
@@ -99,47 +53,8 @@
     - [List all products](https://docs.mercury.com/reference/listproducts.md): Retrieve a paginated list of invoicing products (product catalog items). Supports cursor-based pagination with limit, order, start_after, and end_before query parameters.
     - [Create a product](https://docs.mercury.com/reference/createproduct.md): Create a new invoicing product (product catalog item). The combination of name and unit price must be unique within the organization.
     - [Delete a product](https://docs.mercury.com/reference/deleteproduct.md): Delete an invoicing product (product catalog item). The product is unlinked from line items on open, pending, and recurring invoices.
-- [Events](https://docs.mercury.com/reference/events.md): Track changes to your Mercury resources in real-time with an auditable event stream that captures what changed, when it changed, and the before/after values.
-  - [Get all events](https://docs.mercury.com/reference/getevents.md)
-  - [Get event by ID](https://docs.mercury.com/reference/getevent.md)
-- [Webhooks](https://docs.mercury.com/reference/webhooks.md): Receive real-time notifications when resources in your Mercury account change by configuring webhook endpoints to listen for specific events.
-  - [Create a new webhook endpoint](https://docs.mercury.com/reference/createwebhook.md): Register a new webhook endpoint to receive event notifications
-  - [Update an existing webhook endpoint](https://docs.mercury.com/reference/updatewebhook.md): Update the configuration of an existing webhook endpoint. A webhook that has been disabled due to consecutive delivery failures can be reactivated by setting its status to 'active'.
-  - [Verify a webhook endpoint](https://docs.mercury.com/reference/verifywebhook.md): Send a test event to verify the webhook endpoint is properly configured and reachable. The request body accepts an optional 'eventType' field to specify which event type to test (e.g.,…
-  - [Get webhook endpoint by ID](https://docs.mercury.com/reference/getwebhook.md): Retrieve details of a specific webhook endpoint by ID
-  - [Get webhook endpoints](https://docs.mercury.com/reference/getwebhooks.md): Retrieve a paginated list of all webhook endpoints for your organization. Supports filtering by status.
-  - [Delete a webhook endpoint](https://docs.mercury.com/reference/deletewebhook.md): Delete a webhook endpoint
-- Users
-  - [Get user by ID](https://docs.mercury.com/reference/getuser.md)
-  - [Get all users](https://docs.mercury.com/reference/getusers.md)
-- SAFEs
-  - [Get all SAFEs](https://docs.mercury.com/reference/getsaferequests.md): Retrieve all SAFE (Simple Agreement for Future Equity) requests for your organization.
-  - [Get SAFE by ID](https://docs.mercury.com/reference/getsaferequest.md): Retrieve a specific SAFE request by its ID.
-  - [Download SAFE document](https://docs.mercury.com/reference/getsaferequestdocument.md): Download the PDF document for a specific SAFE request. Returns binary PDF data with a Content-Disposition header.
-- Reimbursements
-  - [List reimbursements](https://docs.mercury.com/reference/listreimbursements.md): Retrieve a paginated list of reimbursements for the organization ordered by creation time, ascending (oldest first) by default. Members without permission to view all of the organization's expenses…
-  - [Create a reimbursement](https://docs.mercury.com/reference/createreimbursement.md): Submit a new reimbursement as the token's user. Only that user can edit or cancel it. Returns the new reimbursement id.
-  - [Get a reimbursement](https://docs.mercury.com/reference/getreimbursement.md): Retrieve details of a specific reimbursement by its id, including its review and payment status. Members without permission to view all of the organization's expenses can only retrieve reimbursements…
-  - [Update a reimbursement](https://docs.mercury.com/reference/updatereimbursement.md): Replace the fields of an existing reimbursement. Only reimbursements still in review can be edited.
-  - [Approve a reimbursement](https://docs.mercury.com/reference/approvereimbursement.md): Approve a submitted reimbursement. Denied, canceled, and paid-outside-Mercury reimbursements can’t be approved. The token’s user needs the “Reimbursement approval and submission” or “Policy…
-  - [Cancel a reimbursement](https://docs.mercury.com/reference/cancelreimbursement.md): Cancel a reimbursement. The submitter can cancel it while it’s in review, or after approval until its payout starts. Denied reimbursements, reimbursements marked paid outside Mercury, and…
-  - [Deny a reimbursement](https://docs.mercury.com/reference/denyreimbursement.md): Deny a submitted reimbursement. The reason is recorded as a reviewer comment. The token's user needs the "Reimbursement approval and submission" or "Policy management and approval" permission, and…
-  - [Mark a reimbursement as paid outside Mercury](https://docs.mercury.com/reference/markreimbursementpaid.md): Record that the submitter was paid outside Mercury, for example by check or payroll. Mercury won’t pay the reimbursement, and its payment status reads as paidOutsideMercury. Denied or canceled…
-  - [Unmark a reimbursement as paid outside Mercury](https://docs.mercury.com/reference/unmarkreimbursementpaid.md): Undo a paid-outside-Mercury mark and return the reimbursement to pending review. The token’s user needs the “Reimbursement approval and submission” or “Policy management and approval” permission, and…
-- Receipts
-  - [List receipts](https://docs.mercury.com/reference/listreceipts.md): Retrieve directly uploaded receipts whose matching result is pending, ordered by creation time, ascending (oldest first) by default. Upload URL requests do not appear until matching starts. Requires…
-  - [Request a receipt upload URL](https://docs.mercury.com/reference/createreceiptuploadurl.md): Request a presigned URL to upload a receipt file. The URL expires after five minutes; replay the request with the same Idempotency-Key to receive a fresh URL for the same receipt. Upload the file,…
-  - [Get a receipt](https://docs.mercury.com/reference/getreceipt.md): Retrieve a directly uploaded receipt and its auto-matching status by id. Uploaders can retrieve their own receipts; reading another uploader's receipt requires see-all expense permission.
-  - [Match a receipt](https://docs.mercury.com/reference/matchreceipt.md): Start matching an uploaded receipt against the organization's transactions (OCR + matcher). Only the uploader can start matching. Poll GET /spend/receipts/{receiptId} for the outcome. Returns 409…
-- Budgets
-  - [List budgets](https://docs.mercury.com/reference/listbudgets.md): Retrieve the organization's non-deleted budgets ordered by creation time, ascending (oldest first) by default. Supports cursor-based pagination with limit, order, start_at, start_after, and…
-  - [Create a budget](https://docs.mercury.com/reference/createbudget.md): Create a budget as a draft. Add members and publish it from the Mercury dashboard.
-  - [Get a budget](https://docs.mercury.com/reference/getbudget.md): Retrieve a budget by id, including its lifecycle status, per-user limit, cadence, and effective window.
-  - [Update a budget](https://docs.mercury.com/reference/updatebudget.md): Update a budget's fields. A draft is edited in place; a published budget gets a new version. Omitted or null fields keep their current value. Frequency cannot change after publication. Effective…
-  - [Archive a budget](https://docs.mercury.com/reference/archivebudget.md): Archive a budget (a published budget becomes archived; a draft becomes deleted). Returns 409 when the budget has an active Agentic Card link.
-  - [Assign a transaction to a budget](https://docs.mercury.com/reference/assigntransactiontobudget.md): Assign a transaction to a budget so its spend counts against the cycle containing the transaction's date. If the assignment would overspend the budget, set allowOverspend to true; omitted and false…
-  - [List a budget's expenditures](https://docs.mercury.com/reference/getbudgetexpenditures.md): List the non-deleted expenditures assigned to a budget, ordered by expenditure creation time, ascending (oldest first) by default. Supports cursor-based pagination with limit, order, start_at,…
-  - [List a budget's members](https://docs.mercury.com/reference/getbudgetmembers.md): List the members of a budget and their current or final cycle spend, ordered by the creation time of each budget member's assignment record, ascending (oldest first) by default. Supports cursor-based…
+- Auto Transfer Rules
+  - [Get all auto-transfer rules](https://docs.mercury.com/reference/getautotransferrules.md): Retrieve a paginated list of the organization's active auto-transfer rules: rules that distribute fixed amounts or percentages of an account's balance to other accounts, and rules that keep an…
 - [Books](https://docs.mercury.com/reference/books.md): API endpoints for working with Mercury's bookkeeping tools
   - [Books API Use Cases](https://docs.mercury.com/reference/books-api-use-cases.md): Categorize transactions, post journal entries, manage your chart of accounts, and pull financial statements from your own systems.
   - [Books MCP Setup](https://docs.mercury.com/reference/books-mcp-setup.md): Connecting an AI Agent to Books via our MCP
@@ -187,6 +102,15 @@
   - [Close the books](https://docs.mercury.com/reference/createbooksclose.md): Closes the books through `closeDate` (`YYYY-MM-DD`), which must be today or earlier (UTC) and after the latest close date, or, when the books have never been closed, on or after the day the books'…
   - [Match a payment to payroll runs](https://docs.mercury.com/reference/matchbookspayrollpayment.md): Records that a transaction's line entry, a bank withdrawal, paid one or more payroll runs, i.e. matches the payment to them. Payroll runs come from the organization's connected payroll provider; each…
   - [List vendors with their IDs](https://docs.mercury.com/reference/getbooksvendors.md): Lists the vendors of a Books instance, i.e. a party bills (accounts payable) are owed to, with the IDs it goes by. Use it to find the vendor to pass to createBooksBill. A Books vendor is a banking…
+- Budgets
+  - [List budgets](https://docs.mercury.com/reference/listbudgets.md): Retrieve the organization's non-deleted budgets ordered by creation time, ascending (oldest first) by default. Supports cursor-based pagination with limit, order, start_at, start_after, and…
+  - [Create a budget](https://docs.mercury.com/reference/createbudget.md): Create a budget as a draft. Add members and publish it from the Mercury dashboard.
+  - [Get a budget](https://docs.mercury.com/reference/getbudget.md): Retrieve a budget by id, including its lifecycle status, per-user limit, cadence, and effective window.
+  - [Update a budget](https://docs.mercury.com/reference/updatebudget.md): Update a budget's fields. A draft is edited in place; a published budget gets a new version. Omitted or null fields keep their current value. Frequency cannot change after publication. Effective…
+  - [Archive a budget](https://docs.mercury.com/reference/archivebudget.md): Archive a budget (a published budget becomes archived; a draft becomes deleted). Returns 409 when the budget has an active Agentic Card link.
+  - [Assign a transaction to a budget](https://docs.mercury.com/reference/assigntransactiontobudget.md): Assign a transaction to a budget so its spend counts against the cycle containing the transaction's date. If the assignment would overspend the budget, set allowOverspend to true; omitted and false…
+  - [List a budget's expenditures](https://docs.mercury.com/reference/getbudgetexpenditures.md): List the non-deleted expenditures assigned to a budget, ordered by expenditure creation time, ascending (oldest first) by default. Supports cursor-based pagination with limit, order, start_at,…
+  - [List a budget's members](https://docs.mercury.com/reference/getbudgetmembers.md): List the members of a budget and their current or final cycle spend, ordered by the creation time of each budget member's assignment record, ascending (oldest first) by default. Supports cursor-based…
 - [Cards](https://docs.mercury.com/reference/cards.md): Issue and manage cards.
   - [List cards](https://docs.mercury.com/reference/listcards.md): Retrieve a paginated list of cards.
   - [Create a card](https://docs.mercury.com/reference/createcard.md): Issue a new virtual card.
@@ -195,10 +119,86 @@
   - [Cancel a card](https://docs.mercury.com/reference/cancelcard.md): Permanently cancel a card. This action cannot be undone.
   - [Freeze a card](https://docs.mercury.com/reference/freezecard.md): Temporarily freeze a card. The card must be active.
   - [Unfreeze a card](https://docs.mercury.com/reference/unfreezecard.md): Unfreeze a previously frozen card, restoring it to active status.
+- Categories
+  - [List all categories](https://docs.mercury.com/reference/listcategories.md): Retrieve a paginated list of all available custom expense categories for the organization. Supports cursor-based pagination with limit, order, start_after, and end_before query parameters.
+  - [Create a new category](https://docs.mercury.com/reference/createcategory.md): Create a new custom expense category for the organization.
+  - [Edit a category](https://docs.mercury.com/reference/editcategory.md): Update an existing custom expense category for the organization.
+  - [Delete a category](https://docs.mercury.com/reference/deletecategory.md): Delete a custom expense category for the organization.
+- Credit
+  - [List all credit accounts](https://docs.mercury.com/reference/listcredit.md): Retrieve a list of all credit accounts for the organization: its Mercury IO credit card accounts. Each credit account includes its current balance (currentBalance), available balance…
+  - [Get credit account statements](https://docs.mercury.com/reference/getcreditaccountstatements.md): Retrieve historical IO credit statements with cursor-based pagination. Each statement includes its billing period (startDate and endDate), closing balance (endingBalance), and opening balance…
+- [Events](https://docs.mercury.com/reference/events.md): Track changes to your Mercury resources in real-time with an auditable event stream that captures what changed, when it changed, and the before/after values.
+  - [Get all events](https://docs.mercury.com/reference/getevents.md)
+  - [Get event by ID](https://docs.mercury.com/reference/getevent.md)
+- Merchants
+  - [List merchants](https://docs.mercury.com/reference/listmerchants.md): Retrieve a paginated list of priority merchants that can be used for spend controls like merchant locking. Supports cursor-based pagination with limit, order, start_after, and end_before query…
+- Organization
+  - [Get organization information](https://docs.mercury.com/reference/getorganization.md): Retrieve information about your organization including EIN, legal business name, and DBAs.
+- Receipts
+  - [List receipts](https://docs.mercury.com/reference/listreceipts.md): Retrieve directly uploaded receipts whose matching result is pending, ordered by creation time, ascending (oldest first) by default. Upload URL requests do not appear until matching starts. Requires…
+  - [Request a receipt upload URL](https://docs.mercury.com/reference/createreceiptuploadurl.md): Request a presigned URL to upload a receipt file. The URL expires after five minutes; replay the request with the same Idempotency-Key to receive a fresh URL for the same receipt. Upload the file,…
+  - [Get a receipt](https://docs.mercury.com/reference/getreceipt.md): Retrieve a directly uploaded receipt and its auto-matching status by id. Uploaders can retrieve their own receipts; reading another uploader's receipt requires see-all expense permission.
+  - [Match a receipt](https://docs.mercury.com/reference/matchreceipt.md): Start matching an uploaded receipt against the organization's transactions (OCR + matcher). Only the uploader can start matching. Poll GET /spend/receipts/{receiptId} for the outcome. Returns 409…
+- Recipients
+  - [Get recipient by ID](https://docs.mercury.com/reference/getrecipient.md): Retrieve details of a specific recipient by ID
+  - [Get all recipients](https://docs.mercury.com/reference/getrecipients.md): Retrieve a paginated list of all recipients. Use cursor parameters (start_after, end_before) for pagination.
+  - [Edit information about a specific recipient](https://docs.mercury.com/reference/updaterecipient.md): Update an existing recipient's information
+  - [Add a new recipient](https://docs.mercury.com/reference/createrecipient.md): Create a new recipient for making payments. Returns 200 with the recipient, or 202 with a pending approval request when the call needs approval.
+  - [Upload a recipient attachment](https://docs.mercury.com/reference/uploadrecipientattachment.md): Upload a tax form attachment for a recipient. The file is uploaded via multipart/form-data. Supported file types include PDF, images (PNG, JPG, GIF), and common document formats. The attachment will…
+  - [List all recipient attachments](https://docs.mercury.com/reference/listrecipientsattachments.md): Retrieve a paginated list of all recipient tax form attachments across all recipients in the organization. Use cursor parameters (start_after, end_before) for pagination.
+  - [Delete a recipient](https://docs.mercury.com/reference/deleterecipient.md): Delete a specific recipient by ID. Fails if the recipient is blocked by scheduled payments, pending approvals, or active ACH authorizations.
+  - Invites
+    - [Create a recipient invite](https://docs.mercury.com/reference/createrecipientinvite.md): Create an invite for a recipient to submit their payment details. Supply a recipientId to invite an existing recipient; omit it to invite someone new, in which case the recipient is created when the…
+    - [Get recipient invite by ID](https://docs.mercury.com/reference/getrecipientinvite.md): Retrieve details of a specific recipient invite by ID.
+    - [List recipient invites](https://docs.mercury.com/reference/listrecipientinvites.md): Retrieve a paginated list of all recipient invites for your organization. Supports filtering by status.
+    - [Delete a recipient invite](https://docs.mercury.com/reference/deleterecipientinvite.md): Delete an active recipient invite.
+- Reimbursements
+  - [List reimbursements](https://docs.mercury.com/reference/listreimbursements.md): Retrieve a paginated list of reimbursements for the organization ordered by creation time, ascending (oldest first) by default. Members without permission to view all of the organization's expenses…
+  - [Create a reimbursement](https://docs.mercury.com/reference/createreimbursement.md): Submit a new reimbursement as the token's user. Only that user can edit or cancel it. Returns the new reimbursement id.
+  - [Get a reimbursement](https://docs.mercury.com/reference/getreimbursement.md): Retrieve details of a specific reimbursement by its id, including its review and payment status. Members without permission to view all of the organization's expenses can only retrieve reimbursements…
+  - [Update a reimbursement](https://docs.mercury.com/reference/updatereimbursement.md): Replace the fields of an existing reimbursement. Only reimbursements still in review can be edited.
+  - [Approve a reimbursement](https://docs.mercury.com/reference/approvereimbursement.md): Approve a submitted reimbursement. Denied, canceled, and paid-outside-Mercury reimbursements can’t be approved. The token’s user needs the “Reimbursement approval and submission” or “Policy…
+  - [Cancel a reimbursement](https://docs.mercury.com/reference/cancelreimbursement.md): Cancel a reimbursement. The submitter can cancel it while it’s in review, or after approval until its payout starts. Denied reimbursements, reimbursements marked paid outside Mercury, and…
+  - [Deny a reimbursement](https://docs.mercury.com/reference/denyreimbursement.md): Deny a submitted reimbursement. The reason is recorded as a reviewer comment. The token's user needs the "Reimbursement approval and submission" or "Policy management and approval" permission, and…
+  - [Mark a reimbursement as paid outside Mercury](https://docs.mercury.com/reference/markreimbursementpaid.md): Record that the submitter was paid outside Mercury, for example by check or payroll. Mercury won’t pay the reimbursement, and its payment status reads as paidOutsideMercury. Denied or canceled…
+  - [Unmark a reimbursement as paid outside Mercury](https://docs.mercury.com/reference/unmarkreimbursementpaid.md): Undo a paid-outside-Mercury mark and return the reimbursement to pending review. The token’s user needs the “Reimbursement approval and submission” or “Policy management and approval” permission, and…
+- SAFEs
+  - [Get all SAFEs](https://docs.mercury.com/reference/getsaferequests.md): Retrieve all SAFE (Simple Agreement for Future Equity) requests for your organization.
+  - [Get SAFE by ID](https://docs.mercury.com/reference/getsaferequest.md): Retrieve a specific SAFE request by its ID.
+  - [Download SAFE document](https://docs.mercury.com/reference/getsaferequestdocument.md): Download the PDF document for a specific SAFE request. Returns binary PDF data with a Content-Disposition header.
+- Send Money Requests
+  - [List send money approval requests](https://docs.mercury.com/reference/listsendmoneyapprovalrequests.md): Retrieve a paginated list of send money approval requests for the authenticated organization. Supports filtering by account and status.
+  - [Get send money approval request by ID](https://docs.mercury.com/reference/getsendmoneyapprovalrequest.md)
+- Statements
+  - [Download account statement PDF](https://docs.mercury.com/reference/getstatementpdf.md): Downloads a PDF file for the specified account statement. The response includes a Content-Disposition header for proper file download handling. Returns binary PDF data.
+- Tasks
+  - [List tasks](https://docs.mercury.com/reference/listtasks.md): Retrieve a paginated list of tasks for the user who created the API token. Returns active tasks, newest first, by default. Supports filtering by status and category.
+  - [Get an active task](https://docs.mercury.com/reference/gettask.md): Retrieve an active task by its ID. Returns 404 if the task is completed or is not visible to the user who created the API token.
+- Transactions
+  - [Update transaction metadata](https://docs.mercury.com/reference/updatetransaction.md): Update the note and/or category of an existing transaction. Use null values to clear existing data.
+  - [List all transactions](https://docs.mercury.com/reference/listtransactions.md): Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking,…
+  - [Get a transaction by ID](https://docs.mercury.com/reference/gettransactionbyid.md): Retrieve a single transaction by its ID. Returns full transaction details including attachments, check images, and related metadata.
+  - [Upload a transaction attachment](https://docs.mercury.com/reference/uploadtransactionattachment.md): Upload a file attachment to a transaction. The file is uploaded via multipart/form-data. Supported file types include PDF, images (PNG, JPG, GIF), and common document formats.
+- Transfer Money Requests
+  - [Request to transfer money](https://docs.mercury.com/reference/requesttransfermoney.md): Create a transfer between two accounts in your organization that will require approval based on your organization's approval policies.
+  - [List transfer approval requests](https://docs.mercury.com/reference/listtransfermoneyapprovalrequests.md): Retrieve a paginated list of transfer approval requests for the authenticated organization. Supports filtering by source account, destination account, and status.
+  - [Get transfer approval request by ID](https://docs.mercury.com/reference/gettransfermoneyapprovalrequest.md): Retrieve a specific transfer approval request by ID.
+- Treasury
+  - [Get all treasury accounts](https://docs.mercury.com/reference/gettreasury.md): Retrieve a paginated list of all treasury accounts associated with the authenticated organization. Each treasury account includes its current balance (currentBalance), available balance…
+  - [Get treasury transactions](https://docs.mercury.com/reference/gettreasurytransactions.md): Retrieve paginated treasury transactions for a specific treasury account.
+  - [Get treasury account statements](https://docs.mercury.com/reference/gettreasurystatements.md): Retrieve a paginated list of statements for a specific treasury account. Supports cursor-based pagination and filtering by document type.
+- Users
+  - [Get user by ID](https://docs.mercury.com/reference/getuser.md)
+  - [Get all users](https://docs.mercury.com/reference/getusers.md)
 - [Vault](https://docs.mercury.com/reference/vault.md): Access sensitive card data for agent cards.
   - [Reveal card details](https://docs.mercury.com/reference/revealcardpan.md): Retrieve the full card number, expiration date, and CVC for a card. Available for agentic cards only.
-- Auto Transfer Rules
-  - [Get all auto-transfer rules](https://docs.mercury.com/reference/getautotransferrules.md): Retrieve a paginated list of the organization's active auto-transfer rules: rules that distribute fixed amounts or percentages of an account's balance to other accounts, and rules that keep an…
+- [Webhooks](https://docs.mercury.com/reference/webhooks.md): Receive real-time notifications when resources in your Mercury account change by configuring webhook endpoints to listen for specific events.
+  - [Create a new webhook endpoint](https://docs.mercury.com/reference/createwebhook.md): Register a new webhook endpoint to receive event notifications
+  - [Update an existing webhook endpoint](https://docs.mercury.com/reference/updatewebhook.md): Update the configuration of an existing webhook endpoint. A webhook that has been disabled due to consecutive delivery failures can be reactivated by setting its status to 'active'.
+  - [Verify a webhook endpoint](https://docs.mercury.com/reference/verifywebhook.md): Send a test event to verify the webhook endpoint is properly configured and reachable. The request body accepts an optional 'eventType' field to specify which event type to test (e.g.,…
+  - [Get webhook endpoint by ID](https://docs.mercury.com/reference/getwebhook.md): Retrieve details of a specific webhook endpoint by ID
+  - [Get webhook endpoints](https://docs.mercury.com/reference/getwebhooks.md): Retrieve a paginated list of all webhook endpoints for your organization. Supports filtering by status.
+  - [Delete a webhook endpoint](https://docs.mercury.com/reference/deletewebhook.md): Delete a webhook endpoint
 
 ## API Reference: OAuth2 API
 - [Start OAuth2 web flow](https://docs.mercury.com/reference/startoauth2flow.md): Initiates the OAuth2 authorization flow. Redirects the user to Mercury's consent page.
@@ -217,13 +217,13 @@
 - [Send an international wire](https://docs.mercury.com/recipes/send-an-international-wire.md)
 
 ## Changelog
-- [Vault API: Retrieve agent card credentials](https://docs.mercury.com/changelog/vault-api-retrieve-agent-card-credentials.md)
-- [Credit Statement Endpoint: Updated balance and transaction behavior](https://docs.mercury.com/changelog/credit-statement-endpoint-updated-balance-and-transaction-behavior.md)
-- [Issue and manage cards via API](https://docs.mercury.com/changelog/cards-api-now-available.md)
-- [Categories API now supports create, edit, and delete](https://docs.mercury.com/changelog/categories-api-now-available.md)
-- [Send Money API now supports checks and domestic wires as payment methods](https://docs.mercury.com/changelog/send-money-api-now-supports-checks-and-domestic-wires-as-payment-methods.md)
-- [n8n community node launch](https://docs.mercury.com/changelog/n8n-community-node-launch.md)
-- [Treasury API now supports statements](https://docs.mercury.com/changelog/treasury-statements-now-avaliable.md)
-- [SAFE API now available](https://docs.mercury.com/changelog/safe-api-now-available.md)
-- [Account Balance Events via Webhooks/Events endpoints now available](https://docs.mercury.com/changelog/account-balance-events-via-webhooksevents-endpoints-now-available.md)
-- [Attachment uploads API now available](https://docs.mercury.com/changelog/attachment-uploads-api-now-available.md)
+- [Create recipients with approval, and the new Approval Requests API](https://docs.mercury.com/changelog/create-recipients-with-approval-and-approval-requests-api.md)
+- [Tasks API now available](https://docs.mercury.com/changelog/tasks-api-now-available.md)
+- [Reimbursements API now available](https://docs.mercury.com/changelog/reimbursements-api-now-available.md)
+- [Transactions API: accounting status](https://docs.mercury.com/changelog/transactions-api-accounting-status-and-new-transaction-types.md)
+- [Send Money API: wire fee options](https://docs.mercury.com/changelog/send-money-api-wire-fee-options-and-new-countries.md)
+- [Books API: programmatic access to your general ledger](https://docs.mercury.com/changelog/books-api-now-available.md)
+- [Invoicing API: product catalog and payment history](https://docs.mercury.com/changelog/invoicing-api-product-catalog-and-payment-history.md)
+- [Receipts API: upload and match receipts](https://docs.mercury.com/changelog/receipts-api-upload-and-match-receipts.md)
+- [Issue single-use cards via API](https://docs.mercury.com/changelog/issue-single-use-cards-via-api.md)
+- [Budgets API now available](https://docs.mercury.com/changelog/budgets-api-now-available.md)

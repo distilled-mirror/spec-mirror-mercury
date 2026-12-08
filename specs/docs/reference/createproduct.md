@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-14T00:47:22.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -140,7 +140,8 @@ Create a new invoicing product (product catalog item). The combination of name a
                 "$ref": "#/components/schemas/ApiV1ArProductCreateRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

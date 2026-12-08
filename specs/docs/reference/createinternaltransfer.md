@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-05T00:22:17.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -1610,7 +1610,8 @@ Transfer funds between two accounts within the same organization. Supports trans
                 "$ref": "#/components/schemas/InternalTransferAPIRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-27T17:56:19.000Z
+updatedAt: 2026-12-07T15:02:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -150,7 +150,8 @@ Records that a transaction's line entry, a bank withdrawal, paid one or more pay
                 "$ref": "#/components/schemas/MatchBooksAPIPayrollPaymentRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "204": {
