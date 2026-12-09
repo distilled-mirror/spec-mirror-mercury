@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-09-11T19:32:16.000Z
+updatedAt: 2026-12-08T22:43:38.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -734,7 +734,7 @@ See [Getting Started](https://docs.mercury.com/docs/getting-started) to generate
 Set these up before your first request:
 
 - **API Token Scopes**: Read actions require a read-only token. Create actions require a read-write token bound to an allowlisted IP address (see [Getting Started](https://docs.mercury.com/docs/getting-started) and [API token security policies](https://docs.mercury.com/docs/api-token-security-policies)).
-- **Plan, Cards, and ACH Setup**: Invoicing requires a paid plan, and card payments need a connected Stripe account. The [Invoicing guide](https://docs.mercury.com/docs/invoicing) covers the plan, Stripe, and ACH prerequisites in full.
+- **Plan, Cards, and ACH Setup**: The [Invoicing guide](https://docs.mercury.com/docs/invoicing) covers the pricing plans, Stripe, and ACH Debit prerequisites in full.
 - **Destination Account**: Call `GET /accounts` and note the `id` of the checking or savings account where invoice payments should land.
 - **Test in Sandbox**: The Accounts Receivable API works in Mercury's sandbox. Point requests at `https://api-sandbox.mercury.com/api/v1` with a sandbox-created token to test the full flow before going live. See [Using the Mercury Sandbox](https://docs.mercury.com/docs/using-mercury-sandbox).
 

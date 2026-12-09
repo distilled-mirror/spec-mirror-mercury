@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-07T15:02:57.000Z
+updatedAt: 2026-12-08T14:28:23.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -33,7 +33,8 @@ The body is optional. Send `{"requireApproval": true}` to get an approval reques
         "description": "The action an approval request runs once approved, such as createRecipient. Mercury can add new values. Clients must accept unknown values.",
         "enum": [
           "createRecipient",
-          "approveReimbursement"
+          "approveReimbursement",
+          "deleteRecipient"
         ],
         "type": "string"
       },

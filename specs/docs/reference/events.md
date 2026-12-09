@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-02-19T00:44:36.000Z
+updatedAt: 2026-12-08T14:33:42.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -8,7 +8,7 @@ agentTools:
 
 Track changes to your Mercury resources in real-time with an auditable event stream that captures what changed, when it changed, and the before/after values.
 
-The Events API serves as an auditable event history trail of how Mercury resources, like Transactions, transition over time.
+The Events API serves as an auditable event history trail of how Mercury resources, like Transactions and Approval Requests, transition over time.
 
 ## How Events Work
 
@@ -90,3 +90,41 @@ Below are the following resources and fields that are supported through the Even
 * `availableBalance` - The balance that can be spent. For non-treasury accounts, this is the current balance minus the sum of pending debits. For credit accounts, this is usually negative, and the amount available for spending is given by this figure plus the account's credit limit.
 * `currentBalance` - The sum of settled transactions on the account; ignores pending transactions.
 * `inFlightBalance` - The sum of pending incoming transfers to the account from other accounts of the same organization
+
+## Approval Request
+
+Events for an [approval request](https://docs.mercury.com/reference/approval-requests) use the resource type `approvalRequest`. The event's `resourceId` is the approval request's `id`.
+
+A `create` event is recorded when an action is submitted for approval. An `update` event is recorded when the request is approved, rejected, cancelled or expired, and when its approved action completes or fails. Approval requests are never deleted.
+
+* `actionType` - The action Mercury runs once the request is approved, such as `createRecipient`. Set when the request is created.
+* `resourceType` - The kind of resource the action creates, such as `recipient`. Set when the request is created.
+* `status` - Where the request stands (pending, approved, completed, failed, rejected, cancelled, expired)
+* `failureCode` - Why the approved action failed (validationFailed, executionFailed). Present only when the status is failed.
+* `resourceId` - The id of the resource the action created. Set when the action completes.
+
+Events never include the action's input. To read it, use [Get an approval request](https://docs.mercury.com/reference/getapprovalrequest).
+
+### Example
+
+When a pending request is approved, the event would look like:
+
+```json
+{
+  "id": "5d0c1a7e-d3a1-11f1-9b1c-6f2f0c1f4a10",
+  "resourceType": "approvalRequest",
+  "resourceId": "3f6b7c52-d39f-11f1-8a44-0b8e2d7c9e55",
+  "operationType": "update",
+  "resourceVersion": 2,
+  "occurredAt": "2026-12-08T00:00:00.000000Z",
+  "changedPaths": [
+    "status"
+  ],
+  "mergePatch": {
+    "status": "approved"
+  },
+  "previousValues": {
+    "status": "pending"
+  }
+}
+```

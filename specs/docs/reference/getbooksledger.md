@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-11-14T01:57:49.000Z
+updatedAt: 2026-12-08T19:35:24.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # Retrieve a ledger (general ledger account)
 
-Returns a single ledger, i.e. a general ledger (GL) account in the organization's chart of accounts, by its ledger ID. The response includes the account's name, sort code (account number), type, subtype, normal balance (debit or credit), financial account type, and parent ledger ID, and which changes the system allows: whether it is a required ledger (`isRequired`, `requiredLedgerPurpose`), whether line entries can be manually added to or removed from it (`editable`), and whether it can be deleted now (`deletable`) and, if not, why (`deleteBlockedReason`), as described for getBooksLedgers. Use this when you already know the ledger ID, for example one referenced by a journal entry line entry. To discover ledger IDs or browse the whole chart of accounts, use the list ledgers endpoint (getBooksLedgers) instead.
+Returns a single ledger, i.e. a general ledger (GL) account in the organization's chart of accounts, by its ledger ID. The response includes the account's name, sort code (account number), type, subtype, normal balance (debit or credit), financial account type, whether the cash flow report counts it as cash (`isCashLedger`), and parent ledger ID, and which changes the system allows: whether it is a required ledger (`isRequired`, `requiredLedgerPurpose`), whether line entries can be manually added to or removed from it (`editable`), and whether it can be deleted now (`deletable`) and, if not, why (`deleteBlockedReason`), as described for getBooksLedgers. Use this when you already know the ledger ID, for example one referenced by a journal entry line entry. To discover ledger IDs or browse the whole chart of accounts, use the list ledgers endpoint (getBooksLedgers) instead.
 
 # OpenAPI definition
 
@@ -62,6 +62,10 @@ Returns a single ledger, i.e. a general ledger (GL) account in the organization'
             "example": "7JRNsKwy2Lw66caxVU7WGC",
             "format": "base58 (max length 22)",
             "type": "string"
+          },
+          "isCashLedger": {
+            "description": " Whether the cash flow report (getBooksCashFlow) counts this ledger as cash. The balance of a cash ledger is in the report's `startingBalances`, `endingBalances`, `startingCashBalances`, and `endingCashBalances`. Ledgers with a `financialAccountType` of `bankAccount`, `prepaidCard`, or `payments` are cash ledgers. Ledgers with a different `financialAccountType` (for example `treasury`, `investment`, `creditCard`, or `loan`) are not cash ledgers, and ledgers created through this API are not cash ledgers. The name, type, sub-type, or sort code of a ledger does not make it a cash ledger. This API can't change this value.",
+            "type": "boolean"
           },
           "isRequired": {
             "description": " Whether the ledger is a required ledger, which the accounting system needs to operate. Required ledgers can't be deleted, and only their `name`, `sortCode`, and `parentId` can be changed.",
@@ -134,6 +138,7 @@ Returns a single ledger, i.e. a general ledger (GL) account in the organization'
           "type",
           "subType",
           "debitCredit",
+          "isCashLedger",
           "isRequired",
           "editable",
           "deletable"
@@ -274,7 +279,7 @@ Returns a single ledger, i.e. a general ledger (GL) account in the organization'
   "paths": {
     "/books/ledger/{ledgerId}": {
       "get": {
-        "description": "Returns a single ledger, i.e. a general ledger (GL) account in the organization's chart of accounts, by its ledger ID. The response includes the account's name, sort code (account number), type, subtype, normal balance (debit or credit), financial account type, and parent ledger ID, and which changes the system allows: whether it is a required ledger (`isRequired`, `requiredLedgerPurpose`), whether line entries can be manually added to or removed from it (`editable`), and whether it can be deleted now (`deletable`) and, if not, why (`deleteBlockedReason`), as described for getBooksLedgers. Use this when you already know the ledger ID, for example one referenced by a journal entry line entry. To discover ledger IDs or browse the whole chart of accounts, use the list ledgers endpoint (getBooksLedgers) instead.",
+        "description": "Returns a single ledger, i.e. a general ledger (GL) account in the organization's chart of accounts, by its ledger ID. The response includes the account's name, sort code (account number), type, subtype, normal balance (debit or credit), financial account type, whether the cash flow report counts it as cash (`isCashLedger`), and parent ledger ID, and which changes the system allows: whether it is a required ledger (`isRequired`, `requiredLedgerPurpose`), whether line entries can be manually added to or removed from it (`editable`), and whether it can be deleted now (`deletable`) and, if not, why (`deleteBlockedReason`), as described for getBooksLedgers. Use this when you already know the ledger ID, for example one referenced by a journal entry line entry. To discover ledger IDs or browse the whole chart of accounts, use the list ledgers endpoint (getBooksLedgers) instead.",
         "operationId": "getBooksLedger",
         "parameters": [
           {

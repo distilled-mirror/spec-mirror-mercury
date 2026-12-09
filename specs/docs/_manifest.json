@@ -1,6 +1,6 @@
 {
   "source": "https://docs.mercury.com/llms.txt",
-  "count": 188,
+  "count": 193,
   "pages": [
     {
       "page": "https://docs.mercury.com/changelog/books-api-now-available",
@@ -183,6 +183,11 @@
       "file": "reference/assigntransactiontobudget.md"
     },
     {
+      "page": "https://docs.mercury.com/reference/attachuploadtotransaction",
+      "markdown": "https://docs.mercury.com/reference/attachuploadtotransaction.md",
+      "file": "reference/attachuploadtotransaction.md"
+    },
+    {
       "page": "https://docs.mercury.com/reference/books",
       "markdown": "https://docs.mercury.com/reference/books.md",
       "file": "reference/books.md"
@@ -218,6 +223,11 @@
       "file": "reference/bulkupdatebooksjournalentries.md"
     },
     {
+      "page": "https://docs.mercury.com/reference/cancelapprovalrequest",
+      "markdown": "https://docs.mercury.com/reference/cancelapprovalrequest.md",
+      "file": "reference/cancelapprovalrequest.md"
+    },
+    {
       "page": "https://docs.mercury.com/reference/cancelcard",
       "markdown": "https://docs.mercury.com/reference/cancelcard.md",
       "file": "reference/cancelcard.md"
@@ -241,6 +251,11 @@
       "page": "https://docs.mercury.com/reference/categorizebookstransactions",
       "markdown": "https://docs.mercury.com/reference/categorizebookstransactions.md",
       "file": "reference/categorizebookstransactions.md"
+    },
+    {
+      "page": "https://docs.mercury.com/reference/createattachmentuploadurl",
+      "markdown": "https://docs.mercury.com/reference/createattachmentuploadurl.md",
+      "file": "reference/createattachmentuploadurl.md"
     },
     {
       "page": "https://docs.mercury.com/reference/createbooksbill",
@@ -416,6 +431,11 @@
       "page": "https://docs.mercury.com/reference/getaccountstatements",
       "markdown": "https://docs.mercury.com/reference/getaccountstatements.md",
       "file": "reference/getaccountstatements.md"
+    },
+    {
+      "page": "https://docs.mercury.com/reference/getapprovalrequest",
+      "markdown": "https://docs.mercury.com/reference/getapprovalrequest.md",
+      "file": "reference/getapprovalrequest.md"
     },
     {
       "page": "https://docs.mercury.com/reference/getautotransferrules",
@@ -706,6 +726,11 @@
       "page": "https://docs.mercury.com/reference/listaccounttransactions",
       "markdown": "https://docs.mercury.com/reference/listaccounttransactions.md",
       "file": "reference/listaccounttransactions.md"
+    },
+    {
+      "page": "https://docs.mercury.com/reference/listapprovalrequests",
+      "markdown": "https://docs.mercury.com/reference/listapprovalrequests.md",
+      "file": "reference/listapprovalrequests.md"
     },
     {
       "page": "https://docs.mercury.com/reference/listbooksjournalentries",

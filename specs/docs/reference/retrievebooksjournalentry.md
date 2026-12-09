@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-12-07T20:49:01.000Z
+updatedAt: 2026-12-08T18:53:36.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # Retrieve a journal entry
 
-Returns a single journal entry of a Books instance by its journal entry ID. A journal entry is a balanced set of line entries, each a debit or credit to one ledger, i.e. a general ledger (GL) account in the organization's chart of accounts. The response includes the journal entry's datetime, description, creation source, categorization and review status, and the IDs of its line entries; pass expand=lineEntries to include the line entries themselves, with their ledger IDs, amounts, and debit/credit direction. Use this when you already know the journal entry ID; to search or browse journal entries, use listBooksJournalEntries.
+Returns a single journal entry of a Books instance by its journal entry ID. A journal entry is a balanced set of line entries, each a debit or credit to one ledger, i.e. a general ledger (GL) account in the organization's chart of accounts. The response includes the journal entry's datetime, description, creation source, categorization and review status, and the IDs of its line entries; pass expand=lineEntries to include the line entries themselves, with their ledger IDs, amounts, and debit/credit direction. categorizationStatus tells whether auto-categorization is finished, not whether the journal entry has a real category; a completed journal entry can still be on an Uncategorized ledger. Use this when you already know the journal entry ID; to search or browse journal entries, use listBooksJournalEntries.
 
 # OpenAPI definition
 
@@ -934,7 +934,7 @@ Returns a single journal entry of a Books instance by its journal entry ID. A jo
                 "$ref": "#/components/schemas/BooksJournalEntryCategorizationStatus"
               },
               {
-                "description": " Whether the associated journal entry is still awaiting an auto-categorization\n result: 'pending' (awaiting), 'delayed' (timed out, a late result may still\n resolve it), 'completed' (settled, whether by a result or by being manually\n created), or 'notAttempted' (auto-categorization is disabled for the\n instance, so no result was ever requested). Both line entries of a journal\n entry share this value."
+                "description": " Whether the associated journal entry is still awaiting an auto-categorization\n result: 'pending' (awaiting), 'delayed' (timed out, a late result may still\n resolve it), 'completed' (settled, whether by a result or by being manually\n created; the result can be \"uncategorized\", and then the line entry stays\n on an Uncategorized ledger), or 'notAttempted' (auto-categorization is\n disabled for the instance, so no result was ever requested). Both line\n entries of a journal entry share this value."
               }
             ]
           },
@@ -1898,7 +1898,7 @@ Returns a single journal entry of a Books instance by its journal entry ID. A jo
   "paths": {
     "/books/journal-entry/{journalEntryId}": {
       "get": {
-        "description": "Returns a single journal entry of a Books instance by its journal entry ID. A journal entry is a balanced set of line entries, each a debit or credit to one ledger, i.e. a general ledger (GL) account in the organization's chart of accounts. The response includes the journal entry's datetime, description, creation source, categorization and review status, and the IDs of its line entries; pass expand=lineEntries to include the line entries themselves, with their ledger IDs, amounts, and debit/credit direction. Use this when you already know the journal entry ID; to search or browse journal entries, use listBooksJournalEntries.",
+        "description": "Returns a single journal entry of a Books instance by its journal entry ID. A journal entry is a balanced set of line entries, each a debit or credit to one ledger, i.e. a general ledger (GL) account in the organization's chart of accounts. The response includes the journal entry's datetime, description, creation source, categorization and review status, and the IDs of its line entries; pass expand=lineEntries to include the line entries themselves, with their ledger IDs, amounts, and debit/credit direction. categorizationStatus tells whether auto-categorization is finished, not whether the journal entry has a real category; a completed journal entry can still be on an Uncategorized ledger. Use this when you already know the journal entry ID; to search or browse journal entries, use listBooksJournalEntries.",
         "operationId": "retrieveBooksJournalEntry",
         "parameters": [
           {

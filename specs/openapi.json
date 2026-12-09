@@ -22,6 +22,10 @@
       "name": "Accounts"
     },
     {
+      "description": "Read and cancel actions that wait for approval before Mercury runs them",
+      "name": "Approval Requests"
+    },
+    {
       "description": "Retrieve auto-transfer rules",
       "name": "Auto Transfer Rules"
     },
@@ -648,6 +652,170 @@
         "summary": "Get all accounts",
         "tags": [
           "Accounts"
+        ]
+      }
+    },
+    "/approval-requests": {
+      "get": {
+        "description": "Retrieve a paginated list of approval requests: actions submitted through the API that wait for a person to approve them in Mercury. Administrators see every request; other members see only their own.",
+        "operationId": "listApprovalRequests",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "start_at",
+            "required": false,
+            "schema": {
+              "description": "The ID of the approval request to start the page at (inclusive). Cannot be combined with start_after or end_before.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "start_after",
+            "required": false,
+            "schema": {
+              "description": "The ID of the approval request to start the page after (exclusive). When provided, results will begin with the approval request immediately following this ID. Use this for standard forward pagination to get the next page of results. Cannot be combined with end_before.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "end_before",
+            "required": false,
+            "schema": {
+              "description": "The ID of the approval request to end the page before (exclusive). When provided, results will end just before this ID and work backwards. Use this for reverse pagination or to retrieve previous pages. Cannot be combined with start_after.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 1000,
+              "description": "Maximum number of results to return. Allowed range: 1 to 1000. Defaults to 1000",
+              "format": "int64",
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "default": "asc",
+              "description": "Sort order. Can be 'asc' or 'desc'. Defaults to 'asc'",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalRequestsPaginatedResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `order` or `limit` or `end_before` or `start_after` or `start_at`"
+          }
+        },
+        "summary": "List approval requests",
+        "tags": [
+          "Approval Requests"
+        ]
+      }
+    },
+    "/approval-requests/{approvalRequestId}": {
+      "get": {
+        "description": "Retrieve an approval request by ID, for example to check whether it has been approved.",
+        "operationId": "getApprovalRequest",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "approvalRequestId",
+            "required": true,
+            "schema": {
+              "description": "ID for the approval request",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalRequestResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "description": "`approvalRequestId` not found"
+          }
+        },
+        "summary": "Get an approval request",
+        "tags": [
+          "Approval Requests"
+        ]
+      }
+    },
+    "/approval-requests/{approvalRequestId}/cancel": {
+      "post": {
+        "description": "Cancel a pending approval request you submitted. Returns 409 if the request is no longer pending.",
+        "operationId": "cancelApprovalRequest",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "approvalRequestId",
+            "required": true,
+            "schema": {
+              "description": "ID for the approval request",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalRequestResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "description": "The approval request was submitted by another member; only its requester can cancel it."
+          },
+          "404": {
+            "description": "`approvalRequestId` not found"
+          },
+          "409": {
+            "description": "The approval request is no longer pending, so it cannot be cancelled."
+          }
+        },
+        "summary": "Cancel an approval request",
+        "tags": [
+          "Approval Requests"
         ]
       }
     },
@@ -1409,6 +1577,67 @@
           "Products"
         ],
         "x-business-only": true
+      }
+    },
+    "/attachments": {
+      "post": {
+        "description": "Request a presigned URL to upload a file, such as a receipt, to attach to a transaction. Upload the file with an HTTP PUT request to uploadUrl within five minutes, then attach it with attachUploadToTransaction. Mercury does not match the file to a transaction on its own. For 24 hours, a replay by the same member with the same Idempotency-Key and file name, ignoring any directories, returns the same attachment with a fresh upload URL, until the attachment is attached or deleted. The token needs the `transactions:update` scope or Read and Write access.",
+        "operationId": "createAttachmentUploadUrl",
+        "parameters": [
+          {
+            "description": "A unique key for this upload. For 24 hours, a replay by the same member with the same key and file name returns the same attachment, until it is attached or deleted.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiV1AttachmentUploadUrlRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiV1AttachmentUploadUrlResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "The request body is invalid, the Idempotency-Key header is missing or blank, or fileName does not name a file."
+          },
+          "403": {
+            "description": "The token is read-only or lacks the `transactions:update` scope, or the member or organization can't use the API."
+          },
+          "404": {
+            "description": "Attachment uploads aren't available to this organization."
+          },
+          "409": {
+            "description": "A request with this Idempotency-Key is still being processed or failed, or its attachment was already attached or deleted. Use a new Idempotency-Key to upload another file."
+          },
+          "415": {
+            "description": "Files with this extension can't be uploaded."
+          },
+          "422": {
+            "description": "The Idempotency-Key was already used with a different file name or by another member."
+          }
+        },
+        "summary": "Request an attachment upload URL",
+        "tags": [
+          "Transactions"
+        ]
       }
     },
     "/auto-transfer-rules": {
@@ -2578,7 +2807,7 @@
     },
     "/books/journal-entries": {
       "get": {
-        "description": "Returns the journal entries of a Books instance. A journal entry is a balanced set of line entries, each a debit or credit to one ledger, i.e. a general ledger (GL) account in the organization's chart of accounts. Each journal entry includes its ID, datetime, description, creation source, categorization and review status, and the IDs of its line entries; pass expand=lineEntries to include the line entries themselves, with their ledger IDs, amounts, and debit/credit direction. Filter by date range with startDate and endDate, by ledger with ledgerId or ledgerIdGroups, by amount with amount, minAmount, and maxAmount, by description with keywords, by tag with tagIds, and by creationSource or creationSources, categorizationStatus, reviewStatus, and categorizationMethod. A ledgerId filter must belong to the Books instance. Results are paginated: pass a response's nextPageToken as pageToken to fetch the next page. To read one journal entry by ID, use retrieveBooksJournalEntry; to discover ledger IDs, use getBooksLedgers; to read individual debits and credits across ledgers, use getBooksLineEntries.",
+        "description": "Returns the journal entries of a Books instance. A journal entry is a balanced set of line entries, each a debit or credit to one ledger, i.e. a general ledger (GL) account in the organization's chart of accounts. Each journal entry includes its ID, datetime, description, creation source, categorization and review status, and the IDs of its line entries; pass expand=lineEntries to include the line entries themselves, with their ledger IDs, amounts, and debit/credit direction. categorizationStatus tells whether auto-categorization is finished, not whether the journal entry has a real category; a completed journal entry can still be on an Uncategorized ledger (use categorizationMethod=uncategorized to find those). Filter by date range with startDate and endDate, by ledger with ledgerId or ledgerIdGroups, by amount with amount, minAmount, and maxAmount, by description with keywords, by tag with tagIds, and by creationSource or creationSources, categorizationStatus, reviewStatus, and categorizationMethod. A ledgerId filter must belong to the Books instance. Results are paginated: pass a response's nextPageToken as pageToken to fetch the next page. To read one journal entry by ID, use retrieveBooksJournalEntry; to discover ledger IDs, use getBooksLedgers; to read individual debits and credits across ledgers, use getBooksLineEntries.",
         "operationId": "listBooksJournalEntries",
         "parameters": [
           {
@@ -2805,7 +3034,7 @@
             "name": "categorizationStatus",
             "required": false,
             "schema": {
-              "description": "Comma-separated list of categorization statuses ('pending', 'delayed', 'completed', 'notAttempted').  Only return Journal Entries whose categorization status matches one of the specified values.",
+              "description": "Comma-separated list of categorization statuses ('pending', 'delayed', 'completed', 'notAttempted').  Only return Journal Entries whose categorization status matches one of the specified values.  The status tells whether auto-categorization is finished, not whether the Journal Entry has a real category.  'pending': auto-categorization has not finished.  'delayed': auto-categorization timed out and the Journal Entry is on an Uncategorized ledger for now; a late result can still categorize it.  'completed': categorization is settled, including when auto-categorization left the Journal Entry on an Uncategorized ledger.  'notAttempted': auto-categorization is off for the Books instance.  To find Journal Entries with no real category, use categorizationMethod=uncategorized.",
               "items": {
                 "enum": [
                   "pending",
@@ -3031,7 +3260,7 @@
     },
     "/books/journal-entry/{journalEntryId}": {
       "get": {
-        "description": "Returns a single journal entry of a Books instance by its journal entry ID. A journal entry is a balanced set of line entries, each a debit or credit to one ledger, i.e. a general ledger (GL) account in the organization's chart of accounts. The response includes the journal entry's datetime, description, creation source, categorization and review status, and the IDs of its line entries; pass expand=lineEntries to include the line entries themselves, with their ledger IDs, amounts, and debit/credit direction. Use this when you already know the journal entry ID; to search or browse journal entries, use listBooksJournalEntries.",
+        "description": "Returns a single journal entry of a Books instance by its journal entry ID. A journal entry is a balanced set of line entries, each a debit or credit to one ledger, i.e. a general ledger (GL) account in the organization's chart of accounts. The response includes the journal entry's datetime, description, creation source, categorization and review status, and the IDs of its line entries; pass expand=lineEntries to include the line entries themselves, with their ledger IDs, amounts, and debit/credit direction. categorizationStatus tells whether auto-categorization is finished, not whether the journal entry has a real category; a completed journal entry can still be on an Uncategorized ledger. Use this when you already know the journal entry ID; to search or browse journal entries, use listBooksJournalEntries.",
         "operationId": "retrieveBooksJournalEntry",
         "parameters": [
           {
@@ -3176,7 +3405,7 @@
     },
     "/books/ledger/{ledgerId}": {
       "get": {
-        "description": "Returns a single ledger, i.e. a general ledger (GL) account in the organization's chart of accounts, by its ledger ID. The response includes the account's name, sort code (account number), type, subtype, normal balance (debit or credit), financial account type, and parent ledger ID, and which changes the system allows: whether it is a required ledger (`isRequired`, `requiredLedgerPurpose`), whether line entries can be manually added to or removed from it (`editable`), and whether it can be deleted now (`deletable`) and, if not, why (`deleteBlockedReason`), as described for getBooksLedgers. Use this when you already know the ledger ID, for example one referenced by a journal entry line entry. To discover ledger IDs or browse the whole chart of accounts, use the list ledgers endpoint (getBooksLedgers) instead.",
+        "description": "Returns a single ledger, i.e. a general ledger (GL) account in the organization's chart of accounts, by its ledger ID. The response includes the account's name, sort code (account number), type, subtype, normal balance (debit or credit), financial account type, whether the cash flow report counts it as cash (`isCashLedger`), and parent ledger ID, and which changes the system allows: whether it is a required ledger (`isRequired`, `requiredLedgerPurpose`), whether line entries can be manually added to or removed from it (`editable`), and whether it can be deleted now (`deletable`) and, if not, why (`deleteBlockedReason`), as described for getBooksLedgers. Use this when you already know the ledger ID, for example one referenced by a journal entry line entry. To discover ledger IDs or browse the whole chart of accounts, use the list ledgers endpoint (getBooksLedgers) instead.",
         "operationId": "getBooksLedger",
         "parameters": [
           {
@@ -3228,7 +3457,7 @@
     },
     "/books/ledgers": {
       "get": {
-        "description": "Lists the ledgers, i.e. general ledger (GL) accounts, in the organization's live chart of accounts, sorted by name. Each ledger has its `id`, `name`, `sortCode` (account number), `type`, `subType`, `debitCredit` (natural balance), `financialAccountType` (set when the ledger represents a bank or card account), and `parentId` (use it to reconstruct the hierarchy). Each ledger also says which changes the system allows before you write: `isRequired` and `requiredLedgerPurpose` mark required ledgers, which the accounting system needs and which can't be deleted; `editable` says whether line entries can be manually added to or removed from the ledger; `deletable` says whether it can be deleted now, and when it can't, `deleteBlockedReason` says why: `required`, `hasActivity` (it has line entries), `linkedSource` (it is linked to a bank or card account), or `integrationMapped` (an invoicing, commerce, or Plaid integration is mapped to it). Filter with type, subType, debitCredit, and ids; filters combine, so a ledger must match all of them. Results are paginated: pass a response's nextPageToken as pageToken to fetch the next page. To read one ledger by ID, use getBooksLedger.",
+        "description": "Lists the ledgers, i.e. general ledger (GL) accounts, in the organization's live chart of accounts, sorted by name. Each ledger has its `id`, `name`, `sortCode` (account number), `type`, `subType`, `debitCredit` (natural balance), `financialAccountType` (set when the ledger represents a bank or card account), `isCashLedger` (whether the cash flow report, getBooksCashFlow, counts the ledger as cash), and `parentId` (use it to reconstruct the hierarchy). Each ledger also says which changes the system allows before you write: `isRequired` and `requiredLedgerPurpose` mark required ledgers, which the accounting system needs and which can't be deleted; `editable` says whether line entries can be manually added to or removed from the ledger; `deletable` says whether it can be deleted now, and when it can't, `deleteBlockedReason` says why: `required`, `hasActivity` (it has line entries), `linkedSource` (it is linked to a bank or card account), or `integrationMapped` (an invoicing, commerce, or Plaid integration is mapped to it). Filter with type, subType, debitCredit, and ids; filters combine, so a ledger must match all of them. Results are paginated: pass a response's nextPageToken as pageToken to fetch the next page. To read one ledger by ID, use getBooksLedger.",
         "operationId": "getBooksLedgers",
         "parameters": [
           {
@@ -4227,7 +4456,7 @@
     },
     "/books/reports/cash-flow": {
       "get": {
-        "description": "Returns a cash flow report for a date range, either as a single column covering the whole range or broken down by period (daily, monthly, quarterly, or yearly). For each column, it shows the total starting and ending balances across all cash ledgers, as well as a per-ledger breakdown of starting balance, ending balance, and net cash flow. It is a per-ledger cash flow analysis, not a statement of cash flows grouped into operating, investing, and financing activities. The response has a list of columns, each with a label, startDate, endDate, and isPartial flag; ledgers, a tree of the ledgers that cash moved through; startingBalances and endingBalances, trees of the cash ledgers' balances at the start and end of each column; and startingCashBalances and endingCashBalances, the total debit balance of all cash ledgers at the start and end of each column. Each ledgers entry has a ledgerId, name, netCashFlows (for each column, the sum of the ledger's own cash line entries, excluding its children), totalNetCashFlows (the same sum including all of its children), and nested children. Each startingBalances and endingBalances entry has a ledgerId, name, sortCode, balances (the ledger's own debit balance for each column, excluding its children), totalBalances (the debit balance including all of its children), and nested children. Every per-column list is ordered to match the columns. Column labels are YYYY-MM-DD for daily, YYYY-MM for monthly, YYYY-Qn (such as 2024-Q1) for quarterly, and YYYY for yearly columns, and YYYY-MM-DD - YYYY-MM-DD for a single column covering the whole range. The response has no total across columns: the Total column on the Books Reports page is computed client-side, and totalNetCashFlows and totalBalances still have one amount per column. To total a range, sum a ledger's per-column net cash flows, or omit period to get a single column covering the whole range. The requested dates are widened to the boundaries of the periods containing them, so a monthly report starting mid-month still covers the whole first month. Each column's startDate and endDate are clamped to the Books entries window (the entries start date through today, in UTC) and describe the days on which posted entries can exist, but journal entries dated in the future can still appear in the column containing today. startDate defaults to the entries start date (or the earliest date the span limit allows for the end date, whichever is later, but never after the end date), endDate defaults to today (UTC), or the latest date the span limit allows for startDate, whichever is earlier, but never before startDate, omitting period returns a single column covering the whole range, and includeOnlyClosed defaults to false. Daily reports can span at most 1 year and all other reports at most 5 years; longer ranges fail with the reportDateRangeTooLarge error. To look up the ledgers referenced by ledgerId, use the list ledgers endpoint (getBooksLedgers).",
+        "description": "Returns a cash flow report for a date range, either as a single column covering the whole range or broken down by period (daily, monthly, quarterly, or yearly). For each column, it shows the total starting and ending balances across all cash ledgers, as well as a per-ledger breakdown of starting balance, ending balance, and net cash flow. It is a per-ledger cash flow analysis, not a statement of cash flows grouped into operating, investing, and financing activities. A cash ledger is a ledger with `isCashLedger` true in getBooksLedgers, usually a ledger linked to a bank account, prepaid card, or payments account. The name, type, or sort code of a ledger does not make it a cash ledger. The response has a list of columns, each with a label, startDate, endDate, and isPartial flag; ledgers, a tree of the ledgers that are not cash ledgers and have entries against a cash ledger, with their net cash flow; startingBalances and endingBalances, trees of the balances of the cash ledgers, and only the cash ledgers, at the start and end of each column; and startingCashBalances and endingCashBalances, the total debit balance of all cash ledgers at the start and end of each column. A ledger that is not a cash ledger, such as a \"Cash and Cash Equivalents\" ledger that is not linked to a bank account, can be in ledgers but never in the balances, so endingCashBalances can be different from the total cash on the balance sheet (getBooksBalanceSheet). Each ledgers entry has a ledgerId, name, netCashFlows (for each column, the sum of the ledger's own cash line entries, excluding its children), totalNetCashFlows (the same sum including all of its children), and nested children. Each startingBalances and endingBalances entry has a ledgerId, name, sortCode, balances (the ledger's own debit balance for each column, excluding its children), totalBalances (the debit balance including all of its children), and nested children. Every per-column list is ordered to match the columns. Column labels are YYYY-MM-DD for daily, YYYY-MM for monthly, YYYY-Qn (such as 2024-Q1) for quarterly, and YYYY for yearly columns, and YYYY-MM-DD - YYYY-MM-DD for a single column covering the whole range. The response has no total across columns: the Total column on the Books Reports page is computed client-side, and totalNetCashFlows and totalBalances still have one amount per column. To total a range, sum a ledger's per-column net cash flows, or omit period to get a single column covering the whole range. The requested dates are widened to the boundaries of the periods containing them, so a monthly report starting mid-month still covers the whole first month. Each column's startDate and endDate are clamped to the Books entries window (the entries start date through today, in UTC) and describe the days on which posted entries can exist, but journal entries dated in the future can still appear in the column containing today. startDate defaults to the entries start date (or the earliest date the span limit allows for the end date, whichever is later, but never after the end date), endDate defaults to today (UTC), or the latest date the span limit allows for startDate, whichever is earlier, but never before startDate, omitting period returns a single column covering the whole range, and includeOnlyClosed defaults to false. Daily reports can span at most 1 year and all other reports at most 5 years; longer ranges fail with the reportDateRangeTooLarge error. To look up the ledgers referenced by ledgerId, use the list ledgers endpoint (getBooksLedgers).",
         "operationId": "getBooksCashFlow",
         "parameters": [
           {
@@ -8636,6 +8865,75 @@
         ]
       }
     },
+    "/transaction/{transactionId}/attachments/{attachmentId}": {
+      "post": {
+        "description": "Attach a file uploaded through createAttachmentUploadUrl to a transaction as a receipt, bill, or other file. Upload the file before attaching it. Only the member whose token requested the upload URL can attach the file. You can attach the same upload to more than one transaction. The token needs the `transactions:update` scope or Read and Write access.",
+        "operationId": "attachUploadToTransaction",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "transactionId",
+            "required": true,
+            "schema": {
+              "description": "ID for this transaction",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "attachmentId",
+            "required": true,
+            "schema": {
+              "description": "ID for the attachment.",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiV1AttachTransactionAttachmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiV1TransactionAttachmentResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "The request body is invalid, the file hasn't been uploaded to the attachment's uploadUrl yet, or Mercury couldn't read the uploaded file's size, in which case upload it again."
+          },
+          "403": {
+            "description": "The token is read-only or lacks the `transactions:update` scope, or its member can't edit this transaction."
+          },
+          "404": {
+            "description": "The transaction or attachment wasn't found. This includes another organization's transaction, an attachment another member uploaded or deleted, and organizations that attachment uploads aren't available to."
+          },
+          "409": {
+            "description": "The file is already attached to this transaction. If it was removed from this transaction, upload the file again to attach it."
+          },
+          "413": {
+            "description": "The uploaded file is larger than 32 MB."
+          }
+        },
+        "summary": "Attach an uploaded file to a transaction",
+        "tags": [
+          "Transactions"
+        ]
+      }
+    },
     "/transactions": {
       "get": {
         "description": "Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking, savings, and credit card accounts. Each transaction includes its amount, status, created date (createdAt), posted date (postedAt), and counterparty name (counterpartyName). This endpoint does not need Books. For treasury account transactions, use getTreasuryTransactions. Supports advanced filtering by date ranges, status, categories, and cursor-based pagination.",
@@ -10067,6 +10365,27 @@
           "external",
           "recipient"
         ],
+        "type": "string"
+      },
+      "AccountingGlCodeSource": {
+        "enum": [
+          "manual",
+          "userRule",
+          "mercurySuggestion"
+        ],
+        "type": "string"
+      },
+      "AccountingMarkReadyBlocker": {
+        "enum": [
+          "missingGlCode",
+          "inactiveGlCode",
+          "missingCounterparty"
+        ],
+        "type": "string"
+      },
+      "AccountingOrganizationGLCodeId": {
+        "description": "ID for the accounting organization GL code",
+        "format": "uuid",
         "type": "string"
       },
       "AccountingSyncStatus": {
@@ -12029,6 +12348,66 @@
         ],
         "type": "object"
       },
+      "ApiV1AttachTransactionAttachmentRequest": {
+        "description": " Attach an uploaded file to a transaction.",
+        "properties": {
+          "attachmentType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiV1AttachmentType"
+              }
+            ]
+          }
+        },
+        "required": [
+          "attachmentType"
+        ],
+        "type": "object"
+      },
+      "ApiV1AttachmentType": {
+        "enum": [
+          "receipt",
+          "bill",
+          "other"
+        ],
+        "type": "string"
+      },
+      "ApiV1AttachmentUploadUrlRequest": {
+        "description": " Request a presigned URL to upload a file.",
+        "properties": {
+          "fileName": {
+            "description": " The file's name, including its extension.",
+            "maxLength": 299,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "fileName"
+        ],
+        "type": "object"
+      },
+      "ApiV1AttachmentUploadUrlResponse": {
+        "description": " The new attachment and the presigned URL to upload its file to. Upload the file with an HTTP\n @PUT@ request to @uploadUrl@, then attach it to a transaction. Mercury does not try to match the\n file to a transaction.",
+        "properties": {
+          "attachmentId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AttachmentId"
+              }
+            ]
+          },
+          "uploadUrl": {
+            "description": " The presigned URL to upload the file to.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "attachmentId",
+          "uploadUrl"
+        ],
+        "type": "object"
+      },
       "ApiV1BudgetExpenditure": {
         "properties": {
           "assignedAmount": {
@@ -12843,6 +13222,49 @@
         ],
         "type": "object"
       },
+      "ApiV1TransactionAttachmentResponse": {
+        "description": " A file attached to a transaction.",
+        "properties": {
+          "attachmentId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AttachmentId"
+              }
+            ]
+          },
+          "attachmentType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiV1AttachmentType"
+              }
+            ]
+          },
+          "downloadUrl": {
+            "description": " A presigned URL to download the file. It expires after 12 hours.",
+            "type": "string"
+          },
+          "fileName": {
+            "maxLength": 299,
+            "minLength": 1,
+            "type": "string"
+          },
+          "transactionId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransactionMetadataId"
+              }
+            ]
+          }
+        },
+        "required": [
+          "attachmentId",
+          "transactionId",
+          "fileName",
+          "attachmentType",
+          "downloadUrl"
+        ],
+        "type": "object"
+      },
       "ApiV1UpdateBudgetRequest": {
         "properties": {
           "amountPerUserPerPeriod": {
@@ -13018,7 +13440,8 @@
         "description": "The action an approval request runs once approved, such as createRecipient. Mercury can add new values. Clients must accept unknown values.",
         "enum": [
           "createRecipient",
-          "approveReimbursement"
+          "approveReimbursement",
+          "deleteRecipient"
         ],
         "type": "string"
       },
@@ -13193,6 +13616,35 @@
           "expired"
         ],
         "type": "string"
+      },
+      "ApprovalRequestsPaginatedResponse": {
+        "description": " A page of approval requests.",
+        "properties": {
+          "approvalRequests": {
+            "description": " The approval requests on this page.",
+            "items": {
+              "$ref": "#/components/schemas/ApprovalRequestResponse"
+            },
+            "type": "array"
+          },
+          "page": {
+            "description": " Cursors for the previous and next pages.",
+            "properties": {
+              "nextPage": {
+                "$ref": "#/components/schemas/ApprovalRequestId"
+              },
+              "previousPage": {
+                "$ref": "#/components/schemas/ApprovalRequestId"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "approvalRequests",
+          "page"
+        ],
+        "type": "object"
       },
       "ApprovalRequirement": {
         "enum": [
@@ -13785,7 +14237,7 @@
         "type": "object"
       },
       "BooksAPICashFlowLedgerRow": {
-        "description": " Net cash movement through a ledger in each column of a cash flow report.",
+        "description": " Net cash movement through a ledger in each column of a cash flow report. The ledger is not a cash ledger, and it\n has entries against a cash ledger.",
         "properties": {
           "children": {
             "description": " The ledgers nested under this ledger.",
@@ -13836,7 +14288,7 @@
         "type": "object"
       },
       "BooksAPICashFlowReport": {
-        "description": " A cash flow report broken down into columns.",
+        "description": " A cash flow report broken down into columns. A cash ledger is a ledger with `isCashLedger` true in\n getBooksLedgers.",
         "properties": {
           "columns": {
             "description": " The report's columns, in chronological order.",
@@ -13846,28 +14298,28 @@
             "type": "array"
           },
           "endingBalances": {
-            "description": " The top-level cash ledgers' balances at the end of each column.",
+            "description": " The balances of the top-level cash ledgers at the end of each column. Only cash ledgers are in this list.",
             "items": {
               "$ref": "#/components/schemas/BooksAPICashBalanceRow"
             },
             "type": "array"
           },
           "endingCashBalances": {
-            "description": " For each column, the total debit balance of all cash ledgers at the end of the column.",
+            "description": " For each column, the total debit balance of all cash ledgers at the end of the column. This total can be different from the total cash on the balance sheet (getBooksBalanceSheet), because it does not include a ledger that is not a cash ledger, even if the name or sort code of that ledger is for cash.",
             "items": {
               "$ref": "#/components/schemas/Dollar"
             },
             "type": "array"
           },
           "ledgers": {
-            "description": " The top-level ledgers that cash moved through.",
+            "description": " The top-level ledgers that are not cash ledgers and have entries against a cash ledger in the report's date range, with their net cash flow. A ledger that is not a cash ledger, such as a \"Cash and Cash Equivalents\" ledger that is not linked to a bank account, is never in the balances.",
             "items": {
               "$ref": "#/components/schemas/BooksAPICashFlowLedgerRow"
             },
             "type": "array"
           },
           "startingBalances": {
-            "description": " The top-level cash ledgers' balances at the start of each column.",
+            "description": " The balances of the top-level cash ledgers at the start of each column. Only cash ledgers are in this list.",
             "items": {
               "$ref": "#/components/schemas/BooksAPICashBalanceRow"
             },
@@ -14918,6 +15370,10 @@
             "format": "base58 (max length 22)",
             "type": "string"
           },
+          "isCashLedger": {
+            "description": " Whether the cash flow report (getBooksCashFlow) counts this ledger as cash. The balance of a cash ledger is in the report's `startingBalances`, `endingBalances`, `startingCashBalances`, and `endingCashBalances`. Ledgers with a `financialAccountType` of `bankAccount`, `prepaidCard`, or `payments` are cash ledgers. Ledgers with a different `financialAccountType` (for example `treasury`, `investment`, `creditCard`, or `loan`) are not cash ledgers, and ledgers created through this API are not cash ledgers. The name, type, sub-type, or sort code of a ledger does not make it a cash ledger. This API can't change this value.",
+            "type": "boolean"
+          },
           "isRequired": {
             "description": " Whether the ledger is a required ledger, which the accounting system needs to operate. Required ledgers can't be deleted, and only their `name`, `sortCode`, and `parentId` can be changed.",
             "type": "boolean"
@@ -14989,6 +15445,7 @@
           "type",
           "subType",
           "debitCredit",
+          "isCashLedger",
           "isRequired",
           "editable",
           "deletable"
@@ -17785,7 +18242,7 @@
                 "$ref": "#/components/schemas/BooksJournalEntryCategorizationStatus"
               },
               {
-                "description": " Whether the associated journal entry is still awaiting an auto-categorization\n result: 'pending' (awaiting), 'delayed' (timed out, a late result may still\n resolve it), 'completed' (settled, whether by a result or by being manually\n created), or 'notAttempted' (auto-categorization is disabled for the\n instance, so no result was ever requested). Both line entries of a journal\n entry share this value."
+                "description": " Whether the associated journal entry is still awaiting an auto-categorization\n result: 'pending' (awaiting), 'delayed' (timed out, a late result may still\n resolve it), 'completed' (settled, whether by a result or by being manually\n created; the result can be \"uncategorized\", and then the line entry stays\n on an Uncategorized ledger), or 'notAttempted' (auto-categorization is\n disabled for the instance, so no result was ever requested). Both line\n entries of a journal entry share this value."
               }
             ]
           },
@@ -20940,10 +21397,32 @@
             "multipleOf": 0.01,
             "type": "number"
           },
+          "classId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RutterClassId"
+              },
+              {
+                "description": " The class id, when one is assigned. Null unless the caller can read accounting fields."
+              }
+            ],
+            "nullable": true
+          },
           "className": {
             "description": " The name of the class from the connected accounting integration, if assigned",
             "nullable": true,
             "type": "string"
+          },
+          "departmentId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RutterDepartmentId"
+              },
+              {
+                "description": " The department id, when one is assigned. Null unless the caller can read accounting fields."
+              }
+            ],
+            "nullable": true
           },
           "departmentName": {
             "description": " The name of the department from the connected accounting integration, if assigned",
@@ -20954,6 +21433,17 @@
             "description": " Optional user-provided description for this allocation",
             "nullable": true,
             "type": "string"
+          },
+          "glCodeId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountingOrganizationGLCodeId"
+              },
+              {
+                "description": " The GL code id. Null unless the caller can read accounting fields."
+              }
+            ],
+            "nullable": true
           },
           "glCodeName": {
             "description": " The name of the GL code from the connected accounting integration",
@@ -22711,6 +23201,16 @@
         ],
         "type": "string"
       },
+      "RutterClassId": {
+        "description": "ID for the class",
+        "format": "uuid",
+        "type": "string"
+      },
+      "RutterDepartmentId": {
+        "description": "ID for the department",
+        "format": "uuid",
+        "type": "string"
+      },
       "SafeRequestId": {
         "description": "ID for the SAFE request",
         "format": "uuid",
@@ -23424,7 +23924,8 @@
           "updatePayrollDirectDeposit",
           "completeStateTaxWithholding",
           "insufficientFundsForPayroll",
-          "approveFundPbFromBbTransferRequest"
+          "approveFundPbFromBbTransferRequest",
+          "formationFile83bTask"
         ],
         "type": "string"
       },
@@ -23694,6 +24195,17 @@
             },
             "type": "array"
           },
+          "glCodeSource": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountingGlCodeSource"
+              },
+              {
+                "description": " How the GL code was applied. Null when the transaction has no GL code, and unless the\n caller can read accounting fields."
+              }
+            ],
+            "nullable": true
+          },
           "hasGeneratedReceipt": {
             "type": "boolean"
           },
@@ -23812,6 +24324,19 @@
               }
             ],
             "nullable": true
+          },
+          "markReadyBlockers": {
+            "description": " What the Accounting page says is missing before the transaction can be marked ready.\n Null unless the caller can read accounting fields. An empty list does not mean the\n transaction can be marked ready. The check only runs for a row that can still be coded.",
+            "items": {
+              "$ref": "#/components/schemas/AccountingMarkReadyBlocker"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "missingGlAccountMapping": {
+            "description": " True when a missing GL account mapping on the Mercury account stops this transaction\n from being coded. False for rows that are already synced, excluded, or not categorizable,\n even on an unmapped account. Null unless the caller can read accounting fields.",
+            "nullable": true,
+            "type": "boolean"
           },
           "reviewedAt": {
             "allOf": [

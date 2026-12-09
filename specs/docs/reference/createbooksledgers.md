@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-07T15:02:57.000Z
+updatedAt: 2026-12-08T19:35:24.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -91,6 +91,10 @@ Creates up to 100 ledgers, i.e. general ledger (GL) accounts, in the organizatio
             "format": "base58 (max length 22)",
             "type": "string"
           },
+          "isCashLedger": {
+            "description": " Whether the cash flow report (getBooksCashFlow) counts this ledger as cash. The balance of a cash ledger is in the report's `startingBalances`, `endingBalances`, `startingCashBalances`, and `endingCashBalances`. Ledgers with a `financialAccountType` of `bankAccount`, `prepaidCard`, or `payments` are cash ledgers. Ledgers with a different `financialAccountType` (for example `treasury`, `investment`, `creditCard`, or `loan`) are not cash ledgers, and ledgers created through this API are not cash ledgers. The name, type, sub-type, or sort code of a ledger does not make it a cash ledger. This API can't change this value.",
+            "type": "boolean"
+          },
           "isRequired": {
             "description": " Whether the ledger is a required ledger, which the accounting system needs to operate. Required ledgers can't be deleted, and only their `name`, `sortCode`, and `parentId` can be changed.",
             "type": "boolean"
@@ -162,6 +166,7 @@ Creates up to 100 ledgers, i.e. general ledger (GL) accounts, in the organizatio
           "type",
           "subType",
           "debitCredit",
+          "isCashLedger",
           "isRequired",
           "editable",
           "deletable"

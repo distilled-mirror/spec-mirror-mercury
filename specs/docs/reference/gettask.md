@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-07T23:07:41.000Z
+updatedAt: 2026-12-09T00:03:55.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -228,7 +228,8 @@ Retrieve an active task by its ID. Returns 404 if the task is completed or is no
           "updatePayrollDirectDeposit",
           "completeStateTaxWithholding",
           "insufficientFundsForPayroll",
-          "approveFundPbFromBbTransferRequest"
+          "approveFundPbFromBbTransferRequest",
+          "formationFile83bTask"
         ],
         "type": "string"
       },

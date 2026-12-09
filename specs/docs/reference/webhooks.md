@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-04-28T23:00:33.000Z
+updatedAt: 2026-12-08T14:33:42.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -18,7 +18,7 @@ Receive real-time notifications when resources in your Mercury account change by
 
 <br />
 
-The Webhooks API allows you to receive real-time HTTP notifications when changes occur to your Mercury resources, like Transactions. Instead of polling the [Events API](https://docs.mercury.com/reference/events), webhooks push updates directly to your server as they happen.
+The Webhooks API allows you to receive real-time HTTP notifications when changes occur to your Mercury resources, like Transactions and Approval Requests. Instead of polling the [Events API](https://docs.mercury.com/reference/events), webhooks push updates directly to your server as they happen.
 
 ## How Webhooks Work
 
@@ -74,6 +74,8 @@ Currently supported event types:
 * **`treasuryAccount.balance.updated`**: Fired when available balance, current balance, and/or in flight balance is updated in your treasury account
 * **`creditAccount.balance.updated`**: Fired when available balance, current balance, and/or in flight balance is updated in your credit account
 * **`investmentAccount.balance.updated`**: Fired when available balance, current balance, and/or in flight balance is updated in your investment account
+* **`approvalRequest.created`**: Fired when an action is submitted for approval
+* **`approvalRequest.updated`**: Fired when an approval request is approved, rejected, cancelled or expired, and when its approved action completes or fails
 
 ## Verifying Webhook Signatures
 

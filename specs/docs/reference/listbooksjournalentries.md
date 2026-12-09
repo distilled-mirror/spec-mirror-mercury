@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-12-07T20:49:01.000Z
+updatedAt: 2026-12-08T18:53:36.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # List journal entries
 
-Returns the journal entries of a Books instance. A journal entry is a balanced set of line entries, each a debit or credit to one ledger, i.e. a general ledger (GL) account in the organization's chart of accounts. Each journal entry includes its ID, datetime, description, creation source, categorization and review status, and the IDs of its line entries; pass expand=lineEntries to include the line entries themselves, with their ledger IDs, amounts, and debit/credit direction. Filter by date range with startDate and endDate, by ledger with ledgerId or ledgerIdGroups, by amount with amount, minAmount, and maxAmount, by description with keywords, by tag with tagIds, and by creationSource or creationSources, categorizationStatus, reviewStatus, and categorizationMethod. A ledgerId filter must belong to the Books instance. Results are paginated: pass a response's nextPageToken as pageToken to fetch the next page. To read one journal entry by ID, use retrieveBooksJournalEntry; to discover ledger IDs, use getBooksLedgers; to read individual debits and credits across ledgers, use getBooksLineEntries.
+Returns the journal entries of a Books instance. A journal entry is a balanced set of line entries, each a debit or credit to one ledger, i.e. a general ledger (GL) account in the organization's chart of accounts. Each journal entry includes its ID, datetime, description, creation source, categorization and review status, and the IDs of its line entries; pass expand=lineEntries to include the line entries themselves, with their ledger IDs, amounts, and debit/credit direction. categorizationStatus tells whether auto-categorization is finished, not whether the journal entry has a real category; a completed journal entry can still be on an Uncategorized ledger (use categorizationMethod=uncategorized to find those). Filter by date range with startDate and endDate, by ledger with ledgerId or ledgerIdGroups, by amount with amount, minAmount, and maxAmount, by description with keywords, by tag with tagIds, and by creationSource or creationSources, categorizationStatus, reviewStatus, and categorizationMethod. A ledgerId filter must belong to the Books instance. Results are paginated: pass a response's nextPageToken as pageToken to fetch the next page. To read one journal entry by ID, use retrieveBooksJournalEntry; to discover ledger IDs, use getBooksLedgers; to read individual debits and credits across ledgers, use getBooksLineEntries.
 
 # OpenAPI definition
 
@@ -934,7 +934,7 @@ Returns the journal entries of a Books instance. A journal entry is a balanced s
                 "$ref": "#/components/schemas/BooksJournalEntryCategorizationStatus"
               },
               {
-                "description": " Whether the associated journal entry is still awaiting an auto-categorization\n result: 'pending' (awaiting), 'delayed' (timed out, a late result may still\n resolve it), 'completed' (settled, whether by a result or by being manually\n created), or 'notAttempted' (auto-categorization is disabled for the\n instance, so no result was ever requested). Both line entries of a journal\n entry share this value."
+                "description": " Whether the associated journal entry is still awaiting an auto-categorization\n result: 'pending' (awaiting), 'delayed' (timed out, a late result may still\n resolve it), 'completed' (settled, whether by a result or by being manually\n created; the result can be \"uncategorized\", and then the line entry stays\n on an Uncategorized ledger), or 'notAttempted' (auto-categorization is\n disabled for the instance, so no result was ever requested). Both line\n entries of a journal entry share this value."
               }
             ]
           },
@@ -1905,7 +1905,7 @@ Returns the journal entries of a Books instance. A journal entry is a balanced s
   "paths": {
     "/books/journal-entries": {
       "get": {
-        "description": "Returns the journal entries of a Books instance. A journal entry is a balanced set of line entries, each a debit or credit to one ledger, i.e. a general ledger (GL) account in the organization's chart of accounts. Each journal entry includes its ID, datetime, description, creation source, categorization and review status, and the IDs of its line entries; pass expand=lineEntries to include the line entries themselves, with their ledger IDs, amounts, and debit/credit direction. Filter by date range with startDate and endDate, by ledger with ledgerId or ledgerIdGroups, by amount with amount, minAmount, and maxAmount, by description with keywords, by tag with tagIds, and by creationSource or creationSources, categorizationStatus, reviewStatus, and categorizationMethod. A ledgerId filter must belong to the Books instance. Results are paginated: pass a response's nextPageToken as pageToken to fetch the next page. To read one journal entry by ID, use retrieveBooksJournalEntry; to discover ledger IDs, use getBooksLedgers; to read individual debits and credits across ledgers, use getBooksLineEntries.",
+        "description": "Returns the journal entries of a Books instance. A journal entry is a balanced set of line entries, each a debit or credit to one ledger, i.e. a general ledger (GL) account in the organization's chart of accounts. Each journal entry includes its ID, datetime, description, creation source, categorization and review status, and the IDs of its line entries; pass expand=lineEntries to include the line entries themselves, with their ledger IDs, amounts, and debit/credit direction. categorizationStatus tells whether auto-categorization is finished, not whether the journal entry has a real category; a completed journal entry can still be on an Uncategorized ledger (use categorizationMethod=uncategorized to find those). Filter by date range with startDate and endDate, by ledger with ledgerId or ledgerIdGroups, by amount with amount, minAmount, and maxAmount, by description with keywords, by tag with tagIds, and by creationSource or creationSources, categorizationStatus, reviewStatus, and categorizationMethod. A ledgerId filter must belong to the Books instance. Results are paginated: pass a response's nextPageToken as pageToken to fetch the next page. To read one journal entry by ID, use retrieveBooksJournalEntry; to discover ledger IDs, use getBooksLedgers; to read individual debits and credits across ledgers, use getBooksLineEntries.",
         "operationId": "listBooksJournalEntries",
         "parameters": [
           {
@@ -2132,7 +2132,7 @@ Returns the journal entries of a Books instance. A journal entry is a balanced s
             "name": "categorizationStatus",
             "required": false,
             "schema": {
-              "description": "Comma-separated list of categorization statuses ('pending', 'delayed', 'completed', 'notAttempted').  Only return Journal Entries whose categorization status matches one of the specified values.",
+              "description": "Comma-separated list of categorization statuses ('pending', 'delayed', 'completed', 'notAttempted').  Only return Journal Entries whose categorization status matches one of the specified values.  The status tells whether auto-categorization is finished, not whether the Journal Entry has a real category.  'pending': auto-categorization has not finished.  'delayed': auto-categorization timed out and the Journal Entry is on an Uncategorized ledger for now; a late result can still categorize it.  'completed': categorization is settled, including when auto-categorization left the Journal Entry on an Uncategorized ledger.  'notAttempted': auto-categorization is off for the Books instance.  To find Journal Entries with no real category, use categorizationMethod=uncategorized.",
               "items": {
                 "enum": [
                   "pending",

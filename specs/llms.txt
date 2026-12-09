@@ -53,6 +53,10 @@
     - [List all products](https://docs.mercury.com/reference/listproducts.md): Retrieve a paginated list of invoicing products (product catalog items). Supports cursor-based pagination with limit, order, start_after, and end_before query parameters.
     - [Create a product](https://docs.mercury.com/reference/createproduct.md): Create a new invoicing product (product catalog item). The combination of name and unit price must be unique within the organization.
     - [Delete a product](https://docs.mercury.com/reference/deleteproduct.md): Delete an invoicing product (product catalog item). The product is unlinked from line items on open, pending, and recurring invoices.
+- Approval Requests
+  - [List approval requests](https://docs.mercury.com/reference/listapprovalrequests.md): Retrieve a paginated list of approval requests: actions submitted through the API that wait for a person to approve them in Mercury. Administrators see every request; other members see only their own.
+  - [Get an approval request](https://docs.mercury.com/reference/getapprovalrequest.md): Retrieve an approval request by ID, for example to check whether it has been approved.
+  - [Cancel an approval request](https://docs.mercury.com/reference/cancelapprovalrequest.md): Cancel a pending approval request you submitted. Returns 409 if the request is no longer pending.
 - Auto Transfer Rules
   - [Get all auto-transfer rules](https://docs.mercury.com/reference/getautotransferrules.md): Retrieve a paginated list of the organization's active auto-transfer rules: rules that distribute fixed amounts or percentages of an account's balance to other accounts, and rules that keep an…
 - [Books](https://docs.mercury.com/reference/books.md): API endpoints for working with Mercury's bookkeeping tools
@@ -179,6 +183,8 @@
   - [List all transactions](https://docs.mercury.com/reference/listtransactions.md): Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking,…
   - [Get a transaction by ID](https://docs.mercury.com/reference/gettransactionbyid.md): Retrieve a single transaction by its ID. Returns full transaction details including attachments, check images, and related metadata.
   - [Upload a transaction attachment](https://docs.mercury.com/reference/uploadtransactionattachment.md): Upload a file attachment to a transaction. The file is uploaded via multipart/form-data. Supported file types include PDF, images (PNG, JPG, GIF), and common document formats.
+  - [Request an attachment upload URL](https://docs.mercury.com/reference/createattachmentuploadurl.md): Request a presigned URL to upload a file, such as a receipt, to attach to a transaction. Upload the file with an HTTP PUT request to uploadUrl within five minutes, then attach it with…
+  - [Attach an uploaded file to a transaction](https://docs.mercury.com/reference/attachuploadtotransaction.md): Attach a file uploaded through createAttachmentUploadUrl to a transaction as a receipt, bill, or other file. Upload the file before attaching it. Only the member whose token requested the upload URL…
 - Transfer Money Requests
   - [Request to transfer money](https://docs.mercury.com/reference/requesttransfermoney.md): Create a transfer between two accounts in your organization that will require approval based on your organization's approval policies.
   - [List transfer approval requests](https://docs.mercury.com/reference/listtransfermoneyapprovalrequests.md): Retrieve a paginated list of transfer approval requests for the authenticated organization. Supports filtering by source account, destination account, and status.

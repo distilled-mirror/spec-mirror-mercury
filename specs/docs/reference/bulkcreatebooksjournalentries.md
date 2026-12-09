@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-07T20:49:01.000Z
+updatedAt: 2026-12-08T18:53:36.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -988,7 +988,7 @@ Creates one or more journal entries in a Books instance and returns them. Each j
                 "$ref": "#/components/schemas/BooksJournalEntryCategorizationStatus"
               },
               {
-                "description": " Whether the associated journal entry is still awaiting an auto-categorization\n result: 'pending' (awaiting), 'delayed' (timed out, a late result may still\n resolve it), 'completed' (settled, whether by a result or by being manually\n created), or 'notAttempted' (auto-categorization is disabled for the\n instance, so no result was ever requested). Both line entries of a journal\n entry share this value."
+                "description": " Whether the associated journal entry is still awaiting an auto-categorization\n result: 'pending' (awaiting), 'delayed' (timed out, a late result may still\n resolve it), 'completed' (settled, whether by a result or by being manually\n created; the result can be \"uncategorized\", and then the line entry stays\n on an Uncategorized ledger), or 'notAttempted' (auto-categorization is\n disabled for the instance, so no result was ever requested). Both line\n entries of a journal entry share this value."
               }
             ]
           },

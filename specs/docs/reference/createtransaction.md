@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-07T15:02:57.000Z
+updatedAt: 2026-12-08T21:37:44.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -95,6 +95,27 @@ Note that attempting to create a duplicate transaction (same recipient, same acc
 {
   "components": {
     "schemas": {
+      "AccountingGlCodeSource": {
+        "enum": [
+          "manual",
+          "userRule",
+          "mercurySuggestion"
+        ],
+        "type": "string"
+      },
+      "AccountingMarkReadyBlocker": {
+        "enum": [
+          "missingGlCode",
+          "inactiveGlCode",
+          "missingCounterparty"
+        ],
+        "type": "string"
+      },
+      "AccountingOrganizationGLCodeId": {
+        "description": "ID for the accounting organization GL code",
+        "format": "uuid",
+        "type": "string"
+      },
       "AccountingSyncStatus": {
         "enum": [
           "pending",
@@ -420,10 +441,32 @@ Note that attempting to create a duplicate transaction (same recipient, same acc
             "multipleOf": 0.01,
             "type": "number"
           },
+          "classId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RutterClassId"
+              },
+              {
+                "description": " The class id, when one is assigned. Null unless the caller can read accounting fields."
+              }
+            ],
+            "nullable": true
+          },
           "className": {
             "description": " The name of the class from the connected accounting integration, if assigned",
             "nullable": true,
             "type": "string"
+          },
+          "departmentId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RutterDepartmentId"
+              },
+              {
+                "description": " The department id, when one is assigned. Null unless the caller can read accounting fields."
+              }
+            ],
+            "nullable": true
           },
           "departmentName": {
             "description": " The name of the department from the connected accounting integration, if assigned",
@@ -434,6 +477,17 @@ Note that attempting to create a duplicate transaction (same recipient, same acc
             "description": " Optional user-provided description for this allocation",
             "nullable": true,
             "type": "string"
+          },
+          "glCodeId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountingOrganizationGLCodeId"
+              },
+              {
+                "description": " The GL code id. Null unless the caller can read accounting fields."
+              }
+            ],
+            "nullable": true
           },
           "glCodeName": {
             "description": " The name of the GL code from the connected accounting integration",
@@ -1101,6 +1155,16 @@ Note that attempting to create a duplicate transaction (same recipient, same acc
         ],
         "type": "object"
       },
+      "RutterClassId": {
+        "description": "ID for the class",
+        "format": "uuid",
+        "type": "string"
+      },
+      "RutterDepartmentId": {
+        "description": "ID for the department",
+        "format": "uuid",
+        "type": "string"
+      },
       "SimplePurpose": {
         "properties": {
           "additionalInfo": {
@@ -1308,6 +1372,17 @@ Note that attempting to create a duplicate transaction (same recipient, same acc
             },
             "type": "array"
           },
+          "glCodeSource": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountingGlCodeSource"
+              },
+              {
+                "description": " How the GL code was applied. Null when the transaction has no GL code, and unless the\n caller can read accounting fields."
+              }
+            ],
+            "nullable": true
+          },
           "hasGeneratedReceipt": {
             "type": "boolean"
           },
@@ -1426,6 +1501,19 @@ Note that attempting to create a duplicate transaction (same recipient, same acc
               }
             ],
             "nullable": true
+          },
+          "markReadyBlockers": {
+            "description": " What the Accounting page says is missing before the transaction can be marked ready.\n Null unless the caller can read accounting fields. An empty list does not mean the\n transaction can be marked ready. The check only runs for a row that can still be coded.",
+            "items": {
+              "$ref": "#/components/schemas/AccountingMarkReadyBlocker"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "missingGlAccountMapping": {
+            "description": " True when a missing GL account mapping on the Mercury account stops this transaction\n from being coded. False for rows that are already synced, excluded, or not categorizable,\n even on an unmapped account. Null unless the caller can read accounting fields.",
+            "nullable": true,
+            "type": "boolean"
           },
           "reviewedAt": {
             "allOf": [
