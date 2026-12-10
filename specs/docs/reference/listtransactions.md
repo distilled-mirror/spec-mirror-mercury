@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-12-08T21:37:44.000Z
+updatedAt: 2026-12-10T01:13:22.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # List all transactions
 
-Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking, savings, and credit card accounts. Each transaction includes its amount, status, created date (createdAt), posted date (postedAt), and counterparty name (counterpartyName). This endpoint does not need Books. For treasury account transactions, use getTreasuryTransactions. Supports advanced filtering by date ranges, status, categories, and cursor-based pagination.
+Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking, savings, and credit card accounts. Each transaction includes its amount, status, created date (createdAt), posted date (postedAt), and counterparty name (counterpartyName). This endpoint does not need Books. For treasury account transactions, use getTreasuryTransactions. Supports advanced filtering by date ranges, status, accountingStatus, reviewGroup, categories, and cursor-based pagination. start and end filter created time. GET /accounting/needs-review filters those dates on posted time, so with dates a reviewGroup list can differ from those counts.
 
 # OpenAPI definition
 
@@ -33,6 +33,15 @@ Retrieve a paginated list of all transactions across all accounts: the bank tran
       "AccountingOrganizationGLCodeId": {
         "description": "ID for the accounting organization GL code",
         "format": "uuid",
+        "type": "string"
+      },
+      "AccountingSyncErrorCategory": {
+        "enum": [
+          "platform",
+          "rutter",
+          "mercury",
+          "unknown"
+        ],
         "type": "string"
       },
       "AccountingSyncStatus": {
@@ -1279,6 +1288,22 @@ Retrieve a paginated list of all transactions across all accounts: the bank tran
       "TransactionAccountingStatus": {
         "description": " A transaction's accounting review and sync status, for the accounting integration connected\n to the organization (e.g. QuickBooks, Xero, NetSuite).",
         "properties": {
+          "errorCategory": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountingSyncErrorCategory"
+              },
+              {
+                "description": " Where the sync failure came from. platform means the accounting platform rejected it,\n rutter means the sync provider reported it, mercury means an internal error, and unknown\n means it was not classified. Null unless the status is errored and the caller can read\n accounting fields."
+              }
+            ],
+            "nullable": true
+          },
+          "errorMessage": {
+            "description": " Why the sync failed, in the same words the Accounting page shows when you hover the\n error. A platform error uses the platform's message. Every other failure uses a generic\n unexpected-error sentence, and the stored provider message stays off. Null unless the\n status is errored and the caller can read accounting fields.",
+            "nullable": true,
+            "type": "string"
+          },
           "erroredAt": {
             "allOf": [
               {
@@ -1650,7 +1675,7 @@ Retrieve a paginated list of all transactions across all accounts: the bank tran
   "paths": {
     "/transactions": {
       "get": {
-        "description": "Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking, savings, and credit card accounts. Each transaction includes its amount, status, created date (createdAt), posted date (postedAt), and counterparty name (counterpartyName). This endpoint does not need Books. For treasury account transactions, use getTreasuryTransactions. Supports advanced filtering by date ranges, status, categories, and cursor-based pagination.",
+        "description": "Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking, savings, and credit card accounts. Each transaction includes its amount, status, created date (createdAt), posted date (postedAt), and counterparty name (counterpartyName). This endpoint does not need Books. For treasury account transactions, use getTreasuryTransactions. Supports advanced filtering by date ranges, status, accountingStatus, reviewGroup, categories, and cursor-based pagination. start and end filter created time. GET /accounting/needs-review filters those dates on posted time, so with dates a reviewGroup list can differ from those counts.",
         "operationId": "listTransactions",
         "parameters": [
           {
@@ -1669,6 +1694,40 @@ Retrieve a paginated list of all transactions across all accounts: the bank tran
                 "type": "string"
               },
               "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "accountingStatus",
+            "schema": {
+              "items": {
+                "description": "Repeat to filter by any of pending, reviewed, syncing, synced, errored, or excluded. These are the same values as accountingStatus.status on a transaction. Omit the param to return every status. reviewGroup can only be combined with pending.",
+                "enum": [
+                  "pending",
+                  "reviewed",
+                  "syncing",
+                  "synced",
+                  "errored",
+                  "excluded"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "reviewGroup",
+            "required": false,
+            "schema": {
+              "description": "Needs Review group to list. One of readyToApprove, needsReview, missingCoding, or missingReceiptOrNote, the same names GET /accounting/needs-review counts. Combine it only with accountingStatus=pending. start and end on this list filter created time. The needs-review counts filter start and end on posted time, which is created time until a transaction posts, so with dates the list and the counts can differ.",
+              "enum": [
+                "readyToApprove",
+                "needsReview",
+                "missingCoding",
+                "missingReceiptOrNote"
+              ],
+              "type": "string"
             }
           },
           {
@@ -1826,7 +1885,7 @@ Retrieve a paginated list of all transactions across all accounts: the bank tran
             "description": ""
           },
           "400": {
-            "description": "Invalid `order` or `limit` or `end_before` or `start_after` or `start_at` or `categoryId` or `mercuryCategory` or `cardId` or `accountId` or `postedEnd` or `postedStart` or `end` or `start` or `search` or `status`"
+            "description": "Invalid `order` or `limit` or `end_before` or `start_after` or `start_at` or `categoryId` or `mercuryCategory` or `cardId` or `accountId` or `postedEnd` or `postedStart` or `end` or `start` or `search` or `reviewGroup` or `accountingStatus` or `status`"
           }
         },
         "summary": "List all transactions",

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-08T21:37:44.000Z
+updatedAt: 2026-12-09T20:53:41.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -31,6 +31,15 @@ agentTools:
       "AccountingOrganizationGLCodeId": {
         "description": "ID for the accounting organization GL code",
         "format": "uuid",
+        "type": "string"
+      },
+      "AccountingSyncErrorCategory": {
+        "enum": [
+          "platform",
+          "rutter",
+          "mercury",
+          "unknown"
+        ],
         "type": "string"
       },
       "AccountingSyncStatus": {
@@ -1277,6 +1286,22 @@ agentTools:
       "TransactionAccountingStatus": {
         "description": " A transaction's accounting review and sync status, for the accounting integration connected\n to the organization (e.g. QuickBooks, Xero, NetSuite).",
         "properties": {
+          "errorCategory": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountingSyncErrorCategory"
+              },
+              {
+                "description": " Where the sync failure came from. platform means the accounting platform rejected it,\n rutter means the sync provider reported it, mercury means an internal error, and unknown\n means it was not classified. Null unless the status is errored and the caller can read\n accounting fields."
+              }
+            ],
+            "nullable": true
+          },
+          "errorMessage": {
+            "description": " Why the sync failed, in the same words the Accounting page shows when you hover the\n error. A platform error uses the platform's message. Every other failure uses a generic\n unexpected-error sentence, and the stored provider message stays off. Null unless the\n status is errored and the caller can read accounting fields.",
+            "nullable": true,
+            "type": "string"
+          },
           "erroredAt": {
             "allOf": [
               {

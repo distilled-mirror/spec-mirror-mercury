@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-07T15:02:57.000Z
+updatedAt: 2026-12-09T20:53:41.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -93,6 +93,7 @@ Create a transfer between two accounts in your organization that will require ap
             "type": "string"
           },
           "note": {
+            "maxLength": 280,
             "nullable": true,
             "type": "string"
           },

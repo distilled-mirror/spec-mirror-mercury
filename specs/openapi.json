@@ -2255,7 +2255,7 @@
     },
     "/books/instances": {
       "get": {
-        "description": "Lists the Books instances, i.e. organizations' books (their general ledger: chart of accounts, journal entries, and reports), that this token can act on. Call this first, then pass an instance's `booksId` as the `booksId` argument of the other Books operations, such as the list ledgers endpoint (getBooksLedgers). A token can only act on its own organization's Books instance, so this lists at most that one instance; where `booksId` is optional, the token may omit it. Each instance has its `booksId`; the `organizationId`, `companyName`, and `callsign` of the organization it belongs to; and its `relationship` to the token's organization, which is `self`. Lists exactly the instances the other Books operations would let this token act on, given the scopes those operations need: the token's user must be an active member of the instance's organization with permission to manage Books, code transactions, and manage accounting integrations, and with access to all of its accounts, and the organization must have access to Books. An empty list means there is no instance this token can act on. The organization's bank account balances and transactions do not need Books: get them from the accounts (getAccounts), treasury (getTreasury), credit (listCredit), and transactions (listTransactions) endpoints. Instances are sorted by `companyName`, ignoring case, and returned a page at a time: when the response has a `nextPageToken`, pass it as `pageToken` to get the next page.",
+        "description": "Lists the Books instances, i.e. organizations' books (their general ledger: chart of accounts, journal entries, and reports), that this token can act on. Call this first, then pass an instance's `booksId` as the `booksId` argument of the other Books operations, such as the list ledgers endpoint (getBooksLedgers). A token can only act on its own organization's Books instance, so this lists at most that one instance; where `booksId` is optional, the token may omit it. Each instance has its `booksId`; the `organizationId`, `companyName`, and `callsign` of the organization it belongs to; its `entriesStartDate`, the ISO date from which its transactions, journal entries, and reports cover; and its `relationship` to the token's organization, which is `self`. Lists exactly the instances the other Books operations would let this token act on, given the scopes those operations need: the token's user must be an active member of the instance's organization with permission to manage Books, code transactions, and manage accounting integrations, and with access to all of its accounts, and the organization must have access to Books. An empty list means there is no instance this token can act on. The organization's bank account balances and transactions do not need Books: get them from the accounts (getAccounts), treasury (getTreasury), credit (listCredit), and transactions (listTransactions) endpoints. Instances are sorted by `companyName`, ignoring case, and returned a page at a time: when the response has a `nextPageToken`, pass it as `pageToken` to get the next page.",
         "operationId": "getBooksInstances",
         "parameters": [
           {
@@ -8713,7 +8713,7 @@
     },
     "/transaction/{transactionId}": {
       "get": {
-        "description": "Retrieve a single transaction by its ID. Returns full transaction details including attachments, check images, and related metadata.",
+        "description": "Retrieve a single transaction by its ID. Returns full transaction details including attachments, check images, accounting status, what blocks marking it ready, how its GL code was applied, and related metadata.",
         "operationId": "getTransactionById",
         "parameters": [
           {
@@ -8936,7 +8936,7 @@
     },
     "/transactions": {
       "get": {
-        "description": "Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking, savings, and credit card accounts. Each transaction includes its amount, status, created date (createdAt), posted date (postedAt), and counterparty name (counterpartyName). This endpoint does not need Books. For treasury account transactions, use getTreasuryTransactions. Supports advanced filtering by date ranges, status, categories, and cursor-based pagination.",
+        "description": "Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking, savings, and credit card accounts. Each transaction includes its amount, status, created date (createdAt), posted date (postedAt), and counterparty name (counterpartyName). This endpoint does not need Books. For treasury account transactions, use getTreasuryTransactions. Supports advanced filtering by date ranges, status, accountingStatus, reviewGroup, categories, and cursor-based pagination. start and end filter created time. GET /accounting/needs-review filters those dates on posted time, so with dates a reviewGroup list can differ from those counts.",
         "operationId": "listTransactions",
         "parameters": [
           {
@@ -8955,6 +8955,40 @@
                 "type": "string"
               },
               "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "accountingStatus",
+            "schema": {
+              "items": {
+                "description": "Repeat to filter by any of pending, reviewed, syncing, synced, errored, or excluded. These are the same values as accountingStatus.status on a transaction. Omit the param to return every status. reviewGroup can only be combined with pending.",
+                "enum": [
+                  "pending",
+                  "reviewed",
+                  "syncing",
+                  "synced",
+                  "errored",
+                  "excluded"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "reviewGroup",
+            "required": false,
+            "schema": {
+              "description": "Needs Review group to list. One of readyToApprove, needsReview, missingCoding, or missingReceiptOrNote, the same names GET /accounting/needs-review counts. Combine it only with accountingStatus=pending. start and end on this list filter created time. The needs-review counts filter start and end on posted time, which is created time until a transaction posts, so with dates the list and the counts can differ.",
+              "enum": [
+                "readyToApprove",
+                "needsReview",
+                "missingCoding",
+                "missingReceiptOrNote"
+              ],
+              "type": "string"
             }
           },
           {
@@ -9112,7 +9146,7 @@
             "description": ""
           },
           "400": {
-            "description": "Invalid `order` or `limit` or `end_before` or `start_after` or `start_at` or `categoryId` or `mercuryCategory` or `cardId` or `accountId` or `postedEnd` or `postedStart` or `end` or `start` or `search` or `status`"
+            "description": "Invalid `order` or `limit` or `end_before` or `start_after` or `start_at` or `categoryId` or `mercuryCategory` or `cardId` or `accountId` or `postedEnd` or `postedStart` or `end` or `start` or `search` or `reviewGroup` or `accountingStatus` or `status`"
           }
         },
         "summary": "List all transactions",
@@ -10386,6 +10420,15 @@
       "AccountingOrganizationGLCodeId": {
         "description": "ID for the accounting organization GL code",
         "format": "uuid",
+        "type": "string"
+      },
+      "AccountingSyncErrorCategory": {
+        "enum": [
+          "platform",
+          "rutter",
+          "mercury",
+          "unknown"
+        ],
         "type": "string"
       },
       "AccountingSyncStatus": {
@@ -14975,6 +15018,16 @@
             "description": " The name of the organization the Books instance belongs to.",
             "type": "string"
           },
+          "entriesStartDate": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Day"
+              },
+              {
+                "description": " The date the Books instance's entries start, as an ISO date (`YYYY-MM-DD`). Transactions, journal entries and reports cover this date onward."
+              }
+            ]
+          },
           "organizationId": {
             "allOf": [
               {
@@ -15001,6 +15054,7 @@
           "organizationId",
           "companyName",
           "callsign",
+          "entriesStartDate",
           "relationship"
         ],
         "type": "object"
@@ -21480,6 +21534,7 @@
             "type": "string"
           },
           "note": {
+            "maxLength": 280,
             "nullable": true,
             "type": "string"
           },
@@ -22481,6 +22536,7 @@
           },
           "note": {
             "description": "Optional note",
+            "maxLength": 280,
             "type": "string"
           },
           "paymentMethod": {
@@ -23263,6 +23319,7 @@
           },
           "note": {
             "description": "Optional note",
+            "maxLength": 280,
             "type": "string"
           },
           "paymentMethod": {
@@ -24303,6 +24360,22 @@
       "TransactionAccountingStatus": {
         "description": " A transaction's accounting review and sync status, for the accounting integration connected\n to the organization (e.g. QuickBooks, Xero, NetSuite).",
         "properties": {
+          "errorCategory": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountingSyncErrorCategory"
+              },
+              {
+                "description": " Where the sync failure came from. platform means the accounting platform rejected it,\n rutter means the sync provider reported it, mercury means an internal error, and unknown\n means it was not classified. Null unless the status is errored and the caller can read\n accounting fields."
+              }
+            ],
+            "nullable": true
+          },
+          "errorMessage": {
+            "description": " Why the sync failed, in the same words the Accounting page shows when you hover the\n error. A platform error uses the platform's message. Every other failure uses a generic\n unexpected-error sentence, and the stored provider message stays off. Null unless the\n status is errored and the caller can read accounting fields.",
+            "nullable": true,
+            "type": "string"
+          },
           "erroredAt": {
             "allOf": [
               {
@@ -24698,6 +24771,7 @@
             "type": "string"
           },
           "note": {
+            "maxLength": 280,
             "nullable": true,
             "type": "string"
           },

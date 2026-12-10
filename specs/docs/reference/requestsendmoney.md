@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-07T15:02:57.000Z
+updatedAt: 2026-12-09T20:53:41.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -166,6 +166,7 @@ Since this endpoint requires approval to send money, an IP whitelist is not requ
           },
           "note": {
             "description": "Optional note",
+            "maxLength": 280,
             "type": "string"
           },
           "paymentMethod": {

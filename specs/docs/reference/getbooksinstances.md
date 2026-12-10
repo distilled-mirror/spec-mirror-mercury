@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-12-04T18:28:30.000Z
+updatedAt: 2026-12-09T23:25:33.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # List the Books instances you can act on
 
-Lists the Books instances, i.e. organizations' books (their general ledger: chart of accounts, journal entries, and reports), that this token can act on. Call this first, then pass an instance's `booksId` as the `booksId` argument of the other Books operations, such as the list ledgers endpoint (getBooksLedgers). A token can only act on its own organization's Books instance, so this lists at most that one instance; where `booksId` is optional, the token may omit it. Each instance has its `booksId`; the `organizationId`, `companyName`, and `callsign` of the organization it belongs to; and its `relationship` to the token's organization, which is `self`. Lists exactly the instances the other Books operations would let this token act on, given the scopes those operations need: the token's user must be an active member of the instance's organization with permission to manage Books, code transactions, and manage accounting integrations, and with access to all of its accounts, and the organization must have access to Books. An empty list means there is no instance this token can act on. The organization's bank account balances and transactions do not need Books: get them from the accounts (getAccounts), treasury (getTreasury), credit (listCredit), and transactions (listTransactions) endpoints. Instances are sorted by `companyName`, ignoring case, and returned a page at a time: when the response has a `nextPageToken`, pass it as `pageToken` to get the next page.
+Lists the Books instances, i.e. organizations' books (their general ledger: chart of accounts, journal entries, and reports), that this token can act on. Call this first, then pass an instance's `booksId` as the `booksId` argument of the other Books operations, such as the list ledgers endpoint (getBooksLedgers). A token can only act on its own organization's Books instance, so this lists at most that one instance; where `booksId` is optional, the token may omit it. Each instance has its `booksId`; the `organizationId`, `companyName`, and `callsign` of the organization it belongs to; its `entriesStartDate`, the ISO date from which its transactions, journal entries, and reports cover; and its `relationship` to the token's organization, which is `self`. Lists exactly the instances the other Books operations would let this token act on, given the scopes those operations need: the token's user must be an active member of the instance's organization with permission to manage Books, code transactions, and manage accounting integrations, and with access to all of its accounts, and the organization must have access to Books. An empty list means there is no instance this token can act on. The organization's bank account balances and transactions do not need Books: get them from the accounts (getAccounts), treasury (getTreasury), credit (listCredit), and transactions (listTransactions) endpoints. Instances are sorted by `companyName`, ignoring case, and returned a page at a time: when the response has a `nextPageToken`, pass it as `pageToken` to get the next page.
 
 # OpenAPI definition
 
@@ -35,6 +35,16 @@ Lists the Books instances, i.e. organizations' books (their general ledger: char
             "description": " The name of the organization the Books instance belongs to.",
             "type": "string"
           },
+          "entriesStartDate": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Day"
+              },
+              {
+                "description": " The date the Books instance's entries start, as an ISO date (`YYYY-MM-DD`). Transactions, journal entries and reports cover this date onward."
+              }
+            ]
+          },
           "organizationId": {
             "allOf": [
               {
@@ -61,6 +71,7 @@ Lists the Books instances, i.e. organizations' books (their general ledger: char
           "organizationId",
           "companyName",
           "callsign",
+          "entriesStartDate",
           "relationship"
         ],
         "type": "object"
@@ -70,6 +81,11 @@ Lists the Books instances, i.e. organizations' books (their general ledger: char
           "self",
           "client"
         ],
+        "type": "string"
+      },
+      "Day": {
+        "example": "2016-07-22",
+        "format": "date",
         "type": "string"
       },
       "GetBooksAPIInstancesResponse": {
@@ -116,7 +132,7 @@ Lists the Books instances, i.e. organizations' books (their general ledger: char
   "paths": {
     "/books/instances": {
       "get": {
-        "description": "Lists the Books instances, i.e. organizations' books (their general ledger: chart of accounts, journal entries, and reports), that this token can act on. Call this first, then pass an instance's `booksId` as the `booksId` argument of the other Books operations, such as the list ledgers endpoint (getBooksLedgers). A token can only act on its own organization's Books instance, so this lists at most that one instance; where `booksId` is optional, the token may omit it. Each instance has its `booksId`; the `organizationId`, `companyName`, and `callsign` of the organization it belongs to; and its `relationship` to the token's organization, which is `self`. Lists exactly the instances the other Books operations would let this token act on, given the scopes those operations need: the token's user must be an active member of the instance's organization with permission to manage Books, code transactions, and manage accounting integrations, and with access to all of its accounts, and the organization must have access to Books. An empty list means there is no instance this token can act on. The organization's bank account balances and transactions do not need Books: get them from the accounts (getAccounts), treasury (getTreasury), credit (listCredit), and transactions (listTransactions) endpoints. Instances are sorted by `companyName`, ignoring case, and returned a page at a time: when the response has a `nextPageToken`, pass it as `pageToken` to get the next page.",
+        "description": "Lists the Books instances, i.e. organizations' books (their general ledger: chart of accounts, journal entries, and reports), that this token can act on. Call this first, then pass an instance's `booksId` as the `booksId` argument of the other Books operations, such as the list ledgers endpoint (getBooksLedgers). A token can only act on its own organization's Books instance, so this lists at most that one instance; where `booksId` is optional, the token may omit it. Each instance has its `booksId`; the `organizationId`, `companyName`, and `callsign` of the organization it belongs to; its `entriesStartDate`, the ISO date from which its transactions, journal entries, and reports cover; and its `relationship` to the token's organization, which is `self`. Lists exactly the instances the other Books operations would let this token act on, given the scopes those operations need: the token's user must be an active member of the instance's organization with permission to manage Books, code transactions, and manage accounting integrations, and with access to all of its accounts, and the organization must have access to Books. An empty list means there is no instance this token can act on. The organization's bank account balances and transactions do not need Books: get them from the accounts (getAccounts), treasury (getTreasury), credit (listCredit), and transactions (listTransactions) endpoints. Instances are sorted by `companyName`, ignoring case, and returned a page at a time: when the response has a `nextPageToken`, pass it as `pageToken` to get the next page.",
         "operationId": "getBooksInstances",
         "parameters": [
           {

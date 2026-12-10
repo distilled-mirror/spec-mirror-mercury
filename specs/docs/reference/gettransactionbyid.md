@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-12-08T21:37:44.000Z
+updatedAt: 2026-12-10T01:13:22.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # Get a transaction by ID
 
-Retrieve a single transaction by its ID. Returns full transaction details including attachments, check images, and related metadata.
+Retrieve a single transaction by its ID. Returns full transaction details including attachments, check images, accounting status, what blocks marking it ready, how its GL code was applied, and related metadata.
 
 # OpenAPI definition
 
@@ -33,6 +33,15 @@ Retrieve a single transaction by its ID. Returns full transaction details includ
       "AccountingOrganizationGLCodeId": {
         "description": "ID for the accounting organization GL code",
         "format": "uuid",
+        "type": "string"
+      },
+      "AccountingSyncErrorCategory": {
+        "enum": [
+          "platform",
+          "rutter",
+          "mercury",
+          "unknown"
+        ],
         "type": "string"
       },
       "AccountingSyncStatus": {
@@ -1279,6 +1288,22 @@ Retrieve a single transaction by its ID. Returns full transaction details includ
       "TransactionAccountingStatus": {
         "description": " A transaction's accounting review and sync status, for the accounting integration connected\n to the organization (e.g. QuickBooks, Xero, NetSuite).",
         "properties": {
+          "errorCategory": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountingSyncErrorCategory"
+              },
+              {
+                "description": " Where the sync failure came from. platform means the accounting platform rejected it,\n rutter means the sync provider reported it, mercury means an internal error, and unknown\n means it was not classified. Null unless the status is errored and the caller can read\n accounting fields."
+              }
+            ],
+            "nullable": true
+          },
+          "errorMessage": {
+            "description": " Why the sync failed, in the same words the Accounting page shows when you hover the\n error. A platform error uses the platform's message. Every other failure uses a generic\n unexpected-error sentence, and the stored provider message stays off. Null unless the\n status is errored and the caller can read accounting fields.",
+            "nullable": true,
+            "type": "string"
+          },
           "erroredAt": {
             "allOf": [
               {
@@ -1619,7 +1644,7 @@ Retrieve a single transaction by its ID. Returns full transaction details includ
   "paths": {
     "/transaction/{transactionId}": {
       "get": {
-        "description": "Retrieve a single transaction by its ID. Returns full transaction details including attachments, check images, and related metadata.",
+        "description": "Retrieve a single transaction by its ID. Returns full transaction details including attachments, check images, accounting status, what blocks marking it ready, how its GL code was applied, and related metadata.",
         "operationId": "getTransactionById",
         "parameters": [
           {
