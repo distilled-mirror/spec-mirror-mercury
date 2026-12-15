@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-09T08:19:19.000Z
+updatedAt: 2026-12-15T15:30:15.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -19,7 +19,8 @@ Cancel a pending approval request you submitted. Returns 409 if the request is n
         "enum": [
           "createRecipient",
           "approveReimbursement",
-          "deleteRecipient"
+          "deleteRecipient",
+          "updateRecipient"
         ],
         "type": "string"
       },

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-08T14:28:23.000Z
+updatedAt: 2026-12-15T15:30:15.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -34,7 +34,8 @@ The body is optional. Send `{"requireApproval": true}` to get an approval reques
         "enum": [
           "createRecipient",
           "approveReimbursement",
-          "deleteRecipient"
+          "deleteRecipient",
+          "updateRecipient"
         ],
         "type": "string"
       },

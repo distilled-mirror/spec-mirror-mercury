@@ -232,4 +232,4 @@
 - [Invoicing API: product catalog and payment history](https://docs.mercury.com/changelog/invoicing-api-product-catalog-and-payment-history.md)
 - [Receipts API: upload and match receipts](https://docs.mercury.com/changelog/receipts-api-upload-and-match-receipts.md)
 - [Issue single-use cards via API](https://docs.mercury.com/changelog/issue-single-use-cards-via-api.md)
-- [Budgets API now available](https://docs.mercury.com/changelog/budgets-api-now-available.md)
+- [Credit API: retrieve IO statement data](https://docs.mercury.com/changelog/credit-api-retrieve-io-statement-data.md)

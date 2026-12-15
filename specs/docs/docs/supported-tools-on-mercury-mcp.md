@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-07T18:01:29.000Z
+updatedAt: 2026-12-14T09:18:12.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -20,6 +20,8 @@ Books tools are available when your organization has an active Books subscriptio
 | :------------------------------- | :---------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `requestSendMoney`               | `transactions:request`              | Creates a payment request to an existing recipient. Requires approval in Mercury before money is sent.                                                                                                                                                                                                                                              |
 | `requestTransferMoney`           | `transfers:request`                 | Creates a transfer request between your own Mercury accounts. Requires approval in Mercury before money moves.                                                                                                                                                                                                                                      |
+| `createRecipient`                | `recipients:request`                | Creates a request to add a recipient. Mercury adds the recipient only after the request is approved in Mercury.                                                                                                                                                                                                                                     |
+| `cancelApprovalRequest`          | `approval_requests:cancel`          | Cancels a pending approval request that you submitted. This cannot be undone.                                                                                                                                                                                                                                                                       |
 | `createCategory`                 | `categories:create`                 | Creates a custom expense category immediately. No separate approval in Mercury.                                                                                                                                                                                                                                                                     |
 | `editCategory`                   | `categories:edit`                   | Updates a custom expense category immediately. No separate approval in Mercury.                                                                                                                                                                                                                                                                     |
 | `updateTransaction`              | `transactions:update`               | Updates or clears an existing transaction's note or category immediately. No separate approval in Mercury.                                                                                                                                                                                                                                          |
@@ -57,6 +59,8 @@ Books tools are available when your organization has an active Books subscriptio
 ### Example prompts[^2]
 
 * **Request a payment:** “Request a $500 payment to Acme from my checking account.” The recipient must already exist in Mercury.
+* **Request a new recipient:** “Request to add Acme Legal as a recipient with these ACH details.” Mercury adds the recipient after the request is approved in Mercury.
+* **Check or cancel an approval request:** “Has my request to add Acme Legal been approved?” or “Cancel my pending request to add Acme Legal.”
 * **Request an internal transfer:** “Request a $1,000 transfer from my Mercury checking account to my Mercury savings account.”
 * **Create a category:** “Create a custom expense category called Software.”
 * **Edit a category:** “Rename my Software category to Software subscriptions.”
@@ -83,6 +87,33 @@ Books tools are available when your organization has an active Books subscriptio
 Your organization's approval policies still apply. If those policies would otherwise allow the action without approval, the requester must approve it in Mercury. Your AI tool cannot approve the request, so no money moves until someone approves it in Mercury. A confirmation in chat is not approval in Mercury, and “request created” does not mean “payment sent.”
 
 Use `listSendMoneyApprovalRequests` or `getSendMoneyApprovalRequest` to check payment requests. Use `listTransferMoneyApprovalRequests` or `getTransferMoneyApprovalRequest` to check internal transfer requests. Check for an existing request before creating another one after an uncertain result.
+
+### Request a new recipient
+
+`createRecipient` does not add the recipient. It submits an approval request, and Mercury adds the recipient only after the request is approved in Mercury.
+
+1. Ask your AI tool to request the recipient, and confirm the name and payment details it plans to submit.
+2. Your AI tool calls `createRecipient` and returns a pending approval request with a link to it in Mercury.
+3. Open the link, or find the request under **Needs approval** in Tasks.
+4. Review the recipient's name and payment details.
+5. Approve the request if the details are correct and you are an eligible approver.
+6. Ask your AI tool to check the request with `getApprovalRequest`. When its status is `completed`, the recipient exists and the request includes the new recipient's ID.
+
+Your organization's approval policies decide who must approve the request. Your AI tool cannot approve it, and a confirmation in chat is not approval in Mercury. The recipient does not exist until the request is approved, so it cannot be paid before then.
+
+An approval request's `status` is one of:
+
+* `pending` - waiting for approval in Mercury.
+* `approved` - approved, and Mercury is carrying out the action.
+* `completed` - Mercury carried out the action. For `createRecipient`, the recipient now exists.
+* `failed` - approved, but Mercury could not carry out the action. The request includes the reason.
+* `rejected` - an approver rejected it in Mercury.
+* `cancelled` - the requester cancelled it.
+* `expired` - nobody approved it within 30 days.
+
+Use `listApprovalRequests` to see your requests. It also returns the approval requests that `approveReimbursement` creates. `cancelApprovalRequest` cancels a request that is still pending, and only the person who submitted it can cancel it.
+
+Every `createRecipient` call submits another request. Check `listApprovalRequests` for an existing request before creating another one after an uncertain result.
 
 ### Upload and match a receipt
 
@@ -142,7 +173,7 @@ Books changes post to your general ledger immediately and show up in reports as 
 
 ### Limitations on write actions
 
-These write tools do not create recipients, delete categories, issue or manage cards, send invoices through Mercury Invoicing, add budget members, or publish budgets. They also cannot attach files to a reimbursement, request updates from a submitter, or submit or edit mileage reimbursements. The public API has capabilities that are not exposed as MCP write tools. Category, transaction, budget, receipt, reimbursement, and Books changes can overwrite existing values. Reimbursement approval requires a separate approval in the Mercury app. The other changes can proceed without an approval in Mercury.
+These write tools do not add a recipient without approval, edit or delete recipients, delete categories, issue or manage cards, send invoices through Mercury Invoicing, add budget members, or publish budgets. They also cannot attach files to a reimbursement, request updates from a submitter, or submit or edit mileage reimbursements. The public API has capabilities that are not exposed as MCP write tools. Category, transaction, budget, receipt, reimbursement, and Books changes can overwrite existing values. New recipients and reimbursement approval require a separate approval in the Mercury app. The other changes can proceed without an approval in Mercury.
 
 The Books tools do not lock periods, move a close date earlier or remove a close, reconcile accounts, match or unmatch transfers between accounts, mark a bill or invoice paid without a matching transaction, create tags, connect or unlink bank and card feeds, or edit an existing rule. Each connection acts on one organization's books, so accounting firms connect once per client organization.
 
@@ -193,6 +224,8 @@ Use prompts such as “What's my balance today?” or “Show my recent transact
 | `getSendMoneyApprovalRequest`       | Get send money approval request by ID - Retrieve details of a specific payment request, including its approval progress                                                                                                                                | "Has my $500 payment request to Acme been approved?"                                                                     |
 | `listTransferMoneyApprovalRequests` | List transfer approval requests - Retrieve a list of internal transfer approval requests. Supports filtering by source account, destination account, and status                                                                                        | "Show me pending transfers between my accounts"                                                                          |
 | `getTransferMoneyApprovalRequest`   | Get transfer approval request by ID - Retrieve details of a specific internal transfer request                                                                                                                                                         | "What's the status of my transfer request to savings?"                                                                   |
+| `listApprovalRequests`              | List approval requests - Retrieve the recipient and reimbursement approval requests submitted through Mercury MCP or the API. Administrators see every request; other members see only their own                                                       | "Which of my approval requests are still pending?"                                                                       |
+| `getApprovalRequest`                | Get approval request by ID - Retrieve a single approval request with its status, who must approve it, and a link to it in Mercury                                                                                                                      | "Has my request to add Acme as a recipient been approved?"                                                               |
 | `listTasks`                         | List tasks - Retrieve a paginated list of your Mercury tasks. Returns active tasks, newest first, by default. Supports filtering by status and category                                                                                                | "What tasks are waiting on me in Mercury?"                                                                               |
 | `getTask`                           | Get an active task - Retrieve an active task by its ID                                                                                                                                                                                                 | "Show me the details of task task123"                                                                                    |
 | `getSafeRequest`                    | Get SAFE by ID - Retrieve a specific SAFE request by its ID                                                                                                                                                                                            | "Show me the details of SAFE request safe123" or "What are the terms of this SAFE agreement?"                            |

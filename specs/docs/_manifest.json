@@ -8,14 +8,14 @@
       "file": "changelog/books-api-now-available.md"
     },
     {
-      "page": "https://docs.mercury.com/changelog/budgets-api-now-available",
-      "markdown": "https://docs.mercury.com/changelog/budgets-api-now-available.md",
-      "file": "changelog/budgets-api-now-available.md"
-    },
-    {
       "page": "https://docs.mercury.com/changelog/create-recipients-with-approval-and-approval-requests-api",
       "markdown": "https://docs.mercury.com/changelog/create-recipients-with-approval-and-approval-requests-api.md",
       "file": "changelog/create-recipients-with-approval-and-approval-requests-api.md"
+    },
+    {
+      "page": "https://docs.mercury.com/changelog/credit-api-retrieve-io-statement-data",
+      "markdown": "https://docs.mercury.com/changelog/credit-api-retrieve-io-statement-data.md",
+      "file": "changelog/credit-api-retrieve-io-statement-data.md"
     },
     {
       "page": "https://docs.mercury.com/changelog/invoicing-api-product-catalog-and-payment-history",

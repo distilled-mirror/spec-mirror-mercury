@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T22:35:44.000Z
+updatedAt: 2026-12-15T16:47:48.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -380,7 +380,8 @@ Returns a single transaction of a source account (a bank account, credit card, o
           "loanPayment",
           "loanAdjustment",
           "loanFunding",
-          "loanRepayment"
+          "loanRepayment",
+          "exogenousStablecoinDeposit"
         ],
         "type": "string"
       },

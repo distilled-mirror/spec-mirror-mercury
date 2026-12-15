@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-09T20:53:41.000Z
+updatedAt: 2026-12-14T19:10:06.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -1409,6 +1409,11 @@ Transfer funds between two accounts within the same organization. Supports trans
             "description": " True when a missing GL account mapping on the Mercury account stops this transaction\n from being coded. False for rows that are already synced, excluded, or not categorizable,\n even on an unmapped account. Null unless the caller can read accounting fields.",
             "nullable": true,
             "type": "boolean"
+          },
+          "platformUrl": {
+            "description": " Link to this transaction in the accounting integration, when it has synced and the\n integration sent one. Null unless the caller can read accounting fields.",
+            "nullable": true,
+            "type": "string"
           },
           "reviewedAt": {
             "allOf": [

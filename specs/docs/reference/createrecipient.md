@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-08T14:28:23.000Z
+updatedAt: 2026-12-15T15:30:15.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -216,7 +216,8 @@ Create a new recipient for making payments. Returns 200 with the recipient, or 2
         "enum": [
           "createRecipient",
           "approveReimbursement",
-          "deleteRecipient"
+          "deleteRecipient",
+          "updateRecipient"
         ],
         "type": "string"
       },

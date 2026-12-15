@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-30T22:35:44.000Z
+updatedAt: 2026-12-15T16:47:48.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -387,7 +387,8 @@ Returns one page of a source account's transactions within a date range. Use it 
           "loanPayment",
           "loanAdjustment",
           "loanFunding",
-          "loanRepayment"
+          "loanRepayment",
+          "exogenousStablecoinDeposit"
         ],
         "type": "string"
       },
