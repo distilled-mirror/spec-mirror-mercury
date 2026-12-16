@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-12-14T19:10:06.000Z
+updatedAt: 2026-12-16T00:37:13.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # List all transactions
 
-Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking, savings, and credit card accounts. Each transaction includes its amount, status, created date (createdAt), posted date (postedAt), and counterparty name (counterpartyName). This endpoint does not need Books. For treasury account transactions, use getTreasuryTransactions. Supports advanced filtering by date ranges, status, accountingStatus, reviewGroup, categories, and cursor-based pagination. start and end filter created time. GET /accounting/needs-review filters those dates on posted time, so with dates a reviewGroup list can differ from those counts.
+Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking, savings, and credit card accounts. Each transaction includes its amount, status, created date (createdAt), posted date (postedAt), and counterparty name (counterpartyName). This endpoint does not need Books. For treasury account transactions, use getTreasuryTransactions. Supports advanced filtering by date ranges, status, accountingStatus, reviewGroup, categories, uncategorized, and cursor-based pagination. Pass uncategorized=true to list transactions with no custom category (categoryId). That filter is not mercuryCategory and not a missing GL code. uncategorized=true can't be combined with categoryId. start and end filter created time. GET /accounting/needs-review filters those dates on posted time, so with dates a reviewGroup list can differ from those counts.
 
 # OpenAPI definition
 
@@ -1680,7 +1680,7 @@ Retrieve a paginated list of all transactions across all accounts: the bank tran
   "paths": {
     "/transactions": {
       "get": {
-        "description": "Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking, savings, and credit card accounts. Each transaction includes its amount, status, created date (createdAt), posted date (postedAt), and counterparty name (counterpartyName). This endpoint does not need Books. For treasury account transactions, use getTreasuryTransactions. Supports advanced filtering by date ranges, status, accountingStatus, reviewGroup, categories, and cursor-based pagination. start and end filter created time. GET /accounting/needs-review filters those dates on posted time, so with dates a reviewGroup list can differ from those counts.",
+        "description": "Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking, savings, and credit card accounts. Each transaction includes its amount, status, created date (createdAt), posted date (postedAt), and counterparty name (counterpartyName). This endpoint does not need Books. For treasury account transactions, use getTreasuryTransactions. Supports advanced filtering by date ranges, status, accountingStatus, reviewGroup, categories, uncategorized, and cursor-based pagination. Pass uncategorized=true to list transactions with no custom category (categoryId). That filter is not mercuryCategory and not a missing GL code. uncategorized=true can't be combined with categoryId. start and end filter created time. GET /accounting/needs-review filters those dates on posted time, so with dates a reviewGroup list can differ from those counts.",
         "operationId": "listTransactions",
         "parameters": [
           {
@@ -1823,6 +1823,15 @@ Retrieve a paginated list of all transactions across all accounts: the bank tran
           },
           {
             "in": "query",
+            "name": "uncategorized",
+            "required": false,
+            "schema": {
+              "description": "true keeps transactions with no custom category (categoryId). false keeps transactions that have one. Omit it to apply no filter. uncategorized=true can't be combined with categoryId. With uncategorized=false, categoryId still applies. This is the custom category, not mercuryCategory and not a GL code.",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
             "name": "start_at",
             "required": false,
             "schema": {
@@ -1890,7 +1899,7 @@ Retrieve a paginated list of all transactions across all accounts: the bank tran
             "description": ""
           },
           "400": {
-            "description": "Invalid `order` or `limit` or `end_before` or `start_after` or `start_at` or `categoryId` or `mercuryCategory` or `cardId` or `accountId` or `postedEnd` or `postedStart` or `end` or `start` or `search` or `reviewGroup` or `accountingStatus` or `status`"
+            "description": "Invalid `order` or `limit` or `end_before` or `start_after` or `start_at` or `uncategorized` or `categoryId` or `mercuryCategory` or `cardId` or `accountId` or `postedEnd` or `postedStart` or `end` or `start` or `search` or `reviewGroup` or `accountingStatus` or `status`"
           }
         },
         "summary": "List all transactions",

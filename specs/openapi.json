@@ -8936,7 +8936,7 @@
     },
     "/transactions": {
       "get": {
-        "description": "Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking, savings, and credit card accounts. Each transaction includes its amount, status, created date (createdAt), posted date (postedAt), and counterparty name (counterpartyName). This endpoint does not need Books. For treasury account transactions, use getTreasuryTransactions. Supports advanced filtering by date ranges, status, accountingStatus, reviewGroup, categories, and cursor-based pagination. start and end filter created time. GET /accounting/needs-review filters those dates on posted time, so with dates a reviewGroup list can differ from those counts.",
+        "description": "Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking, savings, and credit card accounts. Each transaction includes its amount, status, created date (createdAt), posted date (postedAt), and counterparty name (counterpartyName). This endpoint does not need Books. For treasury account transactions, use getTreasuryTransactions. Supports advanced filtering by date ranges, status, accountingStatus, reviewGroup, categories, uncategorized, and cursor-based pagination. Pass uncategorized=true to list transactions with no custom category (categoryId). That filter is not mercuryCategory and not a missing GL code. uncategorized=true can't be combined with categoryId. start and end filter created time. GET /accounting/needs-review filters those dates on posted time, so with dates a reviewGroup list can differ from those counts.",
         "operationId": "listTransactions",
         "parameters": [
           {
@@ -9079,6 +9079,15 @@
           },
           {
             "in": "query",
+            "name": "uncategorized",
+            "required": false,
+            "schema": {
+              "description": "true keeps transactions with no custom category (categoryId). false keeps transactions that have one. Omit it to apply no filter. uncategorized=true can't be combined with categoryId. With uncategorized=false, categoryId still applies. This is the custom category, not mercuryCategory and not a GL code.",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
             "name": "start_at",
             "required": false,
             "schema": {
@@ -9146,10 +9155,45 @@
             "description": ""
           },
           "400": {
-            "description": "Invalid `order` or `limit` or `end_before` or `start_after` or `start_at` or `categoryId` or `mercuryCategory` or `cardId` or `accountId` or `postedEnd` or `postedStart` or `end` or `start` or `search` or `reviewGroup` or `accountingStatus` or `status`"
+            "description": "Invalid `order` or `limit` or `end_before` or `start_after` or `start_at` or `uncategorized` or `categoryId` or `mercuryCategory` or `cardId` or `accountId` or `postedEnd` or `postedStart` or `end` or `start` or `search` or `reviewGroup` or `accountingStatus` or `status`"
           }
         },
         "summary": "List all transactions",
+        "tags": [
+          "Transactions"
+        ]
+      }
+    },
+    "/transactions/set-category": {
+      "post": {
+        "description": "Set the custom category (categoryId) on up to 100 transactions. categoryId comes from listCategories. It is different from mercuryCategory and from a GL code. This can't clear a category. Use updateTransaction to clear one transaction. Needs the `transactions:update` scope. Send 1 to 100 assignments. Each assignment pairs a transactionId with a categoryId, and each transaction appears at most once. changedIds were written. unchangedIds already had that category. errors names each transaction the category cannot apply to, for example when it is not eligible for the transaction's type, and includes the message. A categoryId that is unknown, or that belongs to another organization, fails the whole request with 400, and nothing is written.",
+        "operationId": "setTransactionCategory",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetTransactionCategoriesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetTransactionCategoriesResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `body`"
+          }
+        },
+        "summary": "Set categories",
         "tags": [
           "Transactions"
         ]
@@ -23571,6 +23615,79 @@
         ],
         "type": "object"
       },
+      "SetTransactionCategoriesRequest": {
+        "description": " The assignments to apply, each to a different transaction.",
+        "properties": {
+          "assignments": {
+            "description": " 1 to 100 assignments. Each transaction at most once. Sets categoryId and can't clear it.",
+            "items": {
+              "$ref": "#/components/schemas/TransactionCategoryAssignment"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "assignments"
+        ],
+        "type": "object"
+      },
+      "SetTransactionCategoriesResponse": {
+        "description": " Each requested transaction lands in exactly one list.",
+        "properties": {
+          "changedIds": {
+            "description": " The category was written.",
+            "items": {
+              "$ref": "#/components/schemas/TransactionMetadataId"
+            },
+            "type": "array"
+          },
+          "errors": {
+            "description": " The category cannot apply to the transaction, for example because it is\n not eligible for the transaction's type.",
+            "items": {
+              "$ref": "#/components/schemas/SetTransactionCategoryError"
+            },
+            "type": "array"
+          },
+          "unchangedIds": {
+            "description": " Already had the requested category; left as they were.",
+            "items": {
+              "$ref": "#/components/schemas/TransactionMetadataId"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "changedIds",
+          "unchangedIds",
+          "errors"
+        ],
+        "type": "object"
+      },
+      "SetTransactionCategoryError": {
+        "description": " Why a category could not be set on a transaction.",
+        "properties": {
+          "message": {
+            "description": " Why, for example the category is not eligible for the transaction's type.",
+            "type": "string"
+          },
+          "transactionId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransactionMetadataId"
+              },
+              {
+                "description": " The transaction the category could not be set on."
+              }
+            ]
+          }
+        },
+        "required": [
+          "transactionId",
+          "message"
+        ],
+        "type": "object"
+      },
       "SimplePurpose": {
         "properties": {
           "additionalInfo": {
@@ -24552,6 +24669,36 @@
           "other"
         ],
         "type": "string"
+      },
+      "TransactionCategoryAssignment": {
+        "description": " One transaction and the category to set on it.",
+        "properties": {
+          "categoryId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CategoryId"
+              },
+              {
+                "description": " Custom category id from listCategories. Not mercuryCategory and not a GL code."
+              }
+            ]
+          },
+          "transactionId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransactionMetadataId"
+              },
+              {
+                "description": " The transaction to categorize."
+              }
+            ]
+          }
+        },
+        "required": [
+          "transactionId",
+          "categoryId"
+        ],
+        "type": "object"
       },
       "TransactionKind": {
         "enum": [

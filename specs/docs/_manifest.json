@@ -1,6 +1,6 @@
 {
   "source": "https://docs.mercury.com/llms.txt",
-  "count": 193,
+  "count": 194,
   "pages": [
     {
       "page": "https://docs.mercury.com/changelog/books-api-now-available",
@@ -871,6 +871,11 @@
       "page": "https://docs.mercury.com/reference/setbooksledgeropeningbalances",
       "markdown": "https://docs.mercury.com/reference/setbooksledgeropeningbalances.md",
       "file": "reference/setbooksledgeropeningbalances.md"
+    },
+    {
+      "page": "https://docs.mercury.com/reference/settransactioncategory",
+      "markdown": "https://docs.mercury.com/reference/settransactioncategory.md",
+      "file": "reference/settransactioncategory.md"
     },
     {
       "page": "https://docs.mercury.com/reference/startoauth2flow",
