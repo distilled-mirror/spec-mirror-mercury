@@ -1,6 +1,6 @@
 {
   "source": "https://docs.mercury.com/llms.txt",
-  "count": 194,
+  "count": 199,
   "pages": [
     {
       "page": "https://docs.mercury.com/changelog/books-api-now-available",
@@ -286,6 +286,16 @@
       "page": "https://docs.mercury.com/reference/createbookspaymentapplications",
       "markdown": "https://docs.mercury.com/reference/createbookspaymentapplications.md",
       "file": "reference/createbookspaymentapplications.md"
+    },
+    {
+      "page": "https://docs.mercury.com/reference/createbookstag",
+      "markdown": "https://docs.mercury.com/reference/createbookstag.md",
+      "file": "reference/createbookstag.md"
+    },
+    {
+      "page": "https://docs.mercury.com/reference/createbookstaggroup",
+      "markdown": "https://docs.mercury.com/reference/createbookstaggroup.md",
+      "file": "reference/createbookstaggroup.md"
     },
     {
       "page": "https://docs.mercury.com/reference/createbudget",
@@ -883,6 +893,11 @@
       "file": "reference/startoauth2flow.md"
     },
     {
+      "page": "https://docs.mercury.com/reference/undobooksclose",
+      "markdown": "https://docs.mercury.com/reference/undobooksclose.md",
+      "file": "reference/undobooksclose.md"
+    },
+    {
       "page": "https://docs.mercury.com/reference/unfreezecard",
       "markdown": "https://docs.mercury.com/reference/unfreezecard.md",
       "file": "reference/unfreezecard.md"
@@ -906,6 +921,16 @@
       "page": "https://docs.mercury.com/reference/updatebooksledgers",
       "markdown": "https://docs.mercury.com/reference/updatebooksledgers.md",
       "file": "reference/updatebooksledgers.md"
+    },
+    {
+      "page": "https://docs.mercury.com/reference/updatebookstag",
+      "markdown": "https://docs.mercury.com/reference/updatebookstag.md",
+      "file": "reference/updatebookstag.md"
+    },
+    {
+      "page": "https://docs.mercury.com/reference/updatebookstaggroup",
+      "markdown": "https://docs.mercury.com/reference/updatebookstaggroup.md",
+      "file": "reference/updatebookstaggroup.md"
     },
     {
       "page": "https://docs.mercury.com/reference/updatebudget",

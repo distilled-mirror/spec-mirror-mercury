@@ -2169,6 +2169,51 @@
         "x-business-only": true
       }
     },
+    "/books/close/{closeId}": {
+      "delete": {
+        "description": "Undoes (reopens) the books' latest close, the one with the latest `closeDate`, by its `closeId` from getBooksCloses. The books are then closed through the close before it, or not closed at all if it was the only one. Only the latest close can be undone: any other close is a 409 and nothing is deleted. A `closeId` that getBooksCloses doesn't return, including a close that was already undone, is a 404 and nothing changes. Undoing a close changes no journal entries, reviews, or reconciliations. A 503 means Books couldn't undo the close or couldn't confirm the undo; retrying the same request is safe, and a retry after an undo that landed returns 404. Returns no content on success.",
+        "operationId": "undoBooksClose",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "closeId",
+            "required": true,
+            "schema": {
+              "description": "unique id for a close; emitted as base-58, but a base-16 UUID is also accepted",
+              "example": "7JRNsKwy2Lw66caxVU7WGC",
+              "format": "base58 (max length 22)",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "booksId",
+            "required": false,
+            "schema": {
+              "description": "The Books instance to act on. Must be the token organization's own instance, which it defaults to.",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `booksId`"
+          },
+          "404": {
+            "description": "`closeId` not found"
+          }
+        },
+        "summary": "Undo the latest close",
+        "tags": [
+          "Books"
+        ],
+        "x-business-only": true
+      }
+    },
     "/books/closes": {
       "get": {
         "description": "Lists every close recorded for the Books instance, sorted by `closeDate`, latest first. The first item is the current close date; the list is empty when the books have never been closed. Each close has its `closeId` and its `closeDate` (`YYYY-MM-DD`), the last day the books are closed through. Closes are soft: they are recorded but not enforced, so journal entries dated on or before a close can still be created and edited.",
@@ -2863,7 +2908,8 @@
                 "accrual",
                 "paymentApplication",
                 "legacy",
-                "scheduledAccrual"
+                "scheduledAccrual",
+                "recurring"
               ],
               "type": "string"
             }
@@ -2881,7 +2927,8 @@
                   "accrual",
                   "paymentApplication",
                   "legacy",
-                  "scheduledAccrual"
+                  "scheduledAccrual",
+                  "recurring"
                 ],
                 "type": "string"
               },
@@ -4814,6 +4861,68 @@
         "x-business-only": true
       }
     },
+    "/books/tag-group/{tagGroupId}": {
+      "post": {
+        "description": "Renames one of a Books instance's own tag groups and returns it as `tagGroup`, in the shape getBooksTagGroups lists it (`id`, `name`, `ownership`, `createdAt`). Only groups whose `ownership` is `instance` can be renamed; renaming a platform default group (`ownership` `platform`) fails with 403. Pass the new `name` (1 to 255 characters, not blank); it must be unique among the instance's own groups, and a name one of them already has fails with a 4xx and the reason. The renamed group keeps its `id` and its tags, and every line entry and transaction keeps the tags applied to it. If the request fails with a 5xx, the rename may still have been saved: list groups with getBooksTagGroups and look for the new `name` before retrying. To find group IDs, use getBooksTagGroups; to create a group, use createBooksTagGroup.",
+        "operationId": "updateBooksTagGroup",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tagGroupId",
+            "required": true,
+            "schema": {
+              "description": "The ID of the tag group to rename, as returned by getBooksTagGroups or createBooksTagGroup.",
+              "example": "7JRNsKwy2Lw66caxVU7WGC",
+              "format": "base58 (max length 22)",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "booksId",
+            "required": false,
+            "schema": {
+              "description": "The Books instance to act on. Must be the token organization's own instance, which it defaults to.",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateBooksAPITagGroupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooksAPITagGroupResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `body` or `booksId`"
+          },
+          "404": {
+            "description": "`tagGroupId` not found"
+          }
+        },
+        "summary": "Rename a tag group",
+        "tags": [
+          "Books"
+        ],
+        "x-business-only": true
+      }
+    },
     "/books/tag-groups": {
       "get": {
         "description": "Returns the tag groups available to a Books instance. A tag is a label in a tag group, such as a client in a \"Clients\" group or a contractor in a \"Contractors\" group, and is applied to line entries, i.e. the debits and credits of a journal entry, through `tagIds`: on each line entry of bulkCreateBooksJournalEntries and bulkUpdateBooksJournalEntries, on each split of categorizeBooksTransactions, and as a filter of listBooksJournalEntries. A line entry can carry at most one tag from each group. Each tag group has its `id`, `name`, `ownership`, and `createdAt`. `ownership` is `platform` for a default group shared by every Books instance, which can't be renamed, or `instance` for a group that belongs to this Books instance. To list the tags in a group, pass its `id` as `tagGroupId` to getBooksTags. Results are newest first and returned a page at a time: when the response has a `nextPageToken`, pass it as `pageToken` to get the next page.",
@@ -4867,6 +4976,114 @@
           }
         },
         "summary": "List tag groups",
+        "tags": [
+          "Books"
+        ],
+        "x-business-only": true
+      },
+      "post": {
+        "description": "Creates a tag group owned by a Books instance and returns it as `tagGroup`, in the shape getBooksTagGroups lists it (`id`, `name`, `ownership`, which is `instance`, and `createdAt`). A tag group is a named set of tags, such as \"Clients\" or \"Contractors\"; a line entry can carry at most one tag from each group. Pass the group's `name` (1 to 255 characters, not blank). Group names are unique among the instance's own groups (platform default groups don't count): creating a group with a name one of them already has fails with a 4xx and the reason, instead of creating a duplicate. If the request fails with a 5xx, the group may still have been created: list groups with getBooksTagGroups and look for the `name` before retrying. To add tags to the new group, pass its `id` as `tagGroupId` to createBooksTag; then apply those tags with `tagIds` on the line entries of bulkCreateBooksJournalEntries or bulkUpdateBooksJournalEntries, or on the splits of categorizeBooksTransactions. To rename a group, use updateBooksTagGroup.",
+        "operationId": "createBooksTagGroup",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "booksId",
+            "required": false,
+            "schema": {
+              "description": "The Books instance to act on. Must be the token organization's own instance, which it defaults to.",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBooksAPITagGroupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooksAPITagGroupResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `body` or `booksId`"
+          }
+        },
+        "summary": "Create a tag group",
+        "tags": [
+          "Books"
+        ],
+        "x-business-only": true
+      }
+    },
+    "/books/tag/{tagId}": {
+      "post": {
+        "description": "Renames a tag of a Books instance and returns it as `tag`, in the shape getBooksTags lists it (`id`, `name`, `tagGroupId`, `tagGroupName`, `enabled`). A tag is a label in a tag group, such as a client in a \"Clients\" group. Pass the new `name` (1 to 255 characters, not blank); it must be unique within the tag's group, and a name the group already has fails with a 4xx and the reason. The renamed tag keeps its `id`, and every line entry and transaction it is applied to keeps it. Tags in platform default groups can be renamed as well as those in the instance's own groups. If the request fails with a 5xx, the rename may still have been saved: list tags with getBooksTags, filtered by the new `name`, before retrying. To find tag IDs, use getBooksTags; to create a tag, use createBooksTag.",
+        "operationId": "updateBooksTag",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tagId",
+            "required": true,
+            "schema": {
+              "description": "The ID of the tag to rename, as returned by getBooksTags or createBooksTag.",
+              "example": "7JRNsKwy2Lw66caxVU7WGC",
+              "format": "base58 (max length 22)",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "booksId",
+            "required": false,
+            "schema": {
+              "description": "The Books instance to act on. Must be the token organization's own instance, which it defaults to.",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateBooksAPITagRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooksAPITagResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `body` or `booksId`"
+          },
+          "404": {
+            "description": "`tagId` not found"
+          }
+        },
+        "summary": "Rename a tag",
         "tags": [
           "Books"
         ],
@@ -4955,6 +5172,52 @@
           }
         },
         "summary": "List tags",
+        "tags": [
+          "Books"
+        ],
+        "x-business-only": true
+      },
+      "post": {
+        "description": "Creates a tag in a tag group of a Books instance and returns it as `tag`, in the shape getBooksTags lists it (`id`, `name`, `tagGroupId`, `tagGroupName`, `enabled`). A tag is a label in a tag group, such as a client in a \"Clients\" group or a contractor in a \"Contractors\" group; use tags to tag revenue by client or payments by contractor. Pass the tag's `name` (1 to 255 characters, not blank) and the `tagGroupId` of the group to create it in; to find group IDs, use getBooksTagGroups, and to create a group, use createBooksTagGroup. Tags can be created in the instance's own groups and in platform default groups. Tag names are unique within their group: creating a tag whose name the group already has fails with a 4xx and the reason, instead of creating a duplicate. If the request fails with a 5xx, the tag may still have been created: list the group's tags with getBooksTags, filtered by `name`, before retrying. To apply the new tag, pass its `id` in `tagIds` on the line entries of bulkCreateBooksJournalEntries or bulkUpdateBooksJournalEntries, or on the splits of categorizeBooksTransactions. To rename a tag, use updateBooksTag.",
+        "operationId": "createBooksTag",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "booksId",
+            "required": false,
+            "schema": {
+              "description": "The Books instance to act on. Must be the token organization's own instance, which it defaults to.",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBooksAPITagRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooksAPITagResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `body` or `booksId`"
+          }
+        },
+        "summary": "Create a tag",
         "tags": [
           "Books"
         ],
@@ -9166,7 +9429,7 @@
     },
     "/transactions/set-category": {
       "post": {
-        "description": "Set the custom category (categoryId) on up to 100 transactions. categoryId comes from listCategories. It is different from mercuryCategory and from a GL code. This can't clear a category. Use updateTransaction to clear one transaction. Needs the `transactions:update` scope. Send 1 to 100 assignments. Each assignment pairs a transactionId with a categoryId, and each transaction appears at most once. changedIds were written. unchangedIds already had that category. errors names each transaction the category cannot apply to, for example when it is not eligible for the transaction's type, and includes the message. A categoryId that is unknown, or that belongs to another organization, fails the whole request with 400, and nothing is written.",
+        "description": "Set the custom category (categoryId) on up to 1000 transactions. categoryId comes from listCategories. It is different from mercuryCategory and from a GL code. This can't clear a category. Use updateTransaction to clear one transaction. Needs the `transactions:update` scope. Send 1 to 1000 assignments. Each assignment pairs a transactionId with a categoryId, and each transaction appears at most once. changedIds were written. unchangedIds already had that category. skipped names each transaction the category cannot apply to, and why. categoryDeleted means the category is deleted. categoryNotVisibleForKind means the category is hidden for the transaction's kind. ineligible means it cannot apply to this transaction. A categoryId that is unknown, or that belongs to another organization, fails the whole request with 400, and nothing is written.",
         "operationId": "setTransactionCategory",
         "requestBody": {
           "content": {
@@ -16890,6 +17153,44 @@
         ],
         "type": "string"
       },
+      "BooksAPITagGroupResponse": {
+        "description": " The tag group a create or rename left in place.",
+        "properties": {
+          "tagGroup": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BooksAPITagGroup"
+              },
+              {
+                "description": " The tag group, as getBooksTagGroups lists it."
+              }
+            ]
+          }
+        },
+        "required": [
+          "tagGroup"
+        ],
+        "type": "object"
+      },
+      "BooksAPITagResponse": {
+        "description": " The tag a create or rename left in place.",
+        "properties": {
+          "tag": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BooksAPITag"
+              },
+              {
+                "description": " The tag, as getBooksTags lists it."
+              }
+            ]
+          }
+        },
+        "required": [
+          "tag"
+        ],
+        "type": "object"
+      },
       "BooksAPITransaction": {
         "description": " A transaction imported into Books from a source account (a bank, card, or\n other feed). Once posted, it has a journal entry with one line on the source\n account's ledger (`lineEntryId`) and one or more `categorizationLines`. To\n recategorize it, pass its `journalEntryId` and its current\n `categorizationLines` IDs as the expected categorization.",
         "properties": {
@@ -17508,6 +17809,36 @@
         ],
         "type": "object"
       },
+      "BooksAccrualSourceCardPaymentAwaitingStripeSale": {
+        "description": " A card payment waiting for its Stripe sale to be matched automatically.",
+        "properties": {
+          "amount": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Dollar"
+              },
+              {
+                "description": " The card payment amount."
+              }
+            ]
+          },
+          "paidAt": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Day"
+              },
+              {
+                "description": " UTC date the Stripe charge succeeded."
+              }
+            ]
+          }
+        },
+        "required": [
+          "amount",
+          "paidAt"
+        ],
+        "type": "object"
+      },
       "BooksAccrualSourceDisplayStatus": {
         "enum": [
           "open",
@@ -17740,6 +18071,15 @@
               }
             ],
             "nullable": true
+          },
+          "cardPaymentsAwaitingStripeSale": {
+            "description": " Card payments that will be matched automatically once their Stripe sale\n arrives; a manual match before then makes that match fail. Set only by\n the web app's accrual-sources and suggestions-for-payment endpoints;\n null in the public API and command tools.\n While Stripe setup is pending a payment can also be in unappliedPayments.",
+            "items": {
+              "$ref": "#/components/schemas/BooksAccrualSourceCardPaymentAwaitingStripeSale"
+            },
+            "minItems": 1,
+            "nullable": true,
+            "type": "array"
           },
           "displayStatus": {
             "allOf": [
@@ -18267,7 +18607,8 @@
           "accrual",
           "paymentApplication",
           "legacy",
-          "scheduledAccrual"
+          "scheduledAccrual",
+          "recurring"
         ],
         "type": "string"
       },
@@ -19518,6 +19859,14 @@
       "CategoryName": {
         "type": "string"
       },
+      "CategorySkipReason": {
+        "enum": [
+          "categoryDeleted",
+          "categoryNotVisibleForKind",
+          "ineligible"
+        ],
+        "type": "string"
+      },
       "CategoryUpdate": {
         "description": "Category update action. Omit field to keep current category, send null to clear category, send an ID to set category.",
         "format": "uuid",
@@ -20048,6 +20397,41 @@
         },
         "required": [
           "applications"
+        ],
+        "type": "object"
+      },
+      "CreateBooksAPITagGroupRequest": {
+        "description": " Request to create a tag group owned by the instance.",
+        "properties": {
+          "name": {
+            "description": " The tag group's name, 1 to 255 characters and not blank. It must be unique among the instance's own tag groups.",
+            "format": "size < 256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "CreateBooksAPITagRequest": {
+        "description": " Request to create a tag in a tag group.",
+        "properties": {
+          "name": {
+            "description": " The tag's name, 1 to 255 characters and not blank. It must be unique within its tag group.",
+            "format": "size < 256",
+            "type": "string"
+          },
+          "tagGroupId": {
+            "description": " The tag group to create the tag in: one of the instance's own groups or a platform default group, from getBooksTagGroups.",
+            "example": "7JRNsKwy2Lw66caxVU7WGC",
+            "format": "base58 (max length 22)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "tagGroupId"
         ],
         "type": "object"
       },
@@ -23619,7 +24003,7 @@
         "description": " The assignments to apply, each to a different transaction.",
         "properties": {
           "assignments": {
-            "description": " 1 to 100 assignments. Each transaction at most once. Sets categoryId and can't clear it.",
+            "description": " 1 to 1000 assignments. Each transaction at most once. Sets categoryId and can't clear it.",
             "items": {
               "$ref": "#/components/schemas/TransactionCategoryAssignment"
             },
@@ -23642,10 +24026,10 @@
             },
             "type": "array"
           },
-          "errors": {
-            "description": " The category cannot apply to the transaction, for example because it is\n not eligible for the transaction's type.",
+          "skipped": {
+            "description": " The category cannot apply to the transaction. Each entry names the transaction and why. categoryDeleted means the category is deleted. categoryNotVisibleForKind means the category is hidden for the transaction's kind. ineligible means it cannot apply to this transaction.",
             "items": {
-              "$ref": "#/components/schemas/SetTransactionCategoryError"
+              "$ref": "#/components/schemas/SkippedCategoryTransaction"
             },
             "type": "array"
           },
@@ -23660,31 +24044,7 @@
         "required": [
           "changedIds",
           "unchangedIds",
-          "errors"
-        ],
-        "type": "object"
-      },
-      "SetTransactionCategoryError": {
-        "description": " Why a category could not be set on a transaction.",
-        "properties": {
-          "message": {
-            "description": " Why, for example the category is not eligible for the transaction's type.",
-            "type": "string"
-          },
-          "transactionId": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TransactionMetadataId"
-              },
-              {
-                "description": " The transaction the category could not be set on."
-              }
-            ]
-          }
-        },
-        "required": [
-          "transactionId",
-          "message"
+          "skipped"
         ],
         "type": "object"
       },
@@ -23716,6 +24076,35 @@
         },
         "required": [
           "category"
+        ],
+        "type": "object"
+      },
+      "SkippedCategoryTransaction": {
+        "properties": {
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CategorySkipReason"
+              },
+              {
+                "description": " Why it was not set."
+              }
+            ]
+          },
+          "transactionId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransactionMetadataId"
+              },
+              {
+                "description": " The transaction the category was not set on."
+              }
+            ]
+          }
+        },
+        "required": [
+          "transactionId",
+          "reason"
         ],
         "type": "object"
       },
@@ -24888,7 +25277,9 @@
           "ProvisionalCreditToReversal",
           "ReversalToProvisionalCredit",
           "MerchantRefundToOriginalCharge",
-          "OriginalChargeToMerchantRefund"
+          "OriginalChargeToMerchantRefund",
+          "MercuryCreditToOriginalTransaction",
+          "OriginalTransactionToMercuryCredit"
         ],
         "type": "string"
       },
@@ -26157,6 +26548,34 @@
           "results",
           "succeededCount",
           "failedCount"
+        ],
+        "type": "object"
+      },
+      "UpdateBooksAPITagGroupRequest": {
+        "description": " Request to rename one of the instance's own tag groups.",
+        "properties": {
+          "name": {
+            "description": " The tag group's new name, 1 to 255 characters and not blank. It must be unique among the instance's own tag groups.",
+            "format": "size < 256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "UpdateBooksAPITagRequest": {
+        "description": " Request to rename a tag.",
+        "properties": {
+          "name": {
+            "description": " The tag's new name, 1 to 255 characters and not blank. It must be unique within the tag's group.",
+            "format": "size < 256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
         ],
         "type": "object"
       },

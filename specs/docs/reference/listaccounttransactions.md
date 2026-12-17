@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-14T19:10:06.000Z
+updatedAt: 2026-12-16T23:41:04.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -1555,7 +1555,9 @@ Retrieve a paginated list of transactions for a specific account. Supports filte
           "ProvisionalCreditToReversal",
           "ReversalToProvisionalCredit",
           "MerchantRefundToOriginalCharge",
-          "OriginalChargeToMerchantRefund"
+          "OriginalChargeToMerchantRefund",
+          "MercuryCreditToOriginalTransaction",
+          "OriginalTransactionToMercuryCredit"
         ],
         "type": "string"
       },

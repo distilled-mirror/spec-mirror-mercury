@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-14T19:10:06.000Z
+updatedAt: 2026-12-16T23:41:04.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -1592,7 +1592,9 @@ Update the note and/or category of an existing transaction. Use null values to c
           "ProvisionalCreditToReversal",
           "ReversalToProvisionalCredit",
           "MerchantRefundToOriginalCharge",
-          "OriginalChargeToMerchantRefund"
+          "OriginalChargeToMerchantRefund",
+          "MercuryCreditToOriginalTransaction",
+          "OriginalTransactionToMercuryCredit"
         ],
         "type": "string"
       },

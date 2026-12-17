@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-16T00:37:13.000Z
+updatedAt: 2026-12-16T23:41:04.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -1555,7 +1555,9 @@ Retrieve a paginated list of all transactions across all accounts: the bank tran
           "ProvisionalCreditToReversal",
           "ReversalToProvisionalCredit",
           "MerchantRefundToOriginalCharge",
-          "OriginalChargeToMerchantRefund"
+          "OriginalChargeToMerchantRefund",
+          "MercuryCreditToOriginalTransaction",
+          "OriginalTransactionToMercuryCredit"
         ],
         "type": "string"
       },

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-14T09:18:12.000Z
+updatedAt: 2026-12-16T21:28:28.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -16,7 +16,7 @@ Connect your AI tools to Mercury accounts using the [Model Context Protocol](htt
 
 ## What is Mercury MCP?
 
-Mercury MCP is a hosted server that connects AI tools such as ChatGPT and Claude to your Mercury account through OAuth. You can ask questions about your finances and authorize supported actions: request payments and internal transfers, request new recipients, create or edit custom expense categories, update transaction notes and categories, manage budgets, upload and match receipts, submit or deny reimbursements, and start reimbursement approvals. Available tools depend on your account type and the permissions you grant.
+Mercury MCP is a hosted server that connects AI tools such as ChatGPT and Claude to your Mercury account through OAuth. You can ask questions about your finances and authorize supported actions: request payments and internal transfers, request new recipients, create or edit custom expense categories, update transaction notes and categories, attach files to transactions, manage budgets, upload and match receipts, submit or deny reimbursements, and start reimbursement approvals. Available tools depend on your account type and the permissions you grant.
 
 <Image align="center" border={false} caption="Mercury MCP connects your AI tools to Mercury's public [API](https://docs.mercury.com/docs/welcome) through OAuth. Supported write actions require explicit permissions; payment, transfer, and recipient requests and reimbursement approvals require approval in Mercury." src="https://files.readme.io/14c3e4375c8e97f82f10e14104a39241fd9477e17d6a97d7141b07ee9e8a1e39-image.png" width="500px" />
 
@@ -34,7 +34,7 @@ Mercury MCP is a hosted server that connects AI tools such as ChatGPT and Claude
 * Prepare payments - request a payment to an existing recipient, then review and approve it in Mercury
 * Request new recipients - ask your AI tool to request a recipient, then review and approve it in Mercury before the recipient is added
 * Prepare internal transfers - request a transfer between your own Mercury accounts, then review and approve it in Mercury
-* Organize your transactions - create or edit custom expense categories, update transaction notes and categories, manage budgets, and upload and match receipts
+* Organize your transactions - create or edit custom expense categories, update transaction notes and categories, attach files to transactions, manage budgets, and upload and match receipts
 * Handle reimbursements - submit, deny, or mark a reimbursement paid outside Mercury, or start an approval, then review and approve it in Mercury
 
 ## How actions work
@@ -43,7 +43,7 @@ Mercury MCP is a hosted server that connects AI tools such as ChatGPT and Claude
 
 **New recipients require approval in Mercury.** Your AI tool submits a request to add a recipient but cannot approve it. Mercury adds the recipient only after the request is approved in Mercury, following your organization's approval policies.
 
-**Category, note, budget, receipt, and reimbursement changes apply immediately.** With the required permissions, your AI tool can create or edit custom categories, update transaction notes and categories, manage budgets, and match receipts. It can also submit, deny, or mark reimbursements paid outside Mercury. None of these needs a separate approval in Mercury.
+**Category, note, attachment, budget, receipt, and reimbursement changes apply immediately.** With the required permissions, your AI tool can create or edit custom categories, update transaction notes and categories, attach files to transactions, manage budgets, and match receipts. It can also submit, deny, or mark reimbursements paid outside Mercury. None of these needs a separate approval in Mercury.
 
 **Approving a reimbursement requires approval in Mercury.** If you can approve reimbursements in Mercury, your AI tool can start an approval. An eligible approver then confirms it in the Mercury app before Mercury queues the payout.
 

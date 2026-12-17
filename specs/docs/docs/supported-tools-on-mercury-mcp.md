@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-14T09:18:12.000Z
+updatedAt: 2026-12-16T21:28:28.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -31,6 +31,8 @@ Books tools are available when your organization has an active Books subscriptio
 | `assignTransactionToBudget`      | `budgets:manage`                    | Assigns a transaction to a budget immediately. The transaction moves off any budget it was on before.                                                                                                                                                                                                                                               |
 | `createReceiptUploadUrl`         | `receipts:manage`                   | Creates a receipt and returns a link to upload the receipt file. The link expires after five minutes.                                                                                                                                                                                                                                               |
 | `matchReceipt`                   | `receipts:manage`                   | Reads an uploaded receipt and matches it to one of your organization's transactions. Use `getReceipt` to check the result.                                                                                                                                                                                                                          |
+| `createAttachmentUploadUrl`      | `transactions:update`               | Returns an attachment ID and a link to upload a file, such as a receipt or bill. The link expires after five minutes. Mercury does not match the file to a transaction.                                                                                                                                                                             |
+| `attachUploadToTransaction`      | `transactions:update`               | Attaches an uploaded file to a transaction you choose, as a receipt, bill, or other file.                                                                                                                                                                                                                                                           |
 | `createReimbursement`            | `reimbursements:manage`             | Submits a reimbursement in your name immediately. Only you can edit or cancel it.                                                                                                                                                                                                                                                                   |
 | `updateReimbursement`            | `reimbursements:manage`             | Replaces your reimbursement's fields immediately. Leaving out the notes or category clears them. Only reimbursements still in review can be edited.                                                                                                                                                                                                 |
 | `cancelReimbursement`            | `reimbursements:manage`             | Cancels your reimbursement immediately while it's in review, or after approval until its payout starts.                                                                                                                                                                                                                                             |
@@ -39,7 +41,7 @@ Books tools are available when your organization has an active Books subscriptio
 | `markReimbursementPaid`          | `reimbursements:manage`             | Records immediately that the submitter was paid outside Mercury, for example by check or payroll. Mercury does not pay the reimbursement.                                                                                                                                                                                                           |
 | `categorizeBooksTransactions`    | `books_transactions:categorize`     | Categorizes or splits up to 100 bank or card transactions to GL accounts immediately. All or nothing: if any item is invalid, no transaction changes. Replaces the transaction's current categorization, and the last write wins.                                                                                                                   |
 | `createBooksCategorizationRule`  | `books_categorization_rules:create` | Creates a rule that automatically categorizes future imported transactions to a GL account. Does not recategorize existing transactions.                                                                                                                                                                                                            |
-| `deleteBooksCategorizationRule`  | `books_categorization_rules:delete` | Deletes a categorization rule immediately. Transactions it already categorized keep their categories.                                                                                                                                                                                                                                               |
+| `deleteBooksCategorizationRule`  | `books_categorization_rules:delete` | Deletes a categorization rule immediately. Transactions it already categorized keep their categories. To edit a rule, delete it and create a replacement; see [Edit a categorization rule](#edit-a-categorization-rule).                                                                                                                            |
 | `bulkCreateBooksJournalEntries`  | `journal_entries:create`            | Creates one or more journal entries immediately. Each entry is a balanced set of debits and credits to ledgers that are not read-only.                                                                                                                                                                                                              |
 | `bulkUpdateBooksJournalEntries`  | `journal_entries:update`            | Updates the date, description, or review status of existing journal entries, and adds, edits, or removes their line entries immediately.                                                                                                                                                                                                            |
 | `bulkDeleteBooksJournalEntries`  | `journal_entries:delete`            | Deletes journal entries immediately.                                                                                                                                                                                                                                                                                                                |
@@ -70,6 +72,7 @@ Books tools are available when your organization has an active Books subscriptio
 * **Archive a budget:** “Archive the Offsite 2026 budget.”
 * **Assign a transaction to a budget:** “Add yesterday's Sweetgreen charge to the Team lunches budget.”
 * **Upload and match a receipt:** “Upload this receipt and match it to the right transaction.”
+* **Attach a file to a transaction:** “Attach this invoice PDF to the $1,200 Acme payment from last week.”
 * **Submit a reimbursement:** “Submit a $42.50 reimbursement for lunch at Sweetgreen on November 10.”
 * **Request reimbursement approval:** “Prepare Jordan's Sweetgreen lunch reimbursement for approval in Mercury.”
 * **Deny a reimbursement:** “Deny the $300 taxi reimbursement and say it needs an itemized receipt.”
@@ -125,6 +128,15 @@ Every `createRecipient` call submits another request. Check `listApprovalRequest
 
 Your AI tool must be able to upload a file to a web link. If the link expires, your AI tool can request a new link for the same receipt. Only the person who uploaded a receipt can start matching it.
 
+### Attach a file to a transaction
+
+1. Your AI tool calls `createAttachmentUploadUrl` with the file name.
+2. Your AI tool uploads the file to the returned link within five minutes. Files can be up to 32 MB.
+3. Your AI tool calls `attachUploadToTransaction` with the transaction ID, attachment ID, and attachment type (`receipt`, `bill`, or `other`).
+4. Check the attached file on the transaction in Mercury.
+
+Your AI tool must be able to upload a file to a web link. Unlike `matchReceipt`, Mercury does not try to match the file to a transaction. If the link expires before the file is attached, your AI tool can request a new link for the same upload within 24 hours. Only the person who requested the link can attach the file, and you can attach the same uploaded file to more than one transaction.
+
 ### Manage budgets
 
 `createBudget` creates a draft. Mercury MCP cannot add budget members or publish a budget. Do these steps in the Mercury dashboard.
@@ -159,6 +171,7 @@ Books changes post to your general ledger immediately and show up in reports as 
 * **Clean up uncategorized transactions:** “Clean up all uncategorized transactions from October.”
 * **Create a rule:** “Create a rule that categorizes every Gusto debit to Payroll Expenses.”
 * **Delete a rule:** “Delete the rule that sends Uber charges to Travel.”
+* **Edit a rule:** “Change the rule that sends Uber charges to Travel so it sends them to Local Transportation.” Your AI tool deletes the rule and creates a replacement. See [Edit a categorization rule](#edit-a-categorization-rule).
 * **Record a journal entry:** “Record October depreciation of $2,500: debit Depreciation Expense, credit Accumulated Depreciation.”
 * **Edit a journal entry:** “Move the October rent accrual to October 31 and mark it reviewed.”
 * **Delete a journal entry:** “Delete the duplicate payroll accrual I posted on November 1.”
@@ -171,14 +184,26 @@ Books changes post to your general ledger immediately and show up in reports as 
 * **Close the books:** “Mark my books closed through October 31.”
 * **Check receivables:** “Which invoices are overdue?”
 
+### Edit a categorization rule
+
+There is no tool that edits a categorization rule in place. To change a rule's GL account or conditions, delete the rule and create a replacement:
+
+1. Your AI tool calls `getBooksCategorizationRules` to find the rule, and keeps a copy of its `id`, `conditions`, and `outputs`.
+2. Your AI tool builds the replacement from that copy and changes only what you asked for. To change the GL account, it replaces the `ledgerId` in the `setLedger` output with one from `getBooksLedgers`. The listed `conditions` and `outputs` can be sent to `createBooksCategorizationRule` as they are.
+3. Your AI tool calls `deleteBooksCategorizationRule` with the old rule's `id`.
+4. Your AI tool calls `createBooksCategorizationRule` with the replacement.
+5. If the create fails, your AI tool recreates the original rule from its copy, so you don't lose the rule.
+
+Delete the old rule before creating the replacement: Books rejects a new rule whose conditions match an existing rule's. The replacement gets a new `id`. It applies only to transactions categorized after it is created, so transactions the old rule already categorized keep their GL account; recategorize them with `categorizeBooksTransactions` if needed.
+
 ### Limitations on write actions
 
 These write tools do not add a recipient without approval, edit or delete recipients, delete categories, issue or manage cards, send invoices through Mercury Invoicing, add budget members, or publish budgets. They also cannot attach files to a reimbursement, request updates from a submitter, or submit or edit mileage reimbursements. The public API has capabilities that are not exposed as MCP write tools. Category, transaction, budget, receipt, reimbursement, and Books changes can overwrite existing values. New recipients and reimbursement approval require a separate approval in the Mercury app. The other changes can proceed without an approval in Mercury.
 
-The Books tools do not lock periods, move a close date earlier or remove a close, reconcile accounts, match or unmatch transfers between accounts, mark a bill or invoice paid without a matching transaction, create tags, connect or unlink bank and card feeds, or edit an existing rule. Each connection acts on one organization's books, so accounting firms connect once per client organization.
+The Books tools do not lock periods, move a close date earlier or remove a close, reconcile accounts, match or unmatch transfers between accounts, mark a bill or invoice paid without a matching transaction, create tags, connect or unlink bank and card feeds, or edit a rule in place ([delete it and create a replacement](#edit-a-categorization-rule) instead). Each connection acts on one organization's books, so accounting firms connect once per client organization.
 
 * **Categorizing transactions.** Splits must add up to exactly the transaction amount. A transaction matched to a transfer between accounts must be unmatched in Books first; one matched to a bill, invoice, or payroll run must be unmatched with `deleteBooksPaymentApplications` first. Transactions can’t be categorized to an uncategorized account, an accounts receivable or payable account, the opening balances account, or a bank or card account.
-* **Categorization rules.** A rule applies only to transactions categorized after it is created. Every condition on a rule must match, so write an “any of” rule as separate rules. To edit a rule, delete it and create a new one.
+* **Categorization rules.** A rule applies only to transactions categorized after it is created. Every condition on a rule must match, so write an “any of” rule as separate rules. To edit a rule, delete it and create a new one, as described in [Edit a categorization rule](#edit-a-categorization-rule).
 * **Chart of accounts.** Required accounts can’t be deleted and allow changes only to name, number, and parent. Accounts linked to a Mercury bank or card are read-only.
 * **Bills and invoices.** Invoices use Mercury Invoicing customers; bills use Books vendors or Mercury recipients. Matching a transaction to a bill or invoice replaces its categorization, including any split; unmatching leaves it uncategorized. Paid items accept only line account changes, and a partially paid item can’t drop below what has already been paid.
 * **Payroll runs.** Match each bank payment to every payroll run it paid in one call: a transaction is matched only once. The amounts applied to runs, plus any adjustment on the transaction itself (such as a bank fee), must add up to the payment. Check each run’s `amountOutstanding` with `getBooksPayrollRun` first; a run’s payment plus any adjustment written off against it can be less than that, never more. To unmatch, use `deleteBooksPaymentApplications`.

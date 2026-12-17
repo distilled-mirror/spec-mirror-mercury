@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-12-16T00:37:13.000Z
+updatedAt: 2026-12-17T03:03:18.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # Set categories
 
-Set the custom category (categoryId) on up to 100 transactions. categoryId comes from listCategories. It is different from mercuryCategory and from a GL code. This can't clear a category. Use updateTransaction to clear one transaction. Needs the `transactions:update` scope. Send 1 to 100 assignments. Each assignment pairs a transactionId with a categoryId, and each transaction appears at most once. changedIds were written. unchangedIds already had that category. errors names each transaction the category cannot apply to, for example when it is not eligible for the transaction's type, and includes the message. A categoryId that is unknown, or that belongs to another organization, fails the whole request with 400, and nothing is written.
+Set the custom category (categoryId) on up to 1000 transactions. categoryId comes from listCategories. It is different from mercuryCategory and from a GL code. This can't clear a category. Use updateTransaction to clear one transaction. Needs the `transactions:update` scope. Send 1 to 1000 assignments. Each assignment pairs a transactionId with a categoryId, and each transaction appears at most once. changedIds were written. unchangedIds already had that category. skipped names each transaction the category cannot apply to, and why. categoryDeleted means the category is deleted. categoryNotVisibleForKind means the category is hidden for the transaction's kind. ineligible means it cannot apply to this transaction. A categoryId that is unknown, or that belongs to another organization, fails the whole request with 400, and nothing is written.
 
 # OpenAPI definition
 
@@ -19,11 +19,19 @@ Set the custom category (categoryId) on up to 100 transactions. categoryId comes
         "format": "uuid",
         "type": "string"
       },
+      "CategorySkipReason": {
+        "enum": [
+          "categoryDeleted",
+          "categoryNotVisibleForKind",
+          "ineligible"
+        ],
+        "type": "string"
+      },
       "SetTransactionCategoriesRequest": {
         "description": " The assignments to apply, each to a different transaction.",
         "properties": {
           "assignments": {
-            "description": " 1 to 100 assignments. Each transaction at most once. Sets categoryId and can't clear it.",
+            "description": " 1 to 1000 assignments. Each transaction at most once. Sets categoryId and can't clear it.",
             "items": {
               "$ref": "#/components/schemas/TransactionCategoryAssignment"
             },
@@ -46,10 +54,10 @@ Set the custom category (categoryId) on up to 100 transactions. categoryId comes
             },
             "type": "array"
           },
-          "errors": {
-            "description": " The category cannot apply to the transaction, for example because it is\n not eligible for the transaction's type.",
+          "skipped": {
+            "description": " The category cannot apply to the transaction. Each entry names the transaction and why. categoryDeleted means the category is deleted. categoryNotVisibleForKind means the category is hidden for the transaction's kind. ineligible means it cannot apply to this transaction.",
             "items": {
-              "$ref": "#/components/schemas/SetTransactionCategoryError"
+              "$ref": "#/components/schemas/SkippedCategoryTransaction"
             },
             "type": "array"
           },
@@ -64,16 +72,21 @@ Set the custom category (categoryId) on up to 100 transactions. categoryId comes
         "required": [
           "changedIds",
           "unchangedIds",
-          "errors"
+          "skipped"
         ],
         "type": "object"
       },
-      "SetTransactionCategoryError": {
-        "description": " Why a category could not be set on a transaction.",
+      "SkippedCategoryTransaction": {
         "properties": {
-          "message": {
-            "description": " Why, for example the category is not eligible for the transaction's type.",
-            "type": "string"
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CategorySkipReason"
+              },
+              {
+                "description": " Why it was not set."
+              }
+            ]
           },
           "transactionId": {
             "allOf": [
@@ -81,14 +94,14 @@ Set the custom category (categoryId) on up to 100 transactions. categoryId comes
                 "$ref": "#/components/schemas/TransactionMetadataId"
               },
               {
-                "description": " The transaction the category could not be set on."
+                "description": " The transaction the category was not set on."
               }
             ]
           }
         },
         "required": [
           "transactionId",
-          "message"
+          "reason"
         ],
         "type": "object"
       },
@@ -145,7 +158,7 @@ Set the custom category (categoryId) on up to 100 transactions. categoryId comes
   "paths": {
     "/transactions/set-category": {
       "post": {
-        "description": "Set the custom category (categoryId) on up to 100 transactions. categoryId comes from listCategories. It is different from mercuryCategory and from a GL code. This can't clear a category. Use updateTransaction to clear one transaction. Needs the `transactions:update` scope. Send 1 to 100 assignments. Each assignment pairs a transactionId with a categoryId, and each transaction appears at most once. changedIds were written. unchangedIds already had that category. errors names each transaction the category cannot apply to, for example when it is not eligible for the transaction's type, and includes the message. A categoryId that is unknown, or that belongs to another organization, fails the whole request with 400, and nothing is written.",
+        "description": "Set the custom category (categoryId) on up to 1000 transactions. categoryId comes from listCategories. It is different from mercuryCategory and from a GL code. This can't clear a category. Use updateTransaction to clear one transaction. Needs the `transactions:update` scope. Send 1 to 1000 assignments. Each assignment pairs a transactionId with a categoryId, and each transaction appears at most once. changedIds were written. unchangedIds already had that category. skipped names each transaction the category cannot apply to, and why. categoryDeleted means the category is deleted. categoryNotVisibleForKind means the category is hidden for the transaction's kind. ineligible means it cannot apply to this transaction. A categoryId that is unknown, or that belongs to another organization, fails the whole request with 400, and nothing is written.",
         "operationId": "setTransactionCategory",
         "requestBody": {
           "content": {

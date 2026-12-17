@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-15T16:47:48.000Z
+updatedAt: 2026-12-16T19:39:09.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -201,6 +201,36 @@ Creates one or more journal entries in a Books instance and returns them. Each j
           "grossAmount",
           "amountPaid",
           "amountOutstanding"
+        ],
+        "type": "object"
+      },
+      "BooksAccrualSourceCardPaymentAwaitingStripeSale": {
+        "description": " A card payment waiting for its Stripe sale to be matched automatically.",
+        "properties": {
+          "amount": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Dollar"
+              },
+              {
+                "description": " The card payment amount."
+              }
+            ]
+          },
+          "paidAt": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Day"
+              },
+              {
+                "description": " UTC date the Stripe charge succeeded."
+              }
+            ]
+          }
+        },
+        "required": [
+          "amount",
+          "paidAt"
         ],
         "type": "object"
       },
@@ -436,6 +466,15 @@ Creates one or more journal entries in a Books instance and returns them. Each j
               }
             ],
             "nullable": true
+          },
+          "cardPaymentsAwaitingStripeSale": {
+            "description": " Card payments that will be matched automatically once their Stripe sale\n arrives; a manual match before then makes that match fail. Set only by\n the web app's accrual-sources and suggestions-for-payment endpoints;\n null in the public API and command tools.\n While Stripe setup is pending a payment can also be in unappliedPayments.",
+            "items": {
+              "$ref": "#/components/schemas/BooksAccrualSourceCardPaymentAwaitingStripeSale"
+            },
+            "minItems": 1,
+            "nullable": true,
+            "type": "array"
           },
           "displayStatus": {
             "allOf": [
@@ -948,7 +987,8 @@ Creates one or more journal entries in a Books instance and returns them. Each j
           "accrual",
           "paymentApplication",
           "legacy",
-          "scheduledAccrual"
+          "scheduledAccrual",
+          "recurring"
         ],
         "type": "string"
       },
