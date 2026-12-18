@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-07T15:02:57.000Z
+updatedAt: 2026-12-18T03:07:50.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -222,14 +222,33 @@ Create a new customer for the organization
             "maxLength": 5000,
             "minLength": 1,
             "type": "string"
+          },
+          "virtualAccountProvisioned": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiV1ArVirtualAccountProvisioningStatus"
+              },
+              {
+                "description": " Whether the customer's virtual account numbers for receiving invoice\n payments are provisioned. Currently always @Provisioned@."
+              }
+            ]
           }
         },
         "required": [
           "id",
           "email",
-          "name"
+          "name",
+          "virtualAccountProvisioned"
         ],
         "type": "object"
+      },
+      "ApiV1ArVirtualAccountProvisioningStatus": {
+        "enum": [
+          "Provisioning",
+          "Provisioned",
+          "Failed"
+        ],
+        "type": "string"
       },
       "CustomerId": {
         "description": "The customer who will receive the invoice. Use the /api/v1/ar/customers endpoint to list your customers and find the corresponding id, or create a new customer first.",

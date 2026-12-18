@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-16T21:28:28.000Z
+updatedAt: 2026-12-17T15:36:09.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -57,6 +57,7 @@ Books tools are available when your organization has an active Books subscriptio
 | `deleteBooksPaymentApplications` | `payment_applications:delete`       | Unmatches a transaction from every bill, invoice, or payroll run it was matched to. The transaction becomes uncategorized, so categorize it again afterward.                                                                                                                                                                                        |
 | `matchBooksPayrollPayment`       | `payment_applications:create`       | Matches a bank payment to the payroll runs it paid, in one call, with optional adjustments to GL accounts for fees or write-offs. Replaces the transaction’s current categorization, including any split. Undo it with `deleteBooksPaymentApplications`.                                                                                            |
 | `createBooksClose`               | `books_closes:create`               | Records your books as closed through a given date. This does not run the close checklist or review anything; it only marks the period as closed. The date must be today or earlier and after your latest close date. The close is recorded, not enforced: it sets the close date that reports use, and entries on or before it can still be edited. |
+| `undoBooksClose`                 | `books_closes:delete`               | Undoes your latest close immediately, by its ID from `getBooksCloses`. Your books are then closed through the close before it, or not closed at all if it was the only one. Only the latest close can be undone. Undoing a close changes no journal entries, reviews, or reconciliations.                                                           |
 
 ### Example prompts[^2]
 
@@ -182,6 +183,7 @@ Books changes post to your general ledger immediately and show up in reports as 
 * **Match a payment:** “Match yesterday’s $4,200 payment to Acme Legal against their open bill.”
 * **Match a payroll payment:** “Match the November 14 Gusto withdrawal to the payroll runs it paid.”
 * **Close the books:** “Mark my books closed through October 31.”
+* **Undo a close:** “Undo my last close.”
 * **Check receivables:** “Which invoices are overdue?”
 
 ### Edit a categorization rule
@@ -200,7 +202,7 @@ Delete the old rule before creating the replacement: Books rejects a new rule wh
 
 These write tools do not add a recipient without approval, edit or delete recipients, delete categories, issue or manage cards, send invoices through Mercury Invoicing, add budget members, or publish budgets. They also cannot attach files to a reimbursement, request updates from a submitter, or submit or edit mileage reimbursements. The public API has capabilities that are not exposed as MCP write tools. Category, transaction, budget, receipt, reimbursement, and Books changes can overwrite existing values. New recipients and reimbursement approval require a separate approval in the Mercury app. The other changes can proceed without an approval in Mercury.
 
-The Books tools do not lock periods, move a close date earlier or remove a close, reconcile accounts, match or unmatch transfers between accounts, mark a bill or invoice paid without a matching transaction, create tags, connect or unlink bank and card feeds, or edit a rule in place ([delete it and create a replacement](#edit-a-categorization-rule) instead). Each connection acts on one organization's books, so accounting firms connect once per client organization.
+The Books tools do not lock periods, move a close date earlier, remove any close except the latest, reconcile accounts, match or unmatch transfers between accounts, mark a bill or invoice paid without a matching transaction, create tags, connect or unlink bank and card feeds, or edit a rule in place ([delete it and create a replacement](#edit-a-categorization-rule) instead). Each connection acts on one organization's books, so accounting firms connect once per client organization.
 
 * **Categorizing transactions.** Splits must add up to exactly the transaction amount. A transaction matched to a transfer between accounts must be unmatched in Books first; one matched to a bill, invoice, or payroll run must be unmatched with `deleteBooksPaymentApplications` first. Transactions can’t be categorized to an uncategorized account, an accounts receivable or payable account, the opening balances account, or a bank or card account.
 * **Categorization rules.** A rule applies only to transactions categorized after it is created. Every condition on a rule must match, so write an “any of” rule as separate rules. To edit a rule, delete it and create a new one, as described in [Edit a categorization rule](#edit-a-categorization-rule).
@@ -208,6 +210,7 @@ The Books tools do not lock periods, move a close date earlier or remove a close
 * **Bills and invoices.** Invoices use Mercury Invoicing customers; bills use Books vendors or Mercury recipients. Matching a transaction to a bill or invoice replaces its categorization, including any split; unmatching leaves it uncategorized. Paid items accept only line account changes, and a partially paid item can’t drop below what has already been paid.
 * **Payroll runs.** Match each bank payment to every payroll run it paid in one call: a transaction is matched only once. The amounts applied to runs, plus any adjustment on the transaction itself (such as a bank fee), must add up to the payment. Check each run’s `amountOutstanding` with `getBooksPayrollRun` first; a run’s payment plus any adjustment written off against it can be less than that, never more. To unmatch, use `deleteBooksPaymentApplications`.
 * **Marking the books closed.** The close date must be today or earlier and after your latest close date. If your books have never been closed, it must be on or after the day your entries start. To see your current close date, use `getBooksCloses`.
+* **Undoing a close.** Only the latest close can be undone; to undo an earlier one, undo each later close first. A close ID that `getBooksCloses` doesn't return, including a close that was already undone, changes nothing.
 
 See [Security best practices](https://docs.mercury.com/docs/security-best-practices) for access controls and write-action risks.
 

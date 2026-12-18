@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-16T23:41:04.000Z
+updatedAt: 2026-12-18T03:07:50.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -14,6 +14,13 @@ Update the note and/or category of an existing transaction. Use null values to c
 {
   "components": {
     "schemas": {
+      "AccountingGlCodeConfidence": {
+        "enum": [
+          "likely",
+          "suggested"
+        ],
+        "type": "string"
+      },
       "AccountingGlCodeSource": {
         "enum": [
           "manual",
@@ -51,7 +58,8 @@ Update the note and/or category of an existing transaction. Use null values to c
           "syncing",
           "synced",
           "errored",
-          "excluded"
+          "excluded",
+          "unsyncable"
         ],
         "type": "string"
       },
@@ -1089,7 +1097,7 @@ Update the note and/or category of an existing transaction. Use null values to c
                 "$ref": "#/components/schemas/TransactionAccountingStatus"
               },
               {
-                "description": " Review and sync status of this transaction for the connected accounting integration (e.g.\n QuickBooks, Xero, NetSuite). A transaction with no accounting activity is pending with no\n timestamps. Null if the caller is not authorized to read accounting status, if the\n organization has no active general ledger (no active Books or third-party ERP ledger), and\n on the responses of endpoints that create transactions or transfers."
+                "description": " Review and sync status of this transaction for the connected accounting integration (e.g.\n QuickBooks, Xero, NetSuite). A transaction with no accounting activity has no timestamps, and\n is pending, or unsyncable when Mercury can never sync it. Null if the caller is not authorized\n to read accounting status, if the organization has no active general ledger (no active Books\n or third-party ERP ledger), and on the responses of endpoints that create transactions or\n transfers."
               }
             ],
             "nullable": true
@@ -1217,13 +1225,46 @@ Update the note and/or category of an existing transaction. Use null values to c
             },
             "type": "array"
           },
+          "glCodeConfidence": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountingGlCodeConfidence"
+              },
+              {
+                "description": " likely or suggested. Only present when glCodeSource is mercurySuggestion. If you say how\n sure Mercury was, use this word, never a number, percentage, or score. Null for manual codes\n and user rules, and unless the caller can read accounting fields."
+              }
+            ],
+            "nullable": true
+          },
+          "glCodeRuleId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UUID"
+              },
+              {
+                "description": " The id recorded for the user rule that applied the GL code. Only present when glCodeSource\n is userRule. Name a rule only when this id matches that rule's id. The rule may since have\n been changed or deleted, so an id can match no current rule. Null unless the caller can read\n accounting fields."
+              }
+            ],
+            "nullable": true
+          },
+          "glCodeSimilarTransactionId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransactionMetadataId"
+              },
+              {
+                "description": " A past transaction whose GL code Mercury copied. Only present when glCodeSource is\n mercurySuggestion and Mercury matched a past transaction. Describe it as a similar past\n payment, for example \"Mercury suggested Travel Meals based on a similar past payment\". To show\n that payment, fetch it with GET /transaction/{id}; if the caller cannot read it, do not\n describe it. Null unless the caller can read accounting fields."
+              }
+            ],
+            "nullable": true
+          },
           "glCodeSource": {
             "allOf": [
               {
                 "$ref": "#/components/schemas/AccountingGlCodeSource"
               },
               {
-                "description": " How the GL code was applied. Null when the transaction has no GL code, and unless the\n caller can read accounting fields."
+                "description": " How the GL code was applied. Null when the transaction has no GL code, and unless the\n caller can read accounting fields. When it is mercurySuggestion and\n glCodeSimilarTransactionId is null, describe the code as \"Suggested by Mercury\" and do not\n give a reason for it."
               }
             ],
             "nullable": true
@@ -1398,7 +1439,7 @@ Update the note and/or category of an existing transaction. Use null values to c
                 "$ref": "#/components/schemas/AccountingSyncStatus"
               },
               {
-                "description": " Current review and sync status of the transaction. pending: not reviewed or synced yet,\n including transactions with no accounting activity. reviewed: marked as reviewed and ready to\n sync. syncing: a sync has started but not finished. synced: synced successfully. errored: the\n sync failed. excluded: excluded from accounting sync. When more than one applies, the first of\n excluded, errored, synced, syncing and reviewed wins."
+                "description": " Current review and sync status of the transaction. pending: not reviewed or synced yet,\n including transactions with no accounting activity that can still sync. reviewed: marked as\n reviewed and ready to sync. syncing: a sync has started but not finished. synced: synced\n successfully. errored: the sync failed. excluded: excluded from accounting sync. unsyncable:\n not reviewed or synced, and Mercury can never sync it, such as a credit card payoff (which the\n integration matches through its bank feed). When more than one applies, the first of\n excluded, errored, synced, syncing and reviewed wins."
               }
             ]
           },
@@ -1668,6 +1709,11 @@ Update the note and/or category of an existing transaction. Use null values to c
       "UTCTime": {
         "example": "2016-07-22T00:00:00Z",
         "format": "yyyy-mm-ddThh:MM:ssZ",
+        "type": "string"
+      },
+      "UUID": {
+        "example": "00000000-0000-0000-0000-000000000000",
+        "format": "uuid",
         "type": "string"
       }
     },

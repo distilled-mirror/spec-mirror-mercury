@@ -1,6 +1,6 @@
 {
   "source": "https://docs.mercury.com/llms.txt",
-  "count": 199,
+  "count": 200,
   "pages": [
     {
       "page": "https://docs.mercury.com/changelog/books-api-now-available",
@@ -241,6 +241,11 @@
       "page": "https://docs.mercury.com/reference/cancelreimbursement",
       "markdown": "https://docs.mercury.com/reference/cancelreimbursement.md",
       "file": "reference/cancelreimbursement.md"
+    },
+    {
+      "page": "https://docs.mercury.com/reference/cancelsendmoneyapprovalrequest",
+      "markdown": "https://docs.mercury.com/reference/cancelsendmoneyapprovalrequest.md",
+      "file": "reference/cancelsendmoneyapprovalrequest.md"
     },
     {
       "page": "https://docs.mercury.com/reference/cards",

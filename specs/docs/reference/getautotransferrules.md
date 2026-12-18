@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-05T16:30:45.000Z
+updatedAt: 2026-12-17T17:20:54.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -51,7 +51,7 @@ Retrieve a paginated list of the organization's active auto-transfer rules: rule
                 "$ref": "#/components/schemas/UUID"
               },
               {
-                "description": " The rule's ID. Editing a rule replaces it with a new version that has a new ID."
+                "description": " The rule's ID. It stays the same when the rule is edited."
               }
             ]
           },

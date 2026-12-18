@@ -178,6 +178,7 @@
 - Send Money Requests
   - [List send money approval requests](https://docs.mercury.com/reference/listsendmoneyapprovalrequests.md): Retrieve a paginated list of send money approval requests for the authenticated organization. Supports filtering by account and status.
   - [Get send money approval request by ID](https://docs.mercury.com/reference/getsendmoneyapprovalrequest.md)
+  - [Cancel a send money request](https://docs.mercury.com/reference/cancelsendmoneyapprovalrequest.md): Cancel a pending send money request you submitted. Only the requester can cancel a request, and only while it is pending; approvers then see it as cancelled.
 - Statements
   - [Download account statement PDF](https://docs.mercury.com/reference/getstatementpdf.md): Downloads a PDF file for the specified account statement. The response includes a Content-Disposition header for proper file download handling. Returns binary PDF data.
 - Tasks
