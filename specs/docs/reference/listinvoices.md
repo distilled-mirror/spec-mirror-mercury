@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-07T23:41:00.000Z
+updatedAt: 2026-12-19T01:41:48.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -156,6 +156,16 @@ Retrieve a paginated list of invoices. Supports cursor-based pagination with lim
             "nullable": true,
             "type": "string"
           },
+          "paymentPageUrl": {
+            "description": " The public page where the customer views and pays the invoice. Null for cancelled invoices.",
+            "nullable": true,
+            "type": "string"
+          },
+          "pdfUrl": {
+            "description": " A public link to the invoice PDF the customer sees, without the payment instructions pages. Anyone with the link can download it without authentication. Null for cancelled invoices.",
+            "nullable": true,
+            "type": "string"
+          },
           "poNumber": {
             "description": " Purchase order number for the invoice if applicable.",
             "maxLength": 299,
@@ -164,7 +174,7 @@ Retrieve a paginated list of invoices. Supports cursor-based pagination with lim
             "type": "string"
           },
           "slug": {
-            "description": " A unique identifier used to build public URLs for this invoice. Use it to construct the payment page URL (https://app.mercury.com/pay/{slug}) or fetch the invoice PDF via /api/v1/ar/invoices/{slug}/pdf.",
+            "description": " The invoice's public identifier, part of its paymentPageUrl and pdfUrl. Use those fields instead of building URLs from the slug.",
             "type": "string"
           },
           "status": {
