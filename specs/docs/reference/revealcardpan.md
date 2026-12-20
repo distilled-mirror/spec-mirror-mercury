@@ -1,12 +1,16 @@
 ---
-updatedAt: 2026-08-11T15:47:03.000Z
+updatedAt: 2026-12-19T14:33:14.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
-# Reveal card details
+# Reveal card details (deprecated)
 
-Retrieve the full card number, expiration date, and CVC for a card. Available for agentic cards only.
+This Vault endpoint is deprecated and no longer works. Use `createCardRevealUrl` (`POST /cards/{cardId}/reveal-url` on `api.mercury.com`) instead.
+
+> 🚧 **Deprecated: use `POST /cards/{cardId}/reveal-url` instead**
+>
+> This endpoint is deprecated. To reveal an agent card's details, call <Anchor target="_blank" href="https://docs.mercury.com/reference/createcardrevealurl">Create a card reveal URL</Anchor> (`POST https://api.mercury.com/api/v1/cards/{cardId}/reveal-url`) on the standard API host. It returns a short-lived `revealUrl` and its `expiresAt` time. The `revealUrl` is on the `lithic.com` domain: Lithic is Mercury's card processing partner, and your integration fetches the card details from Lithic directly. If your integration restricts which hosts it can call, allow `lithic.com`.
 
 Learn more about agent cards in <Anchor target="_blank" href="https://support.mercury.com/hc/en-us/articles/51299754284948/">our help center article</Anchor>. Please note that only <Anchor target="_blank" href="https://support.mercury.com/hc/en-us/articles/51299754284948-Agent-cards-Giving-AI-agents-a-card-of-their-own#h_01KZPGP83VSK98EBE0X5Y1E983">agent cards</Anchor>' details can be revealed.
 
@@ -87,7 +91,8 @@ Learn more about agent cards in <Anchor target="_blank" href="https://support.me
   "paths": {
     "/cards/{cardId}/reveal": {
       "get": {
-        "description": "Retrieve the full card number, expiration date, and CVC for a card. Available for agentic cards only.",
+        "deprecated": true,
+        "description": "This Vault endpoint is deprecated and no longer works. Use `createCardRevealUrl` (`POST /cards/{cardId}/reveal-url` on `api.mercury.com`) instead.",
         "operationId": "revealCardPan",
         "parameters": [
           {
@@ -122,7 +127,7 @@ Learn more about agent cards in <Anchor target="_blank" href="https://support.me
             "url": "https://vault-api.mercury.com/api/v1"
           }
         ],
-        "summary": "Reveal card details",
+        "summary": "Reveal card details (deprecated)",
         "tags": [
           "Vault"
         ]

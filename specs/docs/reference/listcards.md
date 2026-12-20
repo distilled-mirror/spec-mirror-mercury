@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-09-01T22:39:58.000Z
+updatedAt: 2026-12-19T11:51:38.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -10,7 +10,7 @@ Retrieve a paginated list of cards.
 
 **Retrieve cards.** List cards across your organization with filters by account, cardholder, status, type, and kind — or fetch a specific card by ID.
 
-**Note:&#x20;**&#x4C;ist cards does not return sensitive card information such as PAN and CVC. These can be returned using the <Anchor target="_blank" href="https://docs.mercury.com/update/reference/vault">Vault API</Anchor>'s <Anchor target="_blank" href="https://docs.mercury.com/update/reference/revealcardpan">/revealcardpan endpoint</Anchor> for Agent cards only.
+**Note:&#x20;**&#x4C;ist cards does not return sensitive card information such as PAN and CVC. For agent cards only, call <Anchor target="_blank" href="https://docs.mercury.com/reference/createcardrevealurl">Create a card reveal URL</Anchor> (`POST /cards/{cardId}/reveal-url`) to get a short-lived URL on `lithic.com` that returns them. The Vault API's <Anchor target="_blank" href="https://docs.mercury.com/reference/revealcardpan">/revealcardpan endpoint</Anchor> is deprecated.
 
 # OpenAPI definition
 

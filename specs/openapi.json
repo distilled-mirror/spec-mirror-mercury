@@ -5863,7 +5863,8 @@
     },
     "/cards/{cardId}/reveal": {
       "get": {
-        "description": "Retrieve the full card number, expiration date, and CVC for a card. Available for agentic cards only.",
+        "deprecated": true,
+        "description": "This Vault endpoint is deprecated and no longer works. Use `createCardRevealUrl` (`POST /cards/{cardId}/reveal-url` on `api.mercury.com`) instead.",
         "operationId": "revealCardPan",
         "parameters": [
           {
@@ -5898,9 +5899,46 @@
             "url": "https://vault-api.mercury.com/api/v1"
           }
         ],
-        "summary": "Reveal card details",
+        "summary": "Reveal card details (deprecated)",
         "tags": [
           "Vault"
+        ]
+      }
+    },
+    "/cards/{cardId}/reveal-url": {
+      "post": {
+        "description": "Returns a short-lived URL for retrieving an agent card's full card number, expiration date, and CVC. This endpoint is available only for agent cards and requires the same `cards:reveal` permission as the deprecated Vault endpoint.\n\nThe `revealUrl` is hosted on `lithic.com`, the domain of Mercury's card processing partner Lithic. Send a `GET` request to the URL with `Accept: application/json` before `expiresAt` (about 60 seconds after creation) to receive `pan`, `exp_month`, `exp_year`, and `cvv`. If you restrict outbound hosts, allow `lithic.com`.",
+        "operationId": "createCardRevealUrl",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "cardId",
+            "required": true,
+            "schema": {
+              "description": "Unique identifier for a card",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardRevealUrlResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "description": "`cardId` not found"
+          }
+        },
+        "summary": "Create a card reveal URL",
+        "tags": [
+          "Cards"
         ]
       }
     },
@@ -19820,6 +19858,25 @@
           "cardNumber",
           "expiration",
           "cvc"
+        ],
+        "type": "object"
+      },
+      "CardRevealUrlResponse": {
+        "description": "A short-lived link for retrieving an agent card's sensitive details.",
+        "properties": {
+          "expiresAt": {
+            "description": "The RFC 3339 timestamp when the URL stops working.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "revealUrl": {
+            "description": "A signed URL on lithic.com for retrieving the card details.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "revealUrl",
+          "expiresAt"
         ],
         "type": "object"
       },

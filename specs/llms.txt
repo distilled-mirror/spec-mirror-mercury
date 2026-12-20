@@ -128,6 +128,7 @@
   - [Cancel a card](https://docs.mercury.com/reference/cancelcard.md): Permanently cancel a card. This action cannot be undone.
   - [Freeze a card](https://docs.mercury.com/reference/freezecard.md): Temporarily freeze a card. The card must be active.
   - [Unfreeze a card](https://docs.mercury.com/reference/unfreezecard.md): Unfreeze a previously frozen card, restoring it to active status.
+  - [Create a card reveal URL](https://docs.mercury.com/reference/createcardrevealurl.md): Returns a short-lived URL for retrieving an agent card's full card number, expiration date, and CVC. This endpoint is available only for agent cards and requires the same `cards:reveal` permission as…
 - Categories
   - [List all categories](https://docs.mercury.com/reference/listcategories.md): Retrieve a paginated list of all available custom expense categories for the organization. Supports cursor-based pagination with limit, order, start_after, and end_before query parameters.
   - [Create a new category](https://docs.mercury.com/reference/createcategory.md): Create a new custom expense category for the organization.
@@ -204,7 +205,7 @@
   - [Get user by ID](https://docs.mercury.com/reference/getuser.md)
   - [Get all users](https://docs.mercury.com/reference/getusers.md)
 - [Vault](https://docs.mercury.com/reference/vault.md): Access sensitive card data for agent cards.
-  - [Reveal card details](https://docs.mercury.com/reference/revealcardpan.md): Retrieve the full card number, expiration date, and CVC for a card. Available for agentic cards only.
+  - [Reveal card details (deprecated)](https://docs.mercury.com/reference/revealcardpan.md): This Vault endpoint is deprecated and no longer works. Use `createCardRevealUrl` (`POST /cards/{cardId}/reveal-url` on `api.mercury.com`) instead.
 - [Webhooks](https://docs.mercury.com/reference/webhooks.md): Receive real-time notifications when resources in your Mercury account change by configuring webhook endpoints to listen for specific events.
   - [Create a new webhook endpoint](https://docs.mercury.com/reference/createwebhook.md): Register a new webhook endpoint to receive event notifications
   - [Update an existing webhook endpoint](https://docs.mercury.com/reference/updatewebhook.md): Update the configuration of an existing webhook endpoint. A webhook that has been disabled due to consecutive delivery failures can be reactivated by setting its status to 'active'.
@@ -230,6 +231,7 @@
 - [Send an international wire](https://docs.mercury.com/recipes/send-an-international-wire.md)
 
 ## Changelog
+- [Cards API: Reveal agent card details with a short-lived URL](https://docs.mercury.com/changelog/cards-api-reveal-agent-card-details-with-a-short-lived-url.md)
 - [Create recipients with approval, and the new Approval Requests API](https://docs.mercury.com/changelog/create-recipients-with-approval-and-approval-requests-api.md)
 - [Tasks API now available](https://docs.mercury.com/changelog/tasks-api-now-available.md)
 - [Reimbursements API now available](https://docs.mercury.com/changelog/reimbursements-api-now-available.md)
@@ -239,4 +241,3 @@
 - [Invoicing API: product catalog and payment history](https://docs.mercury.com/changelog/invoicing-api-product-catalog-and-payment-history.md)
 - [Receipts API: upload and match receipts](https://docs.mercury.com/changelog/receipts-api-upload-and-match-receipts.md)
 - [Issue single-use cards via API](https://docs.mercury.com/changelog/issue-single-use-cards-via-api.md)
-- [Credit API: retrieve IO statement data](https://docs.mercury.com/changelog/credit-api-retrieve-io-statement-data.md)
