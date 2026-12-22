@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-27T17:29:36.000Z
+updatedAt: 2026-12-17T16:46:20.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -49,6 +49,16 @@ To stay under the request limit and handle `429` responses, see [Books API Rate 
 | Record who made a change                          | Supported   | Pass `modifiedBy` on create to record the responsible user in the audit log.                                                                                     |
 | Filter by how an entry was created or categorized | Supported   | Filter by `creationSource` (`manual`, `transaction`, `accrual`, `paymentApplication`), `categorizationMethod`, `reviewStatus`, `tagIds`, amount, and `keywords`. |
 | Post a recurring entry on a schedule              | Client-side | There are no recurring entries in the API. Use a scheduler to post one entry per period.                                                                         |
+
+### Tags
+
+| Capability                         | Status              | Notes                                                                                                                                                                  |
+| ---------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| List tags and tag groups           | Supported           | `GET /books/tag-groups` includes the shared default groups. `GET /books/tags` filters by group or exact name.                                                          |
+| Create tags and tag groups         | Supported           | `POST /books/tag-groups` and `POST /books/tags`. Names are 1 to 255 characters and unique within their group; a repeated create fails instead of creating a duplicate. |
+| Rename tags and tag groups         | Supported           | `POST /books/tag/{tagId}` and `POST /books/tag-group/{tagGroupId}`. A renamed tag keeps its ID and every place it is applied. Only your own groups can be renamed.     |
+| Tag a transaction or journal entry | Supported           | Pass tag IDs in `tagIds` on journal entry lines or when categorizing transactions. A line can carry one tag from each group.                                           |
+| Disable or delete tags or groups   | Not available today | Do this in Books.                                                                                                                                                      |
 
 ### Bills and invoices
 
@@ -164,6 +174,8 @@ Parameters and response schemas are in [Books](https://docs.mercury.com/referenc
 | **Ledger**              | A GL account: name, account number, type, sub-type, natural balance, and parent.                     | `GET /books/ledgers`, `POST /books/ledgers`, `PUT /books/ledgers`, `DELETE /books/ledgers`, `GET /books/ledger/{ledgerId}`, `GET /books/ledger-balances`, `PUT /books/ledgers/opening-balances` |
 | **Journal entry**       | A dated, balanced set of line entries with a description, source, and review status.                 | `GET /books/journal-entries`, `POST /books/journal-entries`, `PUT /books/journal-entries`, `DELETE /books/journal-entries`, `GET /books/journal-entry/{journalEntryId}`                         |
 | **Line entry**          | One debit or credit to one ledger, with its opposing ledgers and tags. Belongs to one journal entry. | `GET /books/line-entries`                                                                                                                                                                       |
+| **Tag group**           | A named set of tags, such as Clients or Contractors. Your own groups plus shared defaults.           | `GET /books/tag-groups`, `POST /books/tag-groups`, `POST /books/tag-group/{tagGroupId}`                                                                                                         |
+| **Tag**                 | A label in a tag group, such as one client. Applied to line entries with `tagIds`.                   | `GET /books/tags`, `POST /books/tags`, `POST /books/tag/{tagId}`                                                                                                                                |
 | **Report**              | A profit and loss, balance sheet, or cash flow report as columns and a tree of rows.                 | `GET /books/reports/profit-and-loss`, `GET /books/reports/balance-sheet`, `GET /books/reports/cash-flow`                                                                                        |
 | **Bill**                | Money owed to a vendor, with lines and applied payments.                                             | `GET /books/bills`, `POST /books/bills`, `GET /books/bill/{billId}`, `PATCH /books/bill/{billId}`                                                                                               |
 | **Invoice**             | Money a customer owes, with lines and applied payments.                                              | `GET /books/invoices`, `POST /books/invoices`, `GET /books/invoice/{invoiceId}`, `PATCH /books/invoice/{invoiceId}`                                                                             |

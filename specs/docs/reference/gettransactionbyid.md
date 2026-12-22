@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-18T03:07:50.000Z
+updatedAt: 2026-12-21T19:31:25.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -1341,7 +1341,7 @@ Retrieve a single transaction by its ID. Returns full transaction details includ
             "nullable": true
           },
           "errorMessage": {
-            "description": " Why the sync failed, in the same words the Accounting page shows when you hover the\n error. A platform error uses the platform's message. Every other failure uses a generic\n unexpected-error sentence, and the stored provider message stays off. Null unless the\n status is errored and the caller can read accounting fields.",
+            "description": " Why the sync failed. A platform error starts with the platform's own message, the same\n words the Accounting page shows. When that message names an account id and the id matches\n a GL account in this organization, a following sentence names the account. \"the bank\n account mapped to\" means the Mercury account mapping. Send the customer to account mapping\n settings. Changing the GL code on the transaction does not fix that. \"a GL code\" means the\n GL code. The customer fixes that on the transaction. When that message names a Names\n element id and the id matches a vendor or customer synced for this organization, a\n following sentence names that record. \"a vendor\" or \"a customer\" means it is missing from\n QuickBooks or the connection needs reconnecting. Check that vendor or customer on the\n transaction. Any other failure uses a generic\n unexpected-error sentence, and the stored provider message stays off. Null unless the\n status is errored and the caller can read accounting fields.",
             "nullable": true,
             "type": "string"
           },

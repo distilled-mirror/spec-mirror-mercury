@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-19T01:41:48.000Z
+updatedAt: 2026-12-21T20:12:40.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -37,6 +37,10 @@ Retrieve details of an invoice by its ID
             "multipleOf": 0.01,
             "nullable": true,
             "type": "number"
+          },
+          "autoRemindersEnabled": {
+            "description": " Whether automated payment reminders are sent for the invoice (1 week before, 1 day before, 1 day after, and 1 week after the due date).",
+            "type": "boolean"
           },
           "canceledAt": {
             "allOf": [
@@ -246,6 +250,7 @@ Retrieve details of an invoice by its ID
           "creditCardEnabled",
           "achDebitEnabled",
           "useRealAccountNumber",
+          "autoRemindersEnabled",
           "createdAt",
           "updatedAt",
           "lineItems"

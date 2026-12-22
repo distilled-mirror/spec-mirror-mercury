@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-12T20:55:21.000Z
+updatedAt: 2026-12-21T21:34:16.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -21,6 +21,7 @@ Retrieve the payments applied to an invoice, oldest first. Each payment shows th
           "diners",
           "discover",
           "eftposAu",
+          "elo",
           "girocard",
           "jaywan",
           "jcb",

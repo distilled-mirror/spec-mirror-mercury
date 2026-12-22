@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-19T01:41:48.000Z
+updatedAt: 2026-12-21T20:12:40.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -41,6 +41,10 @@ Update an existing invoice
             "multipleOf": 0.01,
             "nullable": true,
             "type": "number"
+          },
+          "autoRemindersEnabled": {
+            "description": " Whether automated payment reminders are sent for the invoice (1 week before, 1 day before, 1 day after, and 1 week after the due date).",
+            "type": "boolean"
           },
           "canceledAt": {
             "allOf": [
@@ -250,6 +254,7 @@ Update an existing invoice
           "creditCardEnabled",
           "achDebitEnabled",
           "useRealAccountNumber",
+          "autoRemindersEnabled",
           "createdAt",
           "updatedAt",
           "lineItems"
@@ -261,6 +266,11 @@ Update an existing invoice
         "properties": {
           "achDebitEnabled": {
             "description": " Whether or not the invoice can be paid via ACH debit.",
+            "type": "boolean"
+          },
+          "autoRemindersEnabled": {
+            "description": " Whether automated payment reminders are sent to the payer (1 week before, 1 day before, 1 day after, and 1 week after the due date). If omitted, the invoice keeps its current setting.",
+            "nullable": true,
             "type": "boolean"
           },
           "ccEmails": {

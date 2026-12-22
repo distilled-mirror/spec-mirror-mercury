@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-19T01:41:48.000Z
+updatedAt: 2026-12-21T20:12:40.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -34,6 +34,11 @@ If you do not provide an invoiceNumber parameter in the body, the system will at
         "properties": {
           "achDebitEnabled": {
             "description": " Whether or not the invoice can be paid via ACH debit.",
+            "type": "boolean"
+          },
+          "autoRemindersEnabled": {
+            "description": " Whether automated payment reminders are sent to the payer (1 week before, 1 day before, 1 day after, and 1 week after the due date). If omitted, defaults to the organization's automatic reminders setting in its invoicing settings.",
+            "nullable": true,
             "type": "boolean"
           },
           "ccEmails": {
@@ -207,6 +212,10 @@ If you do not provide an invoiceNumber parameter in the body, the system will at
             "multipleOf": 0.01,
             "nullable": true,
             "type": "number"
+          },
+          "autoRemindersEnabled": {
+            "description": " Whether automated payment reminders are sent for the invoice (1 week before, 1 day before, 1 day after, and 1 week after the due date).",
+            "type": "boolean"
           },
           "canceledAt": {
             "allOf": [
@@ -416,6 +425,7 @@ If you do not provide an invoiceNumber parameter in the body, the system will at
           "creditCardEnabled",
           "achDebitEnabled",
           "useRealAccountNumber",
+          "autoRemindersEnabled",
           "createdAt",
           "updatedAt",
           "lineItems"
