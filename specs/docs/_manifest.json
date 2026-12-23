@@ -1,6 +1,6 @@
 {
   "source": "https://docs.mercury.com/llms.txt",
-  "count": 201,
+  "count": 208,
   "pages": [
     {
       "page": "https://docs.mercury.com/changelog/books-api-now-available",
@@ -248,6 +248,11 @@
       "file": "reference/cancelsendmoneyapprovalrequest.md"
     },
     {
+      "page": "https://docs.mercury.com/reference/cancelspendrequest",
+      "markdown": "https://docs.mercury.com/reference/cancelspendrequest.md",
+      "file": "reference/cancelspendrequest.md"
+    },
+    {
       "page": "https://docs.mercury.com/reference/cards",
       "markdown": "https://docs.mercury.com/reference/cards.md",
       "file": "reference/cards.md"
@@ -363,6 +368,11 @@
       "file": "reference/createreimbursement.md"
     },
     {
+      "page": "https://docs.mercury.com/reference/createspendrequest",
+      "markdown": "https://docs.mercury.com/reference/createspendrequest.md",
+      "file": "reference/createspendrequest.md"
+    },
+    {
       "page": "https://docs.mercury.com/reference/createtransaction",
       "markdown": "https://docs.mercury.com/reference/createtransaction.md",
       "file": "reference/createtransaction.md"
@@ -421,6 +431,16 @@
       "page": "https://docs.mercury.com/reference/denyreimbursement",
       "markdown": "https://docs.mercury.com/reference/denyreimbursement.md",
       "file": "reference/denyreimbursement.md"
+    },
+    {
+      "page": "https://docs.mercury.com/reference/denyspendrequest",
+      "markdown": "https://docs.mercury.com/reference/denyspendrequest.md",
+      "file": "reference/denyspendrequest.md"
+    },
+    {
+      "page": "https://docs.mercury.com/reference/detachtransactionreceipt",
+      "markdown": "https://docs.mercury.com/reference/detachtransactionreceipt.md",
+      "file": "reference/detachtransactionreceipt.md"
     },
     {
       "page": "https://docs.mercury.com/reference/editcategory",
@@ -683,6 +703,11 @@
       "file": "reference/getsendmoneyapprovalrequest.md"
     },
     {
+      "page": "https://docs.mercury.com/reference/getspendrequest",
+      "markdown": "https://docs.mercury.com/reference/getspendrequest.md",
+      "file": "reference/getspendrequest.md"
+    },
+    {
       "page": "https://docs.mercury.com/reference/getstatementpdf",
       "markdown": "https://docs.mercury.com/reference/getstatementpdf.md",
       "file": "reference/getstatementpdf.md"
@@ -833,6 +858,11 @@
       "file": "reference/listsendmoneyapprovalrequests.md"
     },
     {
+      "page": "https://docs.mercury.com/reference/listspendrequests",
+      "markdown": "https://docs.mercury.com/reference/listspendrequests.md",
+      "file": "reference/listspendrequests.md"
+    },
+    {
       "page": "https://docs.mercury.com/reference/listtasks",
       "markdown": "https://docs.mercury.com/reference/listtasks.md",
       "file": "reference/listtasks.md"
@@ -971,6 +1001,11 @@
       "page": "https://docs.mercury.com/reference/updatereimbursement",
       "markdown": "https://docs.mercury.com/reference/updatereimbursement.md",
       "file": "reference/updatereimbursement.md"
+    },
+    {
+      "page": "https://docs.mercury.com/reference/updatespendrequest",
+      "markdown": "https://docs.mercury.com/reference/updatespendrequest.md",
+      "file": "reference/updatespendrequest.md"
     },
     {
       "page": "https://docs.mercury.com/reference/updatetransaction",

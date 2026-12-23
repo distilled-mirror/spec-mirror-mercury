@@ -111,6 +111,11 @@
       "name": "Send Money"
     },
     {
+      "description": "Manage Spend Management card and limit increase requests",
+      "name": "Spend Requests",
+      "x-business-only": true
+    },
+    {
       "description": "Download account statements",
       "name": "Statements"
     },
@@ -8868,6 +8873,388 @@
         "x-business-only": true
       }
     },
+    "/spend/spend-requests": {
+      "get": {
+        "description": "Retrieve a paginated list of spend requests (card requests and spend limit increase requests) for the organization. Reviewers with card management access see all card requests and limit requests on accounts they can access; other members see only their own requests. Filter by status, type (`card` or `limit`), requesterId, or cardId. Supports cursor-based pagination with limit, order, start_at, start_after, and end_before query parameters.",
+        "operationId": "listSpendRequests",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": [
+                "pending",
+                "approved",
+                "denied",
+                "cancelled",
+                "expired"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "enum": [
+                "card",
+                "limit"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "requesterId",
+            "required": false,
+            "schema": {
+              "description": "ID for the user",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cardId",
+            "required": false,
+            "schema": {
+              "description": "Unique identifier for a card",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 1000,
+              "description": "Maximum number of results to return. Allowed range: 1 to 1000. Defaults to 1000",
+              "format": "int64",
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "start_at",
+            "required": false,
+            "schema": {
+              "description": "The ID of the spend request to start the page at (inclusive). Cannot be combined with start_after or end_before.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "start_after",
+            "required": false,
+            "schema": {
+              "description": "The ID of the spend request to start the page after (exclusive). When provided, results will begin with the spend request immediately following this ID. Use this for standard forward pagination to get the next page of results. Cannot be combined with end_before.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "end_before",
+            "required": false,
+            "schema": {
+              "description": "The ID of the spend request to end the page before (exclusive). When provided, results will end just before this ID and work backwards. Use this for reverse pagination or to retrieve previous pages. Cannot be combined with start_after.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "default": "asc",
+              "description": "Sort order. Can be 'asc' or 'desc'. Defaults to 'asc'",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiV1SpendRequestsPaginatedResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `order` or `end_before` or `start_after` or `start_at` or `limit` or `cardId` or `requesterId` or `type` or `status`"
+          }
+        },
+        "summary": "List spend requests",
+        "tags": [
+          "Spend Requests"
+        ],
+        "x-business-only": true
+      },
+      "post": {
+        "description": "Submit a new spend request as the token's user: either a new card request (`type: \"card\"`) or a limit increase request on an existing open card owned by the requester (`type: \"limit\"`). For limit requests, `amount` is the requested new total spending limit on `cardLimit`-funded cards, or the requested additional budget allocation increase on `budgets`-funded cards. Returns the new spend request id.",
+        "operationId": "createSpendRequest",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiV1CreateSpendRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiV1CreateSpendRequestResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `body` or `Idempotency-Key`"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiV1SpendRequestConflictResponse"
+                }
+              }
+            },
+            "description": "Conflict: a pending card request or pending limit increase request for the target card already exists (returns `blockingRequestId`, `submittedAt`, and `cardLastFour` when available; do not retry), the card uses a shared budget that cannot take limit increase requests (do not retry), or another request with the same `Idempotency-Key` is still in flight or did not cache its response (retry with the same key while in flight; if the earlier attempt failed with a server error or timed out, check the original request's outcome before retrying with a new key, because the write may have committed)."
+          },
+          "422": {
+            "description": "The requested limit is not greater than the card's current limit or exceeds the maximum storable amount, or the Idempotency-Key was reused with a different request payload or user."
+          }
+        },
+        "summary": "Create a spend request",
+        "tags": [
+          "Spend Requests"
+        ],
+        "x-business-only": true
+      }
+    },
+    "/spend/spend-requests/{spendRequestId}": {
+      "get": {
+        "description": "Retrieve details of a specific spend request (card request or limit increase request) by its id.",
+        "operationId": "getSpendRequest",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "spendRequestId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiV1SpendRequestResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "description": "`spendRequestId` not found"
+          }
+        },
+        "summary": "Get a spend request",
+        "tags": [
+          "Spend Requests"
+        ],
+        "x-business-only": true
+      },
+      "post": {
+        "description": "Update the mutable fields of a pending spend request. Only pending requests can be edited. Omitting `duration` keeps the stored duration. For card requests, resend `amount` to keep the requested spending limit; omitting `amount` or sending `null` clears the stored limit. For limit requests, `amount` is required and is the requested new total spending limit on `cardLimit`-funded cards or the requested additional budget allocation increase on `budgets`-funded cards.",
+        "operationId": "updateSpendRequest",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "spendRequestId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiV1UpdateSpendRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiV1SpendRequestResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `body` or `Idempotency-Key`"
+          },
+          "404": {
+            "description": "`spendRequestId` not found"
+          },
+          "409": {
+            "description": "The spend request is no longer pending, is held by an in-progress approval, or targets a shared budget (do not retry); or another request with the same `Idempotency-Key` is still in flight or did not cache its response (retry with the same key while in flight; if the earlier attempt failed with a server error or timed out, check the original request's outcome before retrying with a new key, because the write may have committed)."
+          },
+          "422": {
+            "description": "The requested limit is not greater than the card's current limit or exceeds the maximum storable amount, or the Idempotency-Key was reused with a different request payload or user."
+          }
+        },
+        "summary": "Update a spend request",
+        "tags": [
+          "Spend Requests"
+        ],
+        "x-business-only": true
+      }
+    },
+    "/spend/spend-requests/{spendRequestId}/cancel": {
+      "post": {
+        "description": "Cancel a pending spend request as its requester. Only pending requests can be cancelled.",
+        "operationId": "cancelSpendRequest",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "spendRequestId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `Idempotency-Key`"
+          },
+          "404": {
+            "description": "`spendRequestId` not found"
+          },
+          "409": {
+            "description": "The spend request is no longer pending or is held by an in-progress approval (do not retry); or another request with the same `Idempotency-Key` is still in flight or did not cache its response (retry with the same key while in flight; if the earlier attempt failed with a server error or timed out, check the original request's outcome before retrying with a new key, because the write may have committed)."
+          },
+          "422": {
+            "description": "The Idempotency-Key was reused for a different spend request or by another user."
+          }
+        },
+        "summary": "Cancel a spend request",
+        "tags": [
+          "Spend Requests"
+        ],
+        "x-business-only": true
+      }
+    },
+    "/spend/spend-requests/{spendRequestId}/deny": {
+      "post": {
+        "description": "Deny a pending spend request on behalf of the organization. Requires card management permissions and access to the card's funding account for limit requests.",
+        "operationId": "denySpendRequest",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "spendRequestId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `Idempotency-Key`"
+          },
+          "404": {
+            "description": "`spendRequestId` not found"
+          },
+          "409": {
+            "description": "The spend request is no longer pending or is held by an in-progress approval (do not retry); or another request with the same `Idempotency-Key` is still in flight or did not cache its response (retry with the same key while in flight; if the earlier attempt failed with a server error or timed out, check the original request's outcome before retrying with a new key, because the write may have committed)."
+          },
+          "422": {
+            "description": "The Idempotency-Key was reused for a different spend request or by another user."
+          }
+        },
+        "summary": "Deny a spend request",
+        "tags": [
+          "Spend Requests"
+        ],
+        "x-business-only": true
+      }
+    },
     "/statements/{statementId}/pdf": {
       "get": {
         "description": "Downloads a PDF file for the specified account statement. The response includes a Content-Disposition header for proper file download handling. Returns binary PDF data.",
@@ -9273,6 +9660,50 @@
           }
         },
         "summary": "Attach an uploaded file to a transaction",
+        "tags": [
+          "Transactions"
+        ]
+      },
+      "delete": {
+        "description": "Remove a receipt attachment from a transaction, whether attached manually or auto-matched. Only the member who owns the attachment can remove it; admins cannot remove another member's receipt. To correct a wrongly attached receipt, remove it here, then upload a new file with createAttachmentUploadUrl and attach it with attachUploadToTransaction (reattaching the same attachmentId to this transaction returns 409 while another transaction still links it, or 404 once its last link is removed). Removing the last qualifying receipt rechecks the transaction's receipt requirement and can reopen a receipt task. Links to other transactions stay intact, the stored file is retained, and the attachment record is soft-deleted only after its last active link is removed. On getReceipt, match history keeps status `matched` and `matchedTransactionId` while `matchedAttachmentId` is omitted; a manual Gmail scan can match it again. Removal does not undo an accounting export. Repeating a removal that already succeeded returns 404 and leaves state unchanged; after an ambiguous response, reread the transaction (scoped tokens also need `transactions:read`) before assuming success. The token needs the `transactions:update` scope or Read and Write access (`receipts:manage` alone is insufficient) and transaction edit access.",
+        "operationId": "detachTransactionReceipt",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "transactionId",
+            "required": true,
+            "schema": {
+              "description": "ID of the transaction to remove the receipt from. Use the transaction's `id`, or `matchedTransactionId` paired with `matchedAttachmentId` from getReceipt.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "attachmentId",
+            "required": true,
+            "schema": {
+              "description": "ID of the receipt attachment on the transaction. Use `attachments[].id` from the transaction or the live `matchedAttachmentId` from getReceipt. Do not pass a receipt upload ID, check image, filename, or guessed ID.",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The receipt was removed from the transaction."
+          },
+          "403": {
+            "description": "The token is read-only or lacks the `transactions:update` scope (`receipts:manage` alone is insufficient), or its member can't edit this transaction."
+          },
+          "404": {
+            "description": "The receipt attachment link wasn't found. This includes organizations where receipt removal is disabled, another organization's transaction, an attachment owned by another member (admins can't remove another member's receipt), a transaction that doesn't link to that attachment, or a receipt already removed."
+          },
+          "422": {
+            "description": "The attachment isn't a receipt (for example, a bill or other file). Only receipt attachments can be removed through this endpoint."
+          }
+        },
+        "summary": "Remove a receipt from a transaction",
         "tags": [
           "Transactions"
         ]
@@ -13202,6 +13633,118 @@
         ],
         "type": "object"
       },
+      "ApiV1CreateSpendRequestRequest": {
+        "description": " Request payload for @POST /api/v1/spend/spend-requests@.",
+        "properties": {
+          "amount": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Dollar"
+              },
+              {
+                "description": " Positive USD amount. Optional spending limit for @card@ requests; required for @limit@\n requests. For @limit@ requests on @cardLimit@-funded cards, this is the requested new total\n spending limit; on @budgets@-funded cards, this is the requested additional budget allocation\n increase."
+              }
+            ],
+            "nullable": true
+          },
+          "cardId": {
+            "description": " Existing open card owned by the requester. Required for @limit@ requests; omitted for @card@ requests.",
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "cardKind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiV1SpendRequestCardKind"
+              },
+              {
+                "description": " Optional card kind for @card@ requests; defaults to @credit@."
+              }
+            ],
+            "nullable": true
+          },
+          "cardRealm": {
+            "description": " Optional card realm for @card@ requests; defaults to @virtual@.",
+            "nullable": true,
+            "type": "string"
+          },
+          "duration": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiV1SpendRequestDuration"
+              },
+              {
+                "description": " @permanent@ or @temporary@. Defaults to @permanent@."
+              }
+            ],
+            "nullable": true
+          },
+          "expirationDate": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Day"
+              },
+              {
+                "description": " Optional end date for temporary limit requests or one-time card requests."
+              }
+            ],
+            "nullable": true
+          },
+          "limitPeriod": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiV1SpendRequestLimitPeriod"
+              },
+              {
+                "description": " Optional limit period for @card@ requests; defaults to @monthly@."
+              }
+            ],
+            "nullable": true
+          },
+          "memo": {
+            "description": " Non-empty reason for the spend request (at most 140 characters).",
+            "type": "string"
+          },
+          "nickname": {
+            "description": " Optional nickname for @card@ requests.",
+            "maxLength": 299,
+            "minLength": 1,
+            "nullable": true,
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SpendRequestType"
+              },
+              {
+                "description": " @card@ to request a new card, or @limit@ to request a limit increase on an existing card."
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "memo"
+        ],
+        "type": "object"
+      },
+      "ApiV1CreateSpendRequestResponse": {
+        "properties": {
+          "id": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UUID"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
       "ApiV1DenyReimbursementRequest": {
         "description": " Deny a reimbursement. The reason is recorded as a reviewer comment.",
         "properties": {
@@ -13717,6 +14260,282 @@
         ],
         "type": "object"
       },
+      "ApiV1SpendRequestCardKind": {
+        "enum": [
+          "debit",
+          "credit"
+        ],
+        "type": "string"
+      },
+      "ApiV1SpendRequestConflictResponse": {
+        "description": " Structured 409 conflict payload returned when a pending card or limit request already exists.",
+        "properties": {
+          "blockingRequestId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UUID"
+              }
+            ],
+            "nullable": true
+          },
+          "cardLastFour": {
+            "nullable": true,
+            "type": "string"
+          },
+          "errors": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ErrorMessage"
+              }
+            ]
+          },
+          "submittedAt": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UTCTime"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "required": [
+          "errors"
+        ],
+        "type": "object"
+      },
+      "ApiV1SpendRequestDuration": {
+        "enum": [
+          "permanent",
+          "temporary"
+        ],
+        "type": "string"
+      },
+      "ApiV1SpendRequestLimitPeriod": {
+        "enum": [
+          "daily",
+          "weekly",
+          "monthly",
+          "yearly"
+        ],
+        "type": "string"
+      },
+      "ApiV1SpendRequestResponse": {
+        "description": " Unified spend request resource returned by GET and list endpoints.",
+        "properties": {
+          "amount": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Dollar"
+              },
+              {
+                "description": " Requested USD amount. For @card@ requests, optional spending limit. For @limit@ requests,\n the requested new total spending limit when @spendLimitType@ is @cardLimit@, or the requested\n additional budget allocation increase when @spendLimitType@ is @budgets@."
+              }
+            ],
+            "nullable": true
+          },
+          "cardId": {
+            "description": " Target card for a limit request, or the issued card for an approved card request.",
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "cardKind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiV1SpendRequestCardKind"
+              },
+              {
+                "description": " Requested card kind (@debit@ or @credit@) for card requests."
+              }
+            ],
+            "nullable": true
+          },
+          "cardRealm": {
+            "description": " Requested card realm (@virtual@ or @physical@) for card requests.",
+            "nullable": true,
+            "type": "string"
+          },
+          "createdAt": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UTCTime"
+              },
+              {
+                "description": " Timestamp when the request was created."
+              }
+            ]
+          },
+          "duration": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiV1SpendRequestDuration"
+              },
+              {
+                "description": " Whether a limit increase is @permanent@ or @temporary@."
+              }
+            ],
+            "nullable": true
+          },
+          "expirationDate": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Day"
+              },
+              {
+                "description": " Requested expiration date (custom card expiry for card requests, or end date for temporary limit requests)."
+              }
+            ],
+            "nullable": true
+          },
+          "id": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UUID"
+              },
+              {
+                "description": " Stable identifier for this spend request."
+              }
+            ]
+          },
+          "issuedCardId": {
+            "description": " Card issued when a card request was approved.",
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "limitPeriod": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiV1SpendRequestLimitPeriod"
+              },
+              {
+                "description": " Limit reset period for card requests (@daily@, @weekly@, @monthly@, or @yearly@)."
+              }
+            ],
+            "nullable": true
+          },
+          "memo": {
+            "description": " Reason or note supplied by the requester.",
+            "type": "string"
+          },
+          "nickname": {
+            "description": " Optional card nickname requested on a card request.",
+            "maxLength": 299,
+            "minLength": 1,
+            "nullable": true,
+            "type": "string"
+          },
+          "requesterUserId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserId"
+              },
+              {
+                "description": " User who submitted the spend request."
+              }
+            ]
+          },
+          "reviewedAt": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UTCTime"
+              },
+              {
+                "description": " Timestamp when the request was approved, denied, or cancelled."
+              }
+            ],
+            "nullable": true
+          },
+          "reviewedByUserId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserId"
+              },
+              {
+                "description": " Reviewer who approved or denied the request, when reviewed."
+              }
+            ],
+            "nullable": true
+          },
+          "spendLimitType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SpendLimitType"
+              },
+              {
+                "description": " How the target card's purchase spending is controlled (@cardLimit@ or @budgets@). Present on\n @limit@ requests; omitted on @card@ requests."
+              }
+            ],
+            "nullable": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SpendRequestStatus"
+              },
+              {
+                "description": " Current review status (@pending@, @approved@, @denied@, @cancelled@, or @expired@)."
+              }
+            ]
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SpendRequestType"
+              },
+              {
+                "description": " Whether this is a @card@ request or a @limit@ increase request."
+              }
+            ]
+          },
+          "updatedAt": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UTCTime"
+              },
+              {
+                "description": " Timestamp when the request was last updated."
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "status",
+          "requesterUserId",
+          "memo",
+          "createdAt",
+          "updatedAt"
+        ],
+        "type": "object"
+      },
+      "ApiV1SpendRequestsPaginatedResponse": {
+        "properties": {
+          "page": {
+            "properties": {
+              "nextPage": {
+                "$ref": "#/components/schemas/UUID"
+              },
+              "previousPage": {
+                "$ref": "#/components/schemas/UUID"
+              }
+            },
+            "type": "object"
+          },
+          "spendRequests": {
+            "items": {
+              "$ref": "#/components/schemas/ApiV1SpendRequestResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "spendRequests",
+          "page"
+        ],
+        "type": "object"
+      },
       "ApiV1TransactionAttachmentResponse": {
         "description": " A file attached to a transaction.",
         "properties": {
@@ -13808,6 +14627,57 @@
             "nullable": true
           }
         },
+        "type": "object"
+      },
+      "ApiV1UpdateSpendRequestRequest": {
+        "description": " Request payload for @POST /api/v1/spend/spend-requests/{spendRequestId}@.",
+        "properties": {
+          "amount": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Dollar"
+              },
+              {
+                "description": " Updated positive USD amount. Optional for @card@ requests, where omitting it removes the\n requested spending limit; required for @limit@ requests.\n For @limit@ requests on @cardLimit@-funded cards, this is the requested new total spending\n limit; on @budgets@-funded cards, this is the requested additional budget allocation increase."
+              }
+            ],
+            "nullable": true
+          },
+          "clearExpirationDate": {
+            "description": " When true, clears a previously set expiration date on a temporary limit request. Cannot be\n combined with @expirationDate@.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "duration": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiV1SpendRequestDuration"
+              },
+              {
+                "description": " Updated @permanent@ or @temporary@ duration. Omit to keep the stored duration."
+              }
+            ],
+            "nullable": true
+          },
+          "expirationDate": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Day"
+              },
+              {
+                "description": " Updated expiration date. Cannot be combined with @clearExpirationDate: true@."
+              }
+            ],
+            "nullable": true
+          },
+          "memo": {
+            "description": " Updated non-empty reason (at most 140 characters).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "memo"
+        ],
         "type": "object"
       },
       "ApiWebhookEndpointId": {
@@ -21543,6 +22413,17 @@
       "Email": {
         "type": "string"
       },
+      "ErrorMessage": {
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "type": "object"
+      },
       "ExpenseAttachmentId": {
         "description": "ID for the expense attachment",
         "format": "uuid",
@@ -24324,6 +25205,25 @@
         "enum": [
           "cardLimit",
           "budgets"
+        ],
+        "type": "string"
+      },
+      "SpendRequestStatus": {
+        "description": "Lifecycle status of the spend request.",
+        "enum": [
+          "pending",
+          "approved",
+          "denied",
+          "cancelled",
+          "expired"
+        ],
+        "type": "string"
+      },
+      "SpendRequestType": {
+        "description": "Kind of spend request: `card` (request a new card) or `limit` (increase limit on an existing card).",
+        "enum": [
+          "card",
+          "limit"
         ],
         "type": "string"
       },

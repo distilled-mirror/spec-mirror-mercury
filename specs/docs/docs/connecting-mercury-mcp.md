@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-16T21:28:28.000Z
+updatedAt: 2026-12-23T00:20:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -18,7 +18,7 @@ Nothing to set up on Mercury's side. Your AI tool registers itself the first tim
 
 Adding the server grants no access on its own. Your browser opens Mercury's sign-in page. Review the account and requested permissions before selecting **Allow**. Mercury issues a token with the permissions you grant for that account. Cancel at the sign-in screen and the tool gets nothing.
 
-Write permissions let your AI tool request payments and internal transfers, request new recipients, create or edit custom categories, update transaction notes and categories, attach files to transactions, manage budgets, upload and match receipts, and submit, approve, and deny reimbursements. Payments, transfers, new recipients, and reimbursement approvals still require approval in Mercury. Other changes apply immediately. See [Supported tools](https://docs.mercury.com/docs/supported-tools-on-mercury-mcp) for the scope and behavior of each action.
+Write permissions let your AI tool request payments, internal transfers, and new recipients, and start reimbursement approvals. It can also create or edit custom categories, update transaction notes and categories, attach files to transactions, manage budgets, upload and match receipts, submit or deny reimbursements, and submit, edit, cancel, or deny spend requests. Payments, transfers, new recipients, and reimbursement approvals still require approval in Mercury. Other changes apply immediately. See [Supported tools](https://docs.mercury.com/docs/supported-tools-on-mercury-mcp) for the scope and behavior of each action.
 
 Find your tool below. To write your own client, read [Build your own client](#build-your-own-client).
 
@@ -211,6 +211,7 @@ Mercury supports [OAuth 2.0 Dynamic Client Registration (RFC 7591)](https://data
 | `budgets:manage`           | `createBudget`, `updateBudget`, `archiveBudget`, `assignTransactionToBudget`                                                              | Create draft budgets, and update, archive, or assign transactions to budgets immediately.                                                                                                     |
 | `receipts:manage`          | `createReceiptUploadUrl`, `matchReceipt`                                                                                                  | Upload a receipt and match it to a transaction.                                                                                                                                               |
 | `reimbursements:manage`    | `createReimbursement`, `updateReimbursement`, `cancelReimbursement`, `approveReimbursement`, `denyReimbursement`, `markReimbursementPaid` | Submit, edit, cancel, approve, deny, or mark reimbursements paid outside Mercury. Approving a reimbursement requires a separate approval in the Mercury app before Mercury queues the payout. |
+| `spend_requests:manage`    | `createSpendRequest`, `updateSpendRequest`, `cancelSpendRequest`, `denySpendRequest`                                                      | Submit, edit, cancel, or deny card and limit increase requests immediately. Approving a spend request happens in the Mercury app.                                                             |
 
 A connection without a tool's required scope cannot use that write tool. A write scope does not let your client approve payment, transfer, or recipient requests or bypass Mercury's approval policies. `reimbursements:manage` lets your client start a reimbursement approval, which an eligible approver must confirm in the Mercury app. Request only the permissions your client needs.
 

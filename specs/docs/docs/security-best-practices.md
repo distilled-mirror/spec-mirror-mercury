@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-16T21:28:28.000Z
+updatedAt: 2026-12-23T00:20:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -17,7 +17,7 @@ Always verify you're connecting to Mercury's official MCP endpoint:
 
 ### Review Client Sources Carefully
 
-Security starts with trust and careful review. Only use MCP clients from trusted sources. Connecting to Mercury's MCP gives your AI tool access to Mercury data. If you grant write permissions, it can also create payment and transfer requests, request new recipients, create or edit custom categories, update transaction notes and categories, attach files to transactions, manage budgets, upload and match receipts, submit or deny reimbursements, and start reimbursement approvals. Review the permissions before you authorize a client.
+Security starts with trust and careful review. Only use MCP clients from trusted sources. Connecting to Mercury's MCP gives your AI tool access to Mercury data. If you grant write permissions, it can also request payments, internal transfers, and new recipients, or start reimbursement approvals. It can also create or edit custom categories, update transaction notes and categories, attach files to transactions, manage budgets, upload and match receipts, and submit or deny reimbursements and spend requests. Review the permissions before you authorize a client.
 
 When using "one-click" MCP installation from a third-party marketplace of MCP servers, double-check the domain name/URL of the marketplace to ensure it's one you and your organization trust.
 
@@ -48,7 +48,7 @@ Mercury MCP supports four types of write actions:
 
 * **Payment and internal transfer requests require approval in Mercury.** Your AI tool creates a request but cannot approve it, so no money moves until someone approves it in Mercury. Your organization's approval policies still apply. If those policies would otherwise allow the payment or transfer without approval, the requester must approve it in Mercury. Review the recipient or destination account, amount, payment method, and timing before approving.
 * **New recipients require approval in Mercury.** Your AI tool submits a request to add a recipient but cannot approve it, so the recipient is not added, and cannot be paid, until someone approves the request in Mercury. Check the recipient's name and payment details against a source you trust before approving, because an approved recipient can receive payment requests.
-* **Custom category, transaction metadata, budget, receipt, and reimbursement changes apply immediately.** Creating or editing a custom category, assigning a transaction category, updating or clearing a transaction note, and attaching files to a transaction do not require a separate approval in Mercury. Neither do budget changes, receipt uploads and matching, or submitting, editing, canceling, denying, or marking a reimbursement paid outside Mercury. These actions do not move money, but they can change existing records.
+* **Custom category, transaction metadata, budget, receipt, reimbursement, and spend request changes apply immediately.** Creating or editing a custom category, assigning a transaction category, updating or clearing a transaction note, and attaching files to a transaction do not require a separate approval in Mercury. Neither do budget changes, receipt uploads and matching, submitting, editing, canceling, denying, or marking a reimbursement paid outside Mercury, or submitting, editing, canceling, or denying a spend request. These actions do not move money, but they can change existing records.
 * **Approving a reimbursement requires approval in Mercury.** When your AI tool starts a reimbursement approval, an eligible approver must confirm it in the Mercury app before Mercury queues the payout. Mercury pays approved reimbursements from the reimbursement account in a batch each weekday at 1:49 PM Eastern. Approval works only if your Mercury user has permission to approve reimbursements. The `reimbursements:manage` scope covers both submitting and approving, so grant it only to clients you trust to approve reimbursements.
 
 Your connection must have the required OAuth scope, and your Mercury permissions still apply. A confirmation in the AI tool is not a substitute for approval in Mercury. See [Supported tools](https://docs.mercury.com/docs/supported-tools-on-mercury-mcp) for the scope and behavior of each action.

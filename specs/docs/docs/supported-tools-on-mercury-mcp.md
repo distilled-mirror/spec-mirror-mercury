@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-17T17:05:15.000Z
+updatedAt: 2026-12-23T00:20:57.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -12,7 +12,7 @@ Mercury MCP lets your AI tool read financial data and perform supported actions.
 
 ## Write actions
 
-Mercury MCP supports the following write tools. Existing connections must [reauthorize](https://docs.mercury.com/docs/connecting-mercury-mcp#enable-actions-on-an-existing-connection) before they can use a write tool whose scope they were not granted. Budget, receipt, and reimbursement tools are available only for business accounts.
+Mercury MCP supports the following write tools. Existing connections must [reauthorize](https://docs.mercury.com/docs/connecting-mercury-mcp#enable-actions-on-an-existing-connection) before they can use a write tool whose scope they were not granted. Budget, receipt, reimbursement, and spend request tools are available only for business accounts.
 
 Books tools are available when your organization has an active Books subscription and your Mercury role can manage Books, code transactions, and manage accounting integrations, and can see all accounts. See [Books MCP Setup](https://docs.mercury.com/reference/books-mcp-setup) to connect.
 
@@ -39,6 +39,10 @@ Books tools are available when your organization has an active Books subscriptio
 | `approveReimbursement`           | `reimbursements:manage`             | Starts the approval process for a submitted reimbursement. An eligible approver must approve it in the Mercury app before Mercury queues the payout.                                                                                                                                                                                                |
 | `denyReimbursement`              | `reimbursements:manage`             | Denies a submitted reimbursement immediately. Mercury records the reason as a reviewer comment.                                                                                                                                                                                                                                                     |
 | `markReimbursementPaid`          | `reimbursements:manage`             | Records immediately that the submitter was paid outside Mercury, for example by check or payroll. Mercury does not pay the reimbursement.                                                                                                                                                                                                           |
+| `createSpendRequest`             | `spend_requests:manage`             | Submits a new card or limit increase request in your name immediately. Only you can edit or cancel it. Users with card management permissions cannot submit requests.                                                                                                                                                                               |
+| `updateSpendRequest`             | `spend_requests:manage`             | Updates your pending spend request immediately. For card requests, leaving out `amount` or sending `null` clears the requested spending limit.                                                                                                                                                                                                      |
+| `cancelSpendRequest`             | `spend_requests:manage`             | Cancels your pending spend request immediately.                                                                                                                                                                                                                                                                                                     |
+| `denySpendRequest`               | `spend_requests:manage`             | Denies a pending spend request immediately. Requires card management permissions and, for limit requests, access to the card's funding account.                                                                                                                                                                                                     |
 | `categorizeBooksTransactions`    | `books_transactions:categorize`     | Categorizes or splits up to 100 bank or card transactions to GL accounts immediately. All or nothing: if any item is invalid, no transaction changes. Replaces the transaction's current categorization, and the last write wins.                                                                                                                   |
 | `createBooksCategorizationRule`  | `books_categorization_rules:create` | Creates a rule that automatically categorizes future imported transactions to a GL account. Does not recategorize existing transactions.                                                                                                                                                                                                            |
 | `deleteBooksCategorizationRule`  | `books_categorization_rules:delete` | Deletes a categorization rule immediately. Transactions it already categorized keep their categories. To edit a rule, delete it and create a replacement; see [Edit a categorization rule](#edit-a-categorization-rule).                                                                                                                            |
@@ -82,6 +86,8 @@ Books tools are available when your organization has an active Books subscriptio
 * **Request reimbursement approval:** “Prepare Jordan's Sweetgreen lunch reimbursement for approval in Mercury.”
 * **Deny a reimbursement:** “Deny the $300 taxi reimbursement and say it needs an itemized receipt.”
 * **Mark a reimbursement paid outside Mercury:** “Mark Jordan's Sweetgreen reimbursement as paid outside Mercury. We paid it through payroll.”
+* **Submit a spend request:** "Request a new virtual credit card with a $500 monthly limit for Figma" or "Request a $2,000 limit increase on my travel card."
+* **Deny a spend request:** "Deny Jordan's pending card request."
 
 ### Review and approve a payment or transfer
 
@@ -167,6 +173,16 @@ Use `getReimbursement` to check a reimbursement's status. `listReimbursements` a
 * `reviewStatus` is `submitted`, `updatesRequested`, `approved`, `denied`, or `canceled`. A reimbursement stays `submitted` while its approval is pending.
 * `paymentStatus` is `pending`, `initiated`, `paid`, `failed`, or `paidOutsideMercury`. An approved reimbursement stays `pending` until its payout batch starts.
 
+### Submit and review spend requests
+
+`createSpendRequest` submits a new card request (`type: "card"`) or a limit increase request on an open card you own (`type: "limit"`). Your organization must have Spend Requests enabled, and members with card management permissions cannot submit requests. Only you can edit or cancel a pending request you submitted.
+
+`updateSpendRequest` edits a pending spend request. Leaving out `duration` keeps the stored duration. On card requests, resend `amount` to keep the requested spending limit; leaving out `amount` or sending `null` clears it. On limit requests, `amount` is required and sets either the requested new total spending limit for `cardLimit`-funded cards or the requested additional budget allocation for `budgets`-funded cards.
+
+`denySpendRequest` denies a pending spend request immediately. Denying a request requires card management permissions and, for limit requests, access to the card's funding account. Mercury MCP cannot approve spend requests; an eligible reviewer approves them in the Mercury app.
+
+Use `listSpendRequests` and `getSpendRequest` to check a spend request's `status` (`pending`, `approved`, `denied`, `cancelled`, or `expired`). Reviewers with card management access see all card requests and limit requests on accounts they can access; other members see only their own requests.
+
 ### Manage your books
 
 Books changes post to your general ledger immediately and show up in reports as soon as the tool runs, so ask your AI tool to show you what it plans to change before it applies anything, especially for bulk changes.
@@ -204,7 +220,7 @@ Delete the old rule before creating the replacement: Books rejects a new rule wh
 
 ### Limitations on write actions
 
-These write tools do not add a recipient without approval, edit or delete recipients, delete categories, issue or manage cards, send invoices through Mercury Invoicing, add budget members, or publish budgets. They also cannot attach files to a reimbursement, request updates from a submitter, or submit or edit mileage reimbursements. The public API has capabilities that are not exposed as MCP write tools. Category, transaction, budget, receipt, reimbursement, and Books changes can overwrite existing values. New recipients and reimbursement approval require a separate approval in the Mercury app. The other changes can proceed without an approval in Mercury.
+These write tools do not add a recipient without approval, edit or delete recipients, delete categories, issue or manage cards, approve spend requests, send invoices through Mercury Invoicing, add budget members, or publish budgets. They also cannot attach files to a reimbursement, request updates from a submitter, or submit or edit mileage reimbursements. The public API has capabilities that are not exposed as MCP write tools. Category, transaction, budget, receipt, reimbursement, spend request, and Books changes can overwrite existing values. New recipients and reimbursement approval require a separate approval in the Mercury app. The other changes can proceed without an approval in Mercury.
 
 The Books tools do not lock periods, move a close date earlier, remove any close except the latest, reconcile accounts, match or unmatch transfers between accounts, mark a bill or invoice paid without a matching transaction, disable or delete tags or tag groups, connect or unlink bank and card feeds, or edit a rule in place ([delete it and create a replacement](#edit-a-categorization-rule) instead). Each connection acts on one organization's books, so accounting firms connect once per client organization.
 
@@ -280,6 +296,8 @@ Use prompts such as “What's my balance today?” or “Show my recent transact
 | `getReceipt`                        | Get a receipt - Retrieve an uploaded receipt and its matching status by its ID                                                                                                                                                                         | "Did the receipt I just uploaded match a transaction?"                                                                   |
 | `listReimbursements`                | List reimbursements - Retrieve your organization's reimbursements, including review status, payment status, and attachments. Requires permission to see all expenses                                                                                   | "Which reimbursements are waiting for review?"                                                                           |
 | `getReimbursement`                  | Get a reimbursement - Retrieve a reimbursement by its ID, including its review and payment status. Requires permission to see all expenses                                                                                                             | "Has Jordan's Sweetgreen reimbursement been paid?"                                                                       |
+| `listSpendRequests`                 | List spend requests - Retrieve card and limit increase requests for your organization. Reviewers with card management access see all card requests and limit requests on accounts they can access; other members see only their own                    | "Which spend requests are still pending?"                                                                                |
+| `getSpendRequest`                   | Get a spend request - Retrieve a spend request by its ID, including its status, requested amount, and reviewer details                                                                                                                                 | "Has my limit increase request been approved?"                                                                           |
 | `getBooksInstances`                 | List accessible Books instances - Retrieve the organization's books your connection can act on. Your AI tool calls this first                                                                                                                          | “Which company's books am I connected to?”                                                                               |
 | `getBooksSourceAccounts`            | List source accounts - Retrieve every bank account, card, and other feed whose transactions flow into Books, including Mercury, Plaid-linked, commerce, and manual accounts                                                                            | “Which accounts feed into my books?”                                                                                     |
 | `getBooksIntegrations`              | List integrations - Retrieve each bank, card, commerce, and payroll connection your books sync from, with its status, when it last synced, and what to fix in Mercury                                                                                  | “Are my bank feeds syncing?” or “Which connections need to be reconnected?”                                              |
