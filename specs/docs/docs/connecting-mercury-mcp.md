@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-23T00:20:57.000Z
+updatedAt: 2026-12-23T01:20:51.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -18,7 +18,7 @@ Nothing to set up on Mercury's side. Your AI tool registers itself the first tim
 
 Adding the server grants no access on its own. Your browser opens Mercury's sign-in page. Review the account and requested permissions before selecting **Allow**. Mercury issues a token with the permissions you grant for that account. Cancel at the sign-in screen and the tool gets nothing.
 
-Write permissions let your AI tool request payments, internal transfers, and new recipients, and start reimbursement approvals. It can also create or edit custom categories, update transaction notes and categories, attach files to transactions, manage budgets, upload and match receipts, submit or deny reimbursements, and submit, edit, cancel, or deny spend requests. Payments, transfers, new recipients, and reimbursement approvals still require approval in Mercury. Other changes apply immediately. See [Supported tools](https://docs.mercury.com/docs/supported-tools-on-mercury-mcp) for the scope and behavior of each action.
+Write permissions let your AI tool request payments, internal transfers, and new recipients, and start reimbursement approvals. It can also create or edit custom categories, update transaction notes and categories, attach files to transactions, remove receipts from transactions, manage budgets, upload and match receipts, submit or deny reimbursements, and submit, edit, cancel, or deny spend requests. Payments, transfers, new recipients, and reimbursement approvals still require approval in Mercury. Other changes apply immediately. See [Supported tools](https://docs.mercury.com/docs/supported-tools-on-mercury-mcp) for the scope and behavior of each action.
 
 Find your tool below. To write your own client, read [Build your own client](#build-your-own-client).
 
@@ -207,7 +207,7 @@ Mercury supports [OAuth 2.0 Dynamic Client Registration (RFC 7591)](https://data
 | `approval_requests:cancel` | `cancelApprovalRequest`                                                                                                                   | Cancel a pending approval request that you submitted.                                                                                                                                         |
 | `categories:create`        | `createCategory`                                                                                                                          | Create a custom expense category immediately.                                                                                                                                                 |
 | `categories:edit`          | `editCategory`                                                                                                                            | Edit a custom expense category immediately.                                                                                                                                                   |
-| `transactions:update`      | `updateTransaction`, `createAttachmentUploadUrl`, `attachUploadToTransaction`                                                             | Update or clear a transaction's note or category, or upload and attach files to a transaction immediately.                                                                                    |
+| `transactions:update`      | `updateTransaction`, `createAttachmentUploadUrl`, `attachUploadToTransaction`, `detachTransactionReceipt`                                 | Update or clear a transaction's note or category, attach files to a transaction, or remove a receipt you own, immediately.                                                                    |
 | `budgets:manage`           | `createBudget`, `updateBudget`, `archiveBudget`, `assignTransactionToBudget`                                                              | Create draft budgets, and update, archive, or assign transactions to budgets immediately.                                                                                                     |
 | `receipts:manage`          | `createReceiptUploadUrl`, `matchReceipt`                                                                                                  | Upload a receipt and match it to a transaction.                                                                                                                                               |
 | `reimbursements:manage`    | `createReimbursement`, `updateReimbursement`, `cancelReimbursement`, `approveReimbursement`, `denyReimbursement`, `markReimbursementPaid` | Submit, edit, cancel, approve, deny, or mark reimbursements paid outside Mercury. Approving a reimbursement requires a separate approval in the Mercury app before Mercury queues the payout. |

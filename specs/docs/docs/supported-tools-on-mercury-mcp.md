@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-23T00:20:57.000Z
+updatedAt: 2026-12-23T18:31:12.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -33,6 +33,7 @@ Books tools are available when your organization has an active Books subscriptio
 | `matchReceipt`                   | `receipts:manage`                   | Reads an uploaded receipt and matches it to one of your organization's transactions. Use `getReceipt` to check the result.                                                                                                                                                                                                                          |
 | `createAttachmentUploadUrl`      | `transactions:update`               | Returns an attachment ID and a link to upload a file, such as a receipt or bill. The link expires after five minutes. Mercury does not match the file to a transaction.                                                                                                                                                                             |
 | `attachUploadToTransaction`      | `transactions:update`               | Attaches an uploaded file to a transaction you choose, as a receipt, bill, or other file.                                                                                                                                                                                                                                                           |
+| `detachTransactionReceipt`       | `transactions:update`               | Removes a receipt you own from a transaction immediately. Removing it can reopen a task asking for a receipt. To put the file back, upload it again.                                                                                                                                                                                                |
 | `createReimbursement`            | `reimbursements:manage`             | Submits a reimbursement in your name immediately. Only you can edit or cancel it.                                                                                                                                                                                                                                                                   |
 | `updateReimbursement`            | `reimbursements:manage`             | Replaces your reimbursement's fields immediately. Leaving out the notes or category clears them. Only reimbursements still in review can be edited.                                                                                                                                                                                                 |
 | `cancelReimbursement`            | `reimbursements:manage`             | Cancels your reimbursement immediately while it's in review, or after approval until its payout starts.                                                                                                                                                                                                                                             |
@@ -82,6 +83,7 @@ Books tools are available when your organization has an active Books subscriptio
 * **Assign a transaction to a budget:** “Add yesterday's Sweetgreen charge to the Team lunches budget.”
 * **Upload and match a receipt:** “Upload this receipt and match it to the right transaction.”
 * **Attach a file to a transaction:** “Attach this invoice PDF to the $1,200 Acme payment from last week.”
+* **Remove a receipt from a transaction:** “Remove the Uber receipt from yesterday's Sweetgreen charge.”
 * **Submit a reimbursement:** “Submit a $42.50 reimbursement for lunch at Sweetgreen on November 10.”
 * **Request reimbursement approval:** “Prepare Jordan's Sweetgreen lunch reimbursement for approval in Mercury.”
 * **Deny a reimbursement:** “Deny the $300 taxi reimbursement and say it needs an itemized receipt.”
@@ -147,6 +149,19 @@ Your AI tool must be able to upload a file to a web link. If the link expires, y
 4. Check the attached file on the transaction in Mercury.
 
 Your AI tool must be able to upload a file to a web link. Unlike `matchReceipt`, Mercury does not try to match the file to a transaction. If the link expires before the file is attached, your AI tool can request a new link for the same upload within 24 hours. Only the person who requested the link can attach the file, and you can attach the same uploaded file to more than one transaction.
+
+### Remove a receipt from a transaction
+
+1. Your AI tool looks up the transaction, for example with `getTransactionById`, to find the receipt's attachment ID.
+2. Confirm the receipt and the transaction. If the transaction has more than one receipt, say which one to remove.
+3. Your AI tool calls `detachTransactionReceipt` with the transaction ID and attachment ID.
+4. Check the transaction in Mercury.
+
+You can remove only receipts you own, including receipts Mercury matched automatically, and you must still have access to the transaction in Mercury. Administrators cannot remove another member's receipt. Bills and other files cannot be removed with this tool.
+
+Removing the last receipt that meets the transaction's receipt requirement can reopen a receipt task, even if other files stay attached. Download the file first if you may need it again, because putting it back requires a new upload. Removing a receipt does not undo an accounting export or remove the file from other transactions.
+
+If a removal times out or returns an uncertain result, check the transaction's attachments before trying again. Repeating a removal that already succeeded returns a 404.
 
 ### Manage budgets
 
@@ -220,7 +235,7 @@ Delete the old rule before creating the replacement: Books rejects a new rule wh
 
 ### Limitations on write actions
 
-These write tools do not add a recipient without approval, edit or delete recipients, delete categories, issue or manage cards, approve spend requests, send invoices through Mercury Invoicing, add budget members, or publish budgets. They also cannot attach files to a reimbursement, request updates from a submitter, or submit or edit mileage reimbursements. The public API has capabilities that are not exposed as MCP write tools. Category, transaction, budget, receipt, reimbursement, spend request, and Books changes can overwrite existing values. New recipients and reimbursement approval require a separate approval in the Mercury app. The other changes can proceed without an approval in Mercury.
+These write tools do not add a recipient without approval, edit or delete recipients, delete categories, issue or manage cards, approve spend requests, send invoices through Mercury Invoicing, add budget members, or publish budgets. They also cannot remove bills, other files, or another member's receipts from a transaction, attach files to a reimbursement, request updates from a submitter, or submit or edit mileage reimbursements. The public API has capabilities that are not exposed as MCP write tools. Category, transaction, budget, receipt, reimbursement, spend request, and Books changes can overwrite existing values. New recipients and reimbursement approval require a separate approval in the Mercury app. The other changes can proceed without an approval in Mercury.
 
 The Books tools do not lock periods, move a close date earlier, remove any close except the latest, reconcile accounts, match or unmatch transfers between accounts, mark a bill or invoice paid without a matching transaction, disable or delete tags or tag groups, connect or unlink bank and card feeds, or edit a rule in place ([delete it and create a replacement](#edit-a-categorization-rule) instead). Each connection acts on one organization's books, so accounting firms connect once per client organization.
 
