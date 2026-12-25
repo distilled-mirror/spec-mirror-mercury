@@ -1,6 +1,6 @@
 {
   "source": "https://docs.mercury.com/llms.txt",
-  "count": 208,
+  "count": 212,
   "pages": [
     {
       "page": "https://docs.mercury.com/changelog/books-api-now-available",
@@ -18,19 +18,9 @@
       "file": "changelog/create-recipients-with-approval-and-approval-requests-api.md"
     },
     {
-      "page": "https://docs.mercury.com/changelog/invoicing-api-product-catalog-and-payment-history",
-      "markdown": "https://docs.mercury.com/changelog/invoicing-api-product-catalog-and-payment-history.md",
-      "file": "changelog/invoicing-api-product-catalog-and-payment-history.md"
-    },
-    {
-      "page": "https://docs.mercury.com/changelog/issue-single-use-cards-via-api",
-      "markdown": "https://docs.mercury.com/changelog/issue-single-use-cards-via-api.md",
-      "file": "changelog/issue-single-use-cards-via-api.md"
-    },
-    {
-      "page": "https://docs.mercury.com/changelog/receipts-api-upload-and-match-receipts",
-      "markdown": "https://docs.mercury.com/changelog/receipts-api-upload-and-match-receipts.md",
-      "file": "changelog/receipts-api-upload-and-match-receipts.md"
+      "page": "https://docs.mercury.com/changelog/notification-settings-api-now-available",
+      "markdown": "https://docs.mercury.com/changelog/notification-settings-api-now-available.md",
+      "file": "changelog/notification-settings-api-now-available.md"
     },
     {
       "page": "https://docs.mercury.com/changelog/reimbursements-api-now-available",
@@ -43,6 +33,11 @@
       "file": "changelog/send-money-api-wire-fee-options-and-new-countries.md"
     },
     {
+      "page": "https://docs.mercury.com/changelog/spend-requests-api-now-available",
+      "markdown": "https://docs.mercury.com/changelog/spend-requests-api-now-available.md",
+      "file": "changelog/spend-requests-api-now-available.md"
+    },
+    {
       "page": "https://docs.mercury.com/changelog/tasks-api-now-available",
       "markdown": "https://docs.mercury.com/changelog/tasks-api-now-available.md",
       "file": "changelog/tasks-api-now-available.md"
@@ -51,6 +46,11 @@
       "page": "https://docs.mercury.com/changelog/transactions-api-accounting-status-and-new-transaction-types",
       "markdown": "https://docs.mercury.com/changelog/transactions-api-accounting-status-and-new-transaction-types.md",
       "file": "changelog/transactions-api-accounting-status-and-new-transaction-types.md"
+    },
+    {
+      "page": "https://docs.mercury.com/changelog/transactions-api-remove-a-receipt",
+      "markdown": "https://docs.mercury.com/changelog/transactions-api-remove-a-receipt.md",
+      "file": "changelog/transactions-api-remove-a-receipt.md"
     },
     {
       "page": "https://docs.mercury.com/docs/api-token-security-policies",
@@ -653,6 +653,11 @@
       "file": "reference/getinvoicepdf.md"
     },
     {
+      "page": "https://docs.mercury.com/reference/getnotificationsettings",
+      "markdown": "https://docs.mercury.com/reference/getnotificationsettings.md",
+      "file": "reference/getnotificationsettings.md"
+    },
+    {
       "page": "https://docs.mercury.com/reference/getorganization",
       "markdown": "https://docs.mercury.com/reference/getorganization.md",
       "file": "reference/getorganization.md"
@@ -706,6 +711,11 @@
       "page": "https://docs.mercury.com/reference/getspendrequest",
       "markdown": "https://docs.mercury.com/reference/getspendrequest.md",
       "file": "reference/getspendrequest.md"
+    },
+    {
+      "page": "https://docs.mercury.com/reference/getspendrequestsettings",
+      "markdown": "https://docs.mercury.com/reference/getspendrequestsettings.md",
+      "file": "reference/getspendrequestsettings.md"
     },
     {
       "page": "https://docs.mercury.com/reference/getstatementpdf",
@@ -923,6 +933,11 @@
       "file": "reference/setbooksledgeropeningbalances.md"
     },
     {
+      "page": "https://docs.mercury.com/reference/setspendrequestsenabled",
+      "markdown": "https://docs.mercury.com/reference/setspendrequestsenabled.md",
+      "file": "reference/setspendrequestsenabled.md"
+    },
+    {
       "page": "https://docs.mercury.com/reference/settransactioncategory",
       "markdown": "https://docs.mercury.com/reference/settransactioncategory.md",
       "file": "reference/settransactioncategory.md"
@@ -991,6 +1006,11 @@
       "page": "https://docs.mercury.com/reference/updateinvoice",
       "markdown": "https://docs.mercury.com/reference/updateinvoice.md",
       "file": "reference/updateinvoice.md"
+    },
+    {
+      "page": "https://docs.mercury.com/reference/updatenotificationsettings",
+      "markdown": "https://docs.mercury.com/reference/updatenotificationsettings.md",
+      "file": "reference/updatenotificationsettings.md"
     },
     {
       "page": "https://docs.mercury.com/reference/updaterecipient",

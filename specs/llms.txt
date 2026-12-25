@@ -142,6 +142,9 @@
   - [Get event by ID](https://docs.mercury.com/reference/getevent.md)
 - Merchants
   - [List merchants](https://docs.mercury.com/reference/listmerchants.md): Retrieve a paginated list of priority merchants that can be used for spend controls like merchant locking. Supports cursor-based pagination with limit, order, start_after, and end_before query…
+- Notification Settings
+  - [Get notification settings](https://docs.mercury.com/reference/getnotificationsettings.md): Retrieve your personal notification settings in the organization the credential acts for, as shown on Settings > Notifications. A setting must match every filter you send. Mercury adds notification…
+  - [Update notification settings](https://docs.mercury.com/reference/updatenotificationsettings.md): Atomically update 1 to 25 distinct `(type, target, channel)` personal notification settings for the credential's user in its organization. Security alerts (`canDisable: false`) can be turned on but…
 - Organization
   - [Get organization information](https://docs.mercury.com/reference/getorganization.md): Retrieve information about your organization including EIN, legal business name, and DBAs.
 - Receipts
@@ -187,6 +190,8 @@
   - [Update a spend request](https://docs.mercury.com/reference/updatespendrequest.md): Update the mutable fields of a pending spend request. Only pending requests can be edited. Omitting `duration` keeps the stored duration. For card requests, resend `amount` to keep the requested…
   - [Cancel a spend request](https://docs.mercury.com/reference/cancelspendrequest.md): Cancel a pending spend request as its requester. Only pending requests can be cancelled.
   - [Deny a spend request](https://docs.mercury.com/reference/denyspendrequest.md): Deny a pending spend request on behalf of the organization. Requires card management permissions and access to the card's funding account for limit requests.
+  - [Get Spend Requests settings](https://docs.mercury.com/reference/getspendrequestsettings.md): Read whether the organization accepts Spend Requests, how many are pending, and the `confirmationVersion` to send when turning them off. Only an active Administrator of the organization can read the…
+  - [Turn Spend Requests on or off](https://docs.mercury.com/reference/setspendrequestsenabled.md): Turn Spend Requests on or off for the organization. Turning them off cancels every pending Spend Request, so send the `confirmationVersion` from the latest `GET /spend/spend-requests/settings`; it is…
 - Statements
   - [Download account statement PDF](https://docs.mercury.com/reference/getstatementpdf.md): Downloads a PDF file for the specified account statement. The response includes a Content-Disposition header for proper file download handling. Returns binary PDF data.
 - Tasks
@@ -239,6 +244,9 @@
 - [Send an international wire](https://docs.mercury.com/recipes/send-an-international-wire.md)
 
 ## Changelog
+- [Notification Settings API now available](https://docs.mercury.com/changelog/notification-settings-api-now-available.md)
+- [Spend Requests API now available](https://docs.mercury.com/changelog/spend-requests-api-now-available.md)
+- [Transactions API: remove a receipt from a transaction](https://docs.mercury.com/changelog/transactions-api-remove-a-receipt.md)
 - [Cards API: Reveal agent card details with a short-lived URL](https://docs.mercury.com/changelog/cards-api-reveal-agent-card-details-with-a-short-lived-url.md)
 - [Create recipients with approval, and the new Approval Requests API](https://docs.mercury.com/changelog/create-recipients-with-approval-and-approval-requests-api.md)
 - [Tasks API now available](https://docs.mercury.com/changelog/tasks-api-now-available.md)
@@ -246,6 +254,3 @@
 - [Transactions API: accounting status](https://docs.mercury.com/changelog/transactions-api-accounting-status-and-new-transaction-types.md)
 - [Send Money API: wire fee options](https://docs.mercury.com/changelog/send-money-api-wire-fee-options-and-new-countries.md)
 - [Books API: programmatic access to your general ledger](https://docs.mercury.com/changelog/books-api-now-available.md)
-- [Invoicing API: product catalog and payment history](https://docs.mercury.com/changelog/invoicing-api-product-catalog-and-payment-history.md)
-- [Receipts API: upload and match receipts](https://docs.mercury.com/changelog/receipts-api-upload-and-match-receipts.md)
-- [Issue single-use cards via API](https://docs.mercury.com/changelog/issue-single-use-cards-via-api.md)

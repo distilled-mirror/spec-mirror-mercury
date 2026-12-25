@@ -71,6 +71,10 @@
       "name": "Merchants"
     },
     {
+      "description": "View and manage your personal notification settings",
+      "name": "Notification Settings"
+    },
+    {
       "description": "OAuth2 authorization endpoints for Mercury API access",
       "name": "OAuth2"
     },
@@ -6516,6 +6520,282 @@
         ]
       }
     },
+    "/notification-settings": {
+      "get": {
+        "description": "Retrieve your personal notification settings in the organization the credential acts for, as shown on Settings > Notifications. A setting must match every filter you send. Mercury adds notification types and categories over time; treat unknown values as new rather than errors.",
+        "operationId": "getNotificationSettings",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "description": "Only return settings of these notification types. Repeat the parameter to send more than one.",
+              "items": {
+                "enum": [
+                  "incomingTransactions",
+                  "outgoingTransactions",
+                  "monthlyCashFlowDigest",
+                  "cashFlowInsights",
+                  "internationalCardTransactions",
+                  "onlineCardPurchases",
+                  "failedCardTransactions",
+                  "failedPayments",
+                  "twoFactorResetRequests",
+                  "paymentApprovalRequests",
+                  "cardRequests",
+                  "cardLimitRequests",
+                  "userInviteRequests",
+                  "userRemovalRequests",
+                  "userPermissionChangeRequests",
+                  "roleChangeRequests",
+                  "userRestoreRequests",
+                  "accessAndAdminRequests",
+                  "checksNeedingApproval",
+                  "spendPolicyExceptionRequests",
+                  "cardUnlockRequests",
+                  "reimbursementUpdates",
+                  "transactionsNeedingDetails",
+                  "weeklyMissingDetailsReminder",
+                  "receiptRequestTexts",
+                  "budgetNearLimit",
+                  "budgetReset",
+                  "budgetResetReminder",
+                  "cardLimitChanges",
+                  "cardLockWarnings",
+                  "spendPolicyExceptionDecisions",
+                  "cardPurchases",
+                  "lowBalance",
+                  "accountingSyncFailures",
+                  "billsReceived",
+                  "billsReadyForReview",
+                  "invoicePaid",
+                  "uncashedChecks",
+                  "commentsOnMyTransactions",
+                  "repliesToMyComments",
+                  "creditBalance",
+                  "creditLimitChanges",
+                  "earlyPaymentReminder",
+                  "autopayOnLowAvailableCredit",
+                  "autopayUsedBackupAccount",
+                  "subscriptionRenewalReminders",
+                  "subscriptionInsufficientBalance",
+                  "thirdPartyAppConnections",
+                  "recipientPaymentDetailsUpdates",
+                  "expensesPendingReview",
+                  "expensesApprovedForPayment",
+                  "reimbursementsSent",
+                  "reimbursementsFailed",
+                  "autoTransferRuleChanges",
+                  "usersAdded"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "description": "Only return settings in these categories. Repeat the parameter to send more than one.",
+              "items": {
+                "enum": [
+                  "cashFlow",
+                  "suspiciousActivity",
+                  "tasksAndApprovals",
+                  "yourSpending",
+                  "accountBalances",
+                  "accounting",
+                  "billPay",
+                  "invoicing",
+                  "checkPayments",
+                  "collaboration",
+                  "creditAccount",
+                  "mercurySubscription",
+                  "thirdPartyIntegrations",
+                  "recipients",
+                  "reimbursements",
+                  "transfers",
+                  "userManagement"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "channel",
+            "required": false,
+            "schema": {
+              "description": "Only return settings that offer at least one of these channels. Repeat the parameter to send more than one. With `enabled`, the same channel must match both filters.",
+              "items": {
+                "enum": [
+                  "email",
+                  "push",
+                  "sms"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "enabled",
+            "required": false,
+            "schema": {
+              "description": "Only return settings with at least one channel that is on (`true`) or off (`false`). With `channel`, only the channels you name are checked.",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "targetType",
+            "required": false,
+            "schema": {
+              "description": "Only return per-account (`account`) or per-card (`card`) settings.",
+              "enum": [
+                "account",
+                "card"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "accountId",
+            "required": false,
+            "schema": {
+              "description": "Only return settings for this account. Use an account ID from `getAccounts`. An ID you have no settings for returns an empty list.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cardId",
+            "required": false,
+            "schema": {
+              "description": "Only return settings for this card. Use a card ID from `listCards`. An ID you have no settings for returns an empty list.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 500,
+              "description": "Maximum number of results to return. Allowed range: 1 to 500. Defaults to 500",
+              "format": "int64",
+              "maximum": 500,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "default": "asc",
+              "description": "Sort order. Can be 'asc' or 'desc'. Defaults to 'asc'",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "start_at",
+            "required": false,
+            "schema": {
+              "description": "Start the page at this setting (inclusive). The cursor is `<type>` for a company-wide setting or `<type>:<targetId>` for an account or card setting. Cannot be combined with start_after or end_before.",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "start_after",
+            "required": false,
+            "schema": {
+              "description": "Start the page after this setting (exclusive). To get the next page, send `page.nextPage` from the previous response. The cursor is `<type>` for a company-wide setting or `<type>:<targetId>` for an account or card setting. Cannot be combined with start_at or end_before.",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "end_before",
+            "required": false,
+            "schema": {
+              "description": "End the page before this setting (exclusive). To get the previous page, send `page.previousPage` from the previous response. The cursor is `<type>` for a company-wide setting or `<type>:<targetId>` for an account or card setting. Cannot be combined with start_at or start_after.",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationSettingsResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `end_before` or `start_after` or `start_at` or `order` or `limit` or `cardId` or `accountId` or `targetType` or `enabled` or `channel` or `category` or `type`"
+          }
+        },
+        "summary": "Get notification settings",
+        "tags": [
+          "Notification Settings"
+        ]
+      },
+      "post": {
+        "description": "Atomically update 1 to 25 distinct `(type, target, channel)` personal notification settings for the credential's user in its organization. Security alerts (`canDisable: false`) can be turned on but not off, and SMS settings are read-only. Turning on `cardPurchases` without a `threshold` notifies on every purchase and replaces any stored threshold, so resend the threshold to keep it. `lowBalance` threshold writes apply only when `enabled: true`. Turning on some settings also ends a pause that covers a group of settings on that channel, which can resume alerts in other categories. The response lists only the settings you sent.",
+        "operationId": "updateNotificationSettings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateNotificationSettingsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateNotificationSettingsResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Validation error (empty or oversized batch, duplicate key, SMS write, disabling a security alert, invalid or inaccessible target, a setting or channel that isn't available, or an invalid or unexpected threshold)."
+          },
+          "403": {
+            "description": "The token is read-only or lacks the `notification_settings:manage` scope, or its member can't change one of these settings or can't use the API."
+          }
+        },
+        "summary": "Update notification settings",
+        "tags": [
+          "Notification Settings"
+        ]
+      }
+    },
     "/oauth2/auth": {
       "get": {
         "description": "Initiates the OAuth2 authorization flow. Redirects the user to Mercury's consent page.",
@@ -9056,6 +9336,91 @@
           }
         },
         "summary": "Create a spend request",
+        "tags": [
+          "Spend Requests"
+        ],
+        "x-business-only": true
+      }
+    },
+    "/spend/spend-requests/settings": {
+      "get": {
+        "description": "Read whether the organization accepts Spend Requests, how many are pending, and the `confirmationVersion` to send when turning them off. Only an active Administrator of the organization can read the setting. The token needs the `spend_requests:read` scope or Read access.",
+        "operationId": "getSpendRequestSettings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiV1SpendRequestSettingsResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "description": "The token's user is not an active Administrator of the organization, or the token lacks the required scope."
+          },
+          "404": {
+            "description": "The Spend Requests settings are not available for this organization."
+          }
+        },
+        "summary": "Get Spend Requests settings",
+        "tags": [
+          "Spend Requests"
+        ],
+        "x-business-only": true
+      },
+      "post": {
+        "description": "Turn Spend Requests on or off for the organization. Turning them off cancels every pending Spend Request, so send the `confirmationVersion` from the latest `GET /spend/spend-requests/settings`; it is required when `enabled` is false. Only an active Administrator of the organization can change the setting. The token needs the `spend_requests:manage` scope or Read and Write access. Missing or stale confirmation versions and blocked approvals change nothing, so a corrected retry may reuse its `Idempotency-Key`. After a server error or timeout, check the original request’s outcome before retrying because the change may have committed.",
+        "operationId": "setSpendRequestsEnabled",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiV1UpdateSpendRequestSettingsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiV1UpdateSpendRequestSettingsResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid `body` or `Idempotency-Key`, or `confirmationVersion` missing when turning Spend Requests off. Sending the current value changes nothing and needs no `confirmationVersion`."
+          },
+          "403": {
+            "description": "The token's user is not an active Administrator of the organization, or the token lacks the required scope."
+          },
+          "404": {
+            "description": "The Spend Requests settings are not available for this organization."
+          },
+          "409": {
+            "description": "The setting or the pending Spend Requests changed since `confirmationVersion` was read, a pending Spend Request is being reviewed, or another request with the same `Idempotency-Key` is still in flight or did not cache its response (retry with the same key while in flight; if the earlier attempt failed with a server error or timed out, check the original request's outcome before retrying with a new key, because the write may have committed)."
+          },
+          "422": {
+            "description": "The `Idempotency-Key` was already used with a different body or by another member."
+          }
+        },
+        "summary": "Turn Spend Requests on or off",
         "tags": [
           "Spend Requests"
         ],
@@ -14510,6 +14875,31 @@
         ],
         "type": "object"
       },
+      "ApiV1SpendRequestSettingsResponse": {
+        "description": " The organization's Spend Requests setting.",
+        "properties": {
+          "confirmationVersion": {
+            "description": " Send this back when turning the setting off. It changes whenever the setting or the pending\n Spend Requests change.",
+            "type": "string"
+          },
+          "enabled": {
+            "description": " Whether members can submit new Spend Requests.",
+            "type": "boolean"
+          },
+          "pendingCount": {
+            "description": " How many pending Spend Requests turning the setting off would cancel.",
+            "maximum": 9223372036854776000,
+            "minimum": -9223372036854776000,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "enabled",
+          "pendingCount",
+          "confirmationVersion"
+        ],
+        "type": "object"
+      },
       "ApiV1SpendRequestsPaginatedResponse": {
         "properties": {
           "page": {
@@ -14677,6 +15067,41 @@
         },
         "required": [
           "memo"
+        ],
+        "type": "object"
+      },
+      "ApiV1UpdateSpendRequestSettingsRequest": {
+        "properties": {
+          "confirmationVersion": {
+            "description": " Required when turning the setting off: the @confirmationVersion@ from reading the settings.",
+            "nullable": true,
+            "type": "string"
+          },
+          "enabled": {
+            "description": " Whether members can submit new Spend Requests. Turning this off cancels every pending Spend Request.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "type": "object"
+      },
+      "ApiV1UpdateSpendRequestSettingsResponse": {
+        "properties": {
+          "cancelledCount": {
+            "description": " How many pending Spend Requests this update cancelled. Zero when the setting already had the\n requested value.",
+            "maximum": 9223372036854776000,
+            "minimum": -9223372036854776000,
+            "type": "integer"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled",
+          "cancelledCount"
         ],
         "type": "object"
       },
@@ -23710,6 +24135,354 @@
         "nullable": true,
         "type": "string"
       },
+      "NotificationCategory": {
+        "enum": [
+          "cashFlow",
+          "suspiciousActivity",
+          "tasksAndApprovals",
+          "yourSpending",
+          "accountBalances",
+          "accounting",
+          "billPay",
+          "invoicing",
+          "checkPayments",
+          "collaboration",
+          "creditAccount",
+          "mercurySubscription",
+          "thirdPartyIntegrations",
+          "recipients",
+          "reimbursements",
+          "transfers",
+          "userManagement"
+        ],
+        "type": "string"
+      },
+      "NotificationChannel": {
+        "enum": [
+          "email",
+          "push",
+          "sms"
+        ],
+        "type": "string"
+      },
+      "NotificationSetting": {
+        "description": " One setting on the page: a notification type, or one account or card of a per-account or per-card type, with\n its channels.",
+        "properties": {
+          "canDisable": {
+            "description": " Whether you can turn the setting off through the API. You can turn a security alert on, but not off.",
+            "type": "boolean"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NotificationCategory"
+              },
+              {
+                "description": " The section of the settings page that the notification type belongs to."
+              }
+            ]
+          },
+          "channels": {
+            "description": " The channels the page offers for the setting, in the page's order.",
+            "items": {
+              "$ref": "#/components/schemas/NotificationSettingChannel"
+            },
+            "type": "array"
+          },
+          "description": {
+            "description": " The setting's description on the page, where it has one.",
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "description": " The setting's label on the page. Labels can change; use the type and target to identify a setting.",
+            "type": "string"
+          },
+          "target": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NotificationSettingTarget"
+              },
+              {
+                "description": " The account or card, for settings that the page shows for each account or card."
+              }
+            ],
+            "nullable": true
+          },
+          "thresholdKind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ThresholdKind"
+              },
+              {
+                "description": " What the threshold measures, for settings that have a threshold."
+              }
+            ],
+            "nullable": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NotificationType"
+              },
+              {
+                "description": " The permanent key of the notification type."
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "category",
+          "name",
+          "canDisable",
+          "channels"
+        ],
+        "type": "object"
+      },
+      "NotificationSettingChannel": {
+        "description": " One channel of a setting, as the settings page shows it.",
+        "properties": {
+          "channel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NotificationChannel"
+              },
+              {
+                "description": " The channel: email, push or SMS."
+              }
+            ]
+          },
+          "enabled": {
+            "description": " Whether the page shows the setting as on for this channel.",
+            "type": "boolean"
+          },
+          "threshold": {
+            "description": " The threshold the page shows, in the unit that the setting's threshold kind names: US dollars, or a percent of\n the credit limit. Absent for settings without a threshold. A card purchases channel that is enabled with no\n threshold notifies on every purchase, of any amount. A low balance threshold update applies only when the same\n update enables the channel.",
+            "multipleOf": 0.01,
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "channel",
+          "enabled"
+        ],
+        "type": "object"
+      },
+      "NotificationSettingTarget": {
+        "description": " The account or the card that a per-account or per-card setting is for.",
+        "properties": {
+          "id": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UUID"
+              },
+              {
+                "description": " The account ID that the accounts API returns, or the card ID that the cards API returns."
+              }
+            ]
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NotificationTargetType"
+              },
+              {
+                "description": " Whether the setting is for an account or a card."
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "type": "object"
+      },
+      "NotificationSettingUpdate": {
+        "description": " One notification setting change to apply on a single channel.",
+        "properties": {
+          "channel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NotificationChannel"
+              },
+              {
+                "description": " The channel to change (`email` or `push`). SMS settings are read-only through the API."
+              }
+            ]
+          },
+          "enabled": {
+            "description": " Whether to turn the channel on or off. Security alerts (`canDisable: false`) can be turned on, not off.",
+            "type": "boolean"
+          },
+          "target": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NotificationSettingTarget"
+              },
+              {
+                "description": " Required for per-account (`lowBalance`) and per-card (`cardPurchases`) settings; omit for company-wide settings."
+              }
+            ],
+            "nullable": true
+          },
+          "threshold": {
+            "description": " Optional threshold in the unit named by `thresholdKind`: US dollars for `minimumAmountUsd` or\n `balanceBelowUsd`, or a percentage (0 to 100) for `percentOfCreditLimit`. For `cardPurchases`, leaving\n it out with `enabled: true` notifies on every purchase and replaces any stored threshold; leaving it out with\n `enabled: false` keeps the stored threshold.\n For `lowBalance`, threshold writes apply only when `enabled: true`.",
+            "multipleOf": 0.01,
+            "nullable": true,
+            "type": "number"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NotificationType"
+              },
+              {
+                "description": " The permanent key of the notification type to change."
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "channel",
+          "enabled"
+        ],
+        "type": "object"
+      },
+      "NotificationSettingsAppliesTo": {
+        "description": " The person and the company these settings belong to. Settings are per person and per company.",
+        "properties": {
+          "organizationId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UUID"
+              }
+            ]
+          },
+          "userId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserId"
+              }
+            ]
+          }
+        },
+        "required": [
+          "userId",
+          "organizationId"
+        ],
+        "type": "object"
+      },
+      "NotificationSettingsResponse": {
+        "description": " One page of your notification settings in one company, as the notification settings page shows them.",
+        "properties": {
+          "appliesTo": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NotificationSettingsAppliesTo"
+              },
+              {
+                "description": " The person and the company these settings belong to."
+              }
+            ]
+          },
+          "page": {
+            "description": " Cursors for the next and previous pages of results.",
+            "properties": {
+              "nextPage": {
+                "type": "string"
+              },
+              "previousPage": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "settings": {
+            "description": " The settings on this page of results.",
+            "items": {
+              "$ref": "#/components/schemas/NotificationSetting"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "appliesTo",
+          "settings",
+          "page"
+        ],
+        "type": "object"
+      },
+      "NotificationTargetType": {
+        "enum": [
+          "account",
+          "card"
+        ],
+        "type": "string"
+      },
+      "NotificationType": {
+        "enum": [
+          "incomingTransactions",
+          "outgoingTransactions",
+          "monthlyCashFlowDigest",
+          "cashFlowInsights",
+          "internationalCardTransactions",
+          "onlineCardPurchases",
+          "failedCardTransactions",
+          "failedPayments",
+          "twoFactorResetRequests",
+          "paymentApprovalRequests",
+          "cardRequests",
+          "cardLimitRequests",
+          "userInviteRequests",
+          "userRemovalRequests",
+          "userPermissionChangeRequests",
+          "roleChangeRequests",
+          "userRestoreRequests",
+          "accessAndAdminRequests",
+          "checksNeedingApproval",
+          "spendPolicyExceptionRequests",
+          "cardUnlockRequests",
+          "reimbursementUpdates",
+          "transactionsNeedingDetails",
+          "weeklyMissingDetailsReminder",
+          "receiptRequestTexts",
+          "budgetNearLimit",
+          "budgetReset",
+          "budgetResetReminder",
+          "cardLimitChanges",
+          "cardLockWarnings",
+          "spendPolicyExceptionDecisions",
+          "cardPurchases",
+          "lowBalance",
+          "accountingSyncFailures",
+          "billsReceived",
+          "billsReadyForReview",
+          "invoicePaid",
+          "uncashedChecks",
+          "commentsOnMyTransactions",
+          "repliesToMyComments",
+          "creditBalance",
+          "creditLimitChanges",
+          "earlyPaymentReminder",
+          "autopayOnLowAvailableCredit",
+          "autopayUsedBackupAccount",
+          "subscriptionRenewalReminders",
+          "subscriptionInsufficientBalance",
+          "thirdPartyAppConnections",
+          "recipientPaymentDetailsUpdates",
+          "expensesPendingReview",
+          "expensesApprovedForPayment",
+          "reimbursementsSent",
+          "reimbursementsFailed",
+          "autoTransferRuleChanges",
+          "usersAdded"
+        ],
+        "type": "string"
+      },
       "OAuth2TokenRequest": {
         "properties": {
           "code": {
@@ -25722,6 +26495,14 @@
         ],
         "type": "string"
       },
+      "ThresholdKind": {
+        "enum": [
+          "minimumAmountUsd",
+          "balanceBelowUsd",
+          "percentOfCreditLimit"
+        ],
+        "type": "string"
+      },
       "Transaction": {
         "properties": {
           "accountId": {
@@ -27701,6 +28482,49 @@
             "nullable": true
           }
         },
+        "type": "object"
+      },
+      "UpdateNotificationSettingsRequest": {
+        "description": " Batch request to update 1 to 25 distinct `(type, target, channel)` notification settings atomically.",
+        "properties": {
+          "updates": {
+            "description": " The 1 to 25 distinct settings to update atomically.",
+            "items": {
+              "$ref": "#/components/schemas/NotificationSettingUpdate"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "updates"
+        ],
+        "type": "object"
+      },
+      "UpdateNotificationSettingsResponse": {
+        "description": " The updated notification settings after applying a batch write.",
+        "properties": {
+          "appliesTo": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NotificationSettingsAppliesTo"
+              },
+              {
+                "description": " The person and the company these settings belong to."
+              }
+            ]
+          },
+          "settings": {
+            "description": " The updated settings, sorted by cursor. Absent when the changes were saved but could not be read back; get the\n settings again to see them.",
+            "items": {
+              "$ref": "#/components/schemas/NotificationSetting"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "appliesTo"
+        ],
         "type": "object"
       },
       "UpdateWebhookParams": {
