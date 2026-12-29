@@ -10062,7 +10062,7 @@
             "description": "The token is read-only or lacks the `transactions:update` scope (`receipts:manage` alone is insufficient), or its member can't edit this transaction."
           },
           "404": {
-            "description": "The receipt attachment link wasn't found. This includes organizations where receipt removal is disabled, another organization's transaction, an attachment owned by another member (admins can't remove another member's receipt), a transaction that doesn't link to that attachment, or a receipt already removed."
+            "description": "The receipt attachment link wasn't found. This includes another organization's transaction, an attachment owned by another member (admins can't remove another member's receipt), a transaction that doesn't link to that attachment, or a receipt already removed."
           },
           "422": {
             "description": "The attachment isn't a receipt (for example, a bill or other file). Only receipt attachments can be removed through this endpoint."

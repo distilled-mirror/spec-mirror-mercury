@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-22T16:34:37.000Z
+updatedAt: 2026-12-28T16:37:33.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -62,7 +62,7 @@ Remove a receipt attachment from a transaction, whether attached manually or aut
             "description": "The token is read-only or lacks the `transactions:update` scope (`receipts:manage` alone is insufficient), or its member can't edit this transaction."
           },
           "404": {
-            "description": "The receipt attachment link wasn't found. This includes organizations where receipt removal is disabled, another organization's transaction, an attachment owned by another member (admins can't remove another member's receipt), a transaction that doesn't link to that attachment, or a receipt already removed."
+            "description": "The receipt attachment link wasn't found. This includes another organization's transaction, an attachment owned by another member (admins can't remove another member's receipt), a transaction that doesn't link to that attachment, or a receipt already removed."
           },
           "422": {
             "description": "The attachment isn't a receipt (for example, a bill or other file). Only receipt attachments can be removed through this endpoint."
