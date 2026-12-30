@@ -1590,7 +1590,7 @@
     },
     "/attachments": {
       "post": {
-        "description": "Request a presigned URL to upload a file, such as a receipt, to attach to a transaction. Upload the file with an HTTP PUT request to uploadUrl within five minutes, then attach it with attachUploadToTransaction. Mercury does not match the file to a transaction on its own. For 24 hours, a replay by the same member with the same Idempotency-Key and file name, ignoring any directories, returns the same attachment with a fresh upload URL, until the attachment is attached or deleted. The token needs the `transactions:update` scope or Read and Write access.",
+        "description": "Request a presigned URL to upload a file, such as a receipt, to attach to a transaction or a reimbursement. Upload the file with an HTTP PUT request to uploadUrl within five minutes, then attach it to a transaction with attachUploadToTransaction or pass attachmentId in attachmentIds when calling createReimbursement. Mercury does not match the file to a transaction on its own. For 24 hours, a replay by the same member with the same Idempotency-Key and file name, ignoring any directories, returns the same attachment with a fresh upload URL, until the attachment is attached to a transaction or deleted. The token needs the `transactions:update` scope or Read and Write access.",
         "operationId": "createAttachmentUploadUrl",
         "parameters": [
           {
@@ -8764,7 +8764,7 @@
         "x-business-only": true
       },
       "post": {
-        "description": "Submit a new reimbursement as the token's user. Only that user can edit or cancel it. Returns the new reimbursement id.",
+        "description": "Submit a new reimbursement as the token's user. Only that user can edit or cancel it. Returns the new reimbursement id.\n\nTo attach receipts, request an upload URL for each file with createAttachmentUploadUrl (which requires the `transactions:update` scope or Read and Write access), upload the file, then pass each `attachmentId` in `attachmentIds`. An organization’s policy can require a receipt and block a reimbursement without one with a 422.",
         "operationId": "createReimbursement",
         "parameters": [
           {
@@ -8798,7 +8798,22 @@
             "description": ""
           },
           "400": {
-            "description": "Invalid `body` or `Idempotency-Key`"
+            "description": "The request body is invalid, an attachment’s file hasn’t been uploaded to its `uploadUrl` yet, the uploaded file is empty, or Mercury couldn’t read the uploaded file’s size, in which case upload it again."
+          },
+          "403": {
+            "description": "The token lacks the `reimbursements:manage` scope, its member cannot submit reimbursements, or reimbursements are not enabled for this organization."
+          },
+          "404": {
+            "description": "The category or an attachment wasn’t found. This includes another member’s, another organization’s, a deleted, a confirmed, or a web-session attachment."
+          },
+          "409": {
+            "description": "A request with this Idempotency-Key is still being processed or failed. Retry with a new Idempotency-Key."
+          },
+          "413": {
+            "description": "An uploaded file is larger than 32 MB."
+          },
+          "422": {
+            "description": "The organization’s policy blocks the reimbursement, for example because it requires a receipt; the amount or currency isn’t valid; `attachmentIds` has more than 10 IDs; or the Idempotency-Key was already used with a different request or by another member."
           }
         },
         "summary": "Create a reimbursement",
@@ -8846,7 +8861,7 @@
         "x-business-only": true
       },
       "put": {
-        "description": "Replace the fields of an existing reimbursement. Only reimbursements still in review can be edited.",
+        "description": "Replace the fields of an existing reimbursement. Only reimbursements still in review can be edited. Existing attachments are kept.",
         "operationId": "updateReimbursement",
         "parameters": [
           {
@@ -8872,7 +8887,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ApiV1CreateReimbursementRequest"
+                "$ref": "#/components/schemas/ApiV1UpdateReimbursementRequest"
               }
             }
           },
@@ -13679,7 +13694,7 @@
         "type": "object"
       },
       "ApiV1AttachmentUploadUrlResponse": {
-        "description": " The new attachment and the presigned URL to upload its file to. Upload the file with an HTTP\n @PUT@ request to @uploadUrl@, then attach it to a transaction. Mercury does not try to match the\n file to a transaction.",
+        "description": " The new attachment and the presigned URL to upload its file to. Upload the file with an HTTP\n @PUT@ request to @uploadUrl@, then attach it to a transaction or pass @attachmentId@ when\n creating a reimbursement. Mercury does not try to match the file to a transaction.",
         "properties": {
           "attachmentId": {
             "allOf": [
@@ -13932,6 +13947,14 @@
             "description": " The positive amount spent.",
             "multipleOf": 0.01,
             "type": "number"
+          },
+          "attachmentIds": {
+            "description": " Receipt files, in the order to show them: up to 10 `attachmentId` values from createAttachmentUploadUrl. Upload each file first. Omit for no attachments.",
+            "items": {
+              "$ref": "#/components/schemas/AttachmentId"
+            },
+            "nullable": true,
+            "type": "array"
           },
           "categoryId": {
             "allOf": [
@@ -15017,6 +15040,63 @@
             "nullable": true
           }
         },
+        "type": "object"
+      },
+      "ApiV1UpdateReimbursementRequest": {
+        "description": " Replace the editable fields of a reimbursement. Existing attachments are kept.",
+        "properties": {
+          "amount": {
+            "description": " The positive amount spent.",
+            "multipleOf": 0.01,
+            "type": "number"
+          },
+          "categoryId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CategoryId"
+              }
+            ],
+            "nullable": true
+          },
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CurrencyCode"
+              },
+              {
+                "description": " The currency the money was spent in (e.g. \"USD\")."
+              }
+            ]
+          },
+          "datePaidFor": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Day"
+              },
+              {
+                "description": " When the money was actually spent."
+              }
+            ]
+          },
+          "merchantName": {
+            "description": " Where the money was spent, e.g. \"Starbucks\".",
+            "maxLength": 299,
+            "minLength": 1,
+            "type": "string"
+          },
+          "notes": {
+            "maxLength": 5000,
+            "minLength": 1,
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "currency",
+          "datePaidFor",
+          "merchantName"
+        ],
         "type": "object"
       },
       "ApiV1UpdateSpendRequestRequest": {

@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-12-08T20:14:50.000Z
+updatedAt: 2026-12-29T19:24:10.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # Request an attachment upload URL
 
-Request a presigned URL to upload a file, such as a receipt, to attach to a transaction. Upload the file with an HTTP PUT request to uploadUrl within five minutes, then attach it with attachUploadToTransaction. Mercury does not match the file to a transaction on its own. For 24 hours, a replay by the same member with the same Idempotency-Key and file name, ignoring any directories, returns the same attachment with a fresh upload URL, until the attachment is attached or deleted. The token needs the `transactions:update` scope or Read and Write access.
+Request a presigned URL to upload a file, such as a receipt, to attach to a transaction or a reimbursement. Upload the file with an HTTP PUT request to uploadUrl within five minutes, then attach it to a transaction with attachUploadToTransaction or pass attachmentId in attachmentIds when calling createReimbursement. Mercury does not match the file to a transaction on its own. For 24 hours, a replay by the same member with the same Idempotency-Key and file name, ignoring any directories, returns the same attachment with a fresh upload URL, until the attachment is attached to a transaction or deleted. The token needs the `transactions:update` scope or Read and Write access.
 
 # OpenAPI definition
 
@@ -30,7 +30,7 @@ Request a presigned URL to upload a file, such as a receipt, to attach to a tran
         "type": "object"
       },
       "ApiV1AttachmentUploadUrlResponse": {
-        "description": " The new attachment and the presigned URL to upload its file to. Upload the file with an HTTP\n @PUT@ request to @uploadUrl@, then attach it to a transaction. Mercury does not try to match the\n file to a transaction.",
+        "description": " The new attachment and the presigned URL to upload its file to. Upload the file with an HTTP\n @PUT@ request to @uploadUrl@, then attach it to a transaction or pass @attachmentId@ when\n creating a reimbursement. Mercury does not try to match the file to a transaction.",
         "properties": {
           "attachmentId": {
             "allOf": [
@@ -73,7 +73,7 @@ Request a presigned URL to upload a file, such as a receipt, to attach to a tran
   "paths": {
     "/attachments": {
       "post": {
-        "description": "Request a presigned URL to upload a file, such as a receipt, to attach to a transaction. Upload the file with an HTTP PUT request to uploadUrl within five minutes, then attach it with attachUploadToTransaction. Mercury does not match the file to a transaction on its own. For 24 hours, a replay by the same member with the same Idempotency-Key and file name, ignoring any directories, returns the same attachment with a fresh upload URL, until the attachment is attached or deleted. The token needs the `transactions:update` scope or Read and Write access.",
+        "description": "Request a presigned URL to upload a file, such as a receipt, to attach to a transaction or a reimbursement. Upload the file with an HTTP PUT request to uploadUrl within five minutes, then attach it to a transaction with attachUploadToTransaction or pass attachmentId in attachmentIds when calling createReimbursement. Mercury does not match the file to a transaction on its own. For 24 hours, a replay by the same member with the same Idempotency-Key and file name, ignoring any directories, returns the same attachment with a fresh upload URL, until the attachment is attached to a transaction or deleted. The token needs the `transactions:update` scope or Read and Write access.",
         "operationId": "createAttachmentUploadUrl",
         "parameters": [
           {

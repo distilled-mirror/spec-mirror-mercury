@@ -30,6 +30,7 @@ The response holds the URL and the time it stops working:
 
 * Call it on the standard API host, `https://api.mercury.com/api/v1`, not the Vault host.
 * It takes an API token or OAuth2 token with the same permission as the Vault reveal endpoint.
+* The token must belong to the cardholder. Another member's token cannot reveal the card.
 * The URL expires about a minute after it's issued, at `expiresAt`. Request a new one each time you need the card details.
 * It works for agent cards only. Other cards return `403`.
 

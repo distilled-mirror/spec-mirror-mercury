@@ -3,9 +3,9 @@
   "count": 212,
   "pages": [
     {
-      "page": "https://docs.mercury.com/changelog/books-api-now-available",
-      "markdown": "https://docs.mercury.com/changelog/books-api-now-available.md",
-      "file": "changelog/books-api-now-available.md"
+      "page": "https://docs.mercury.com/changelog/books-api-tags-tag-groups-and-undo-close",
+      "markdown": "https://docs.mercury.com/changelog/books-api-tags-tag-groups-and-undo-close.md",
+      "file": "changelog/books-api-tags-tag-groups-and-undo-close.md"
     },
     {
       "page": "https://docs.mercury.com/changelog/cards-api-reveal-agent-card-details-with-a-short-lived-url",
@@ -13,9 +13,9 @@
       "file": "changelog/cards-api-reveal-agent-card-details-with-a-short-lived-url.md"
     },
     {
-      "page": "https://docs.mercury.com/changelog/create-recipients-with-approval-and-approval-requests-api",
-      "markdown": "https://docs.mercury.com/changelog/create-recipients-with-approval-and-approval-requests-api.md",
-      "file": "changelog/create-recipients-with-approval-and-approval-requests-api.md"
+      "page": "https://docs.mercury.com/changelog/invoicing-api-currency-service-period-balances-links-and-reminders",
+      "markdown": "https://docs.mercury.com/changelog/invoicing-api-currency-service-period-balances-links-and-reminders.md",
+      "file": "changelog/invoicing-api-currency-service-period-balances-links-and-reminders.md"
     },
     {
       "page": "https://docs.mercury.com/changelog/notification-settings-api-now-available",
@@ -23,14 +23,14 @@
       "file": "changelog/notification-settings-api-now-available.md"
     },
     {
-      "page": "https://docs.mercury.com/changelog/reimbursements-api-now-available",
-      "markdown": "https://docs.mercury.com/changelog/reimbursements-api-now-available.md",
-      "file": "changelog/reimbursements-api-now-available.md"
+      "page": "https://docs.mercury.com/changelog/reimbursements-api-receipt-attachments",
+      "markdown": "https://docs.mercury.com/changelog/reimbursements-api-receipt-attachments.md",
+      "file": "changelog/reimbursements-api-receipt-attachments.md"
     },
     {
-      "page": "https://docs.mercury.com/changelog/send-money-api-wire-fee-options-and-new-countries",
-      "markdown": "https://docs.mercury.com/changelog/send-money-api-wire-fee-options-and-new-countries.md",
-      "file": "changelog/send-money-api-wire-fee-options-and-new-countries.md"
+      "page": "https://docs.mercury.com/changelog/send-money-requests-list-and-cancel",
+      "markdown": "https://docs.mercury.com/changelog/send-money-requests-list-and-cancel.md",
+      "file": "changelog/send-money-requests-list-and-cancel.md"
     },
     {
       "page": "https://docs.mercury.com/changelog/spend-requests-api-now-available",
@@ -38,14 +38,14 @@
       "file": "changelog/spend-requests-api-now-available.md"
     },
     {
-      "page": "https://docs.mercury.com/changelog/tasks-api-now-available",
-      "markdown": "https://docs.mercury.com/changelog/tasks-api-now-available.md",
-      "file": "changelog/tasks-api-now-available.md"
+      "page": "https://docs.mercury.com/changelog/transactions-api-bulk-set-category-and-uncategorized-filter",
+      "markdown": "https://docs.mercury.com/changelog/transactions-api-bulk-set-category-and-uncategorized-filter.md",
+      "file": "changelog/transactions-api-bulk-set-category-and-uncategorized-filter.md"
     },
     {
-      "page": "https://docs.mercury.com/changelog/transactions-api-accounting-status-and-new-transaction-types",
-      "markdown": "https://docs.mercury.com/changelog/transactions-api-accounting-status-and-new-transaction-types.md",
-      "file": "changelog/transactions-api-accounting-status-and-new-transaction-types.md"
+      "page": "https://docs.mercury.com/changelog/transactions-api-merchant-card-gl-allocations-and-filters",
+      "markdown": "https://docs.mercury.com/changelog/transactions-api-merchant-card-gl-allocations-and-filters.md",
+      "file": "changelog/transactions-api-merchant-card-gl-allocations-and-filters.md"
     },
     {
       "page": "https://docs.mercury.com/changelog/transactions-api-remove-a-receipt",

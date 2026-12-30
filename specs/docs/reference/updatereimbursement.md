@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-12-07T15:02:57.000Z
+updatedAt: 2026-12-29T19:24:10.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # Update a reimbursement
 
-Replace the fields of an existing reimbursement. Only reimbursements still in review can be edited.
+Replace the fields of an existing reimbursement. Only reimbursements still in review can be edited. Existing attachments are kept.
 
 # OpenAPI definition
 
@@ -14,8 +14,24 @@ Replace the fields of an existing reimbursement. Only reimbursements still in re
 {
   "components": {
     "schemas": {
-      "ApiV1CreateReimbursementRequest": {
-        "description": " Create a reimbursement (a regular, non-mileage expense).",
+      "ApiV1CreateReimbursementResponse": {
+        "description": " The stable id of a freshly created reimbursement; GET it for the full view.",
+        "properties": {
+          "id": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExpenseId"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "ApiV1UpdateReimbursementRequest": {
+        "description": " Replace the editable fields of a reimbursement. Existing attachments are kept.",
         "properties": {
           "amount": {
             "description": " The positive amount spent.",
@@ -71,22 +87,6 @@ Replace the fields of an existing reimbursement. Only reimbursements still in re
         ],
         "type": "object"
       },
-      "ApiV1CreateReimbursementResponse": {
-        "description": " The stable id of a freshly created reimbursement; GET it for the full view.",
-        "properties": {
-          "id": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ExpenseId"
-              }
-            ]
-          }
-        },
-        "required": [
-          "id"
-        ],
-        "type": "object"
-      },
       "CategoryId": {
         "description": "ID for the category",
         "format": "uuid",
@@ -123,7 +123,7 @@ Replace the fields of an existing reimbursement. Only reimbursements still in re
   "paths": {
     "/spend/reimbursements/{reimbursementId}": {
       "put": {
-        "description": "Replace the fields of an existing reimbursement. Only reimbursements still in review can be edited.",
+        "description": "Replace the fields of an existing reimbursement. Only reimbursements still in review can be edited. Existing attachments are kept.",
         "operationId": "updateReimbursement",
         "parameters": [
           {
@@ -149,7 +149,7 @@ Replace the fields of an existing reimbursement. Only reimbursements still in re
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ApiV1CreateReimbursementRequest"
+                "$ref": "#/components/schemas/ApiV1UpdateReimbursementRequest"
               }
             }
           },

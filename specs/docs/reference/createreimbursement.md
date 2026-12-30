@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-07T15:02:57.000Z
+updatedAt: 2026-12-29T19:24:10.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -7,6 +7,8 @@ agentTools:
 # Create a reimbursement
 
 Submit a new reimbursement as the token's user. Only that user can edit or cancel it. Returns the new reimbursement id.
+
+To attach receipts, request an upload URL for each file with createAttachmentUploadUrl (which requires the `transactions:update` scope or Read and Write access), upload the file, then pass each `attachmentId` in `attachmentIds`. An organization’s policy can require a receipt and block a reimbursement without one with a 422.
 
 # OpenAPI definition
 
@@ -21,6 +23,14 @@ Submit a new reimbursement as the token's user. Only that user can edit or cance
             "description": " The positive amount spent.",
             "multipleOf": 0.01,
             "type": "number"
+          },
+          "attachmentIds": {
+            "description": " Receipt files, in the order to show them: up to 10 `attachmentId` values from createAttachmentUploadUrl. Upload each file first. Omit for no attachments.",
+            "items": {
+              "$ref": "#/components/schemas/AttachmentId"
+            },
+            "nullable": true,
+            "type": "array"
           },
           "categoryId": {
             "allOf": [
@@ -87,6 +97,11 @@ Submit a new reimbursement as the token's user. Only that user can edit or cance
         ],
         "type": "object"
       },
+      "AttachmentId": {
+        "description": "ID for the attachment.",
+        "format": "uuid",
+        "type": "string"
+      },
       "CategoryId": {
         "description": "ID for the category",
         "format": "uuid",
@@ -123,7 +138,7 @@ Submit a new reimbursement as the token's user. Only that user can edit or cance
   "paths": {
     "/spend/reimbursements": {
       "post": {
-        "description": "Submit a new reimbursement as the token's user. Only that user can edit or cancel it. Returns the new reimbursement id.",
+        "description": "Submit a new reimbursement as the token's user. Only that user can edit or cancel it. Returns the new reimbursement id.\n\nTo attach receipts, request an upload URL for each file with createAttachmentUploadUrl (which requires the `transactions:update` scope or Read and Write access), upload the file, then pass each `attachmentId` in `attachmentIds`. An organization’s policy can require a receipt and block a reimbursement without one with a 422.",
         "operationId": "createReimbursement",
         "parameters": [
           {
@@ -157,7 +172,22 @@ Submit a new reimbursement as the token's user. Only that user can edit or cance
             "description": ""
           },
           "400": {
-            "description": "Invalid `body` or `Idempotency-Key`"
+            "description": "The request body is invalid, an attachment’s file hasn’t been uploaded to its `uploadUrl` yet, the uploaded file is empty, or Mercury couldn’t read the uploaded file’s size, in which case upload it again."
+          },
+          "403": {
+            "description": "The token lacks the `reimbursements:manage` scope, its member cannot submit reimbursements, or reimbursements are not enabled for this organization."
+          },
+          "404": {
+            "description": "The category or an attachment wasn’t found. This includes another member’s, another organization’s, a deleted, a confirmed, or a web-session attachment."
+          },
+          "409": {
+            "description": "A request with this Idempotency-Key is still being processed or failed. Retry with a new Idempotency-Key."
+          },
+          "413": {
+            "description": "An uploaded file is larger than 32 MB."
+          },
+          "422": {
+            "description": "The organization’s policy blocks the reimbursement, for example because it requires a receipt; the amount or currency isn’t valid; `attachmentIds` has more than 10 IDs; or the Idempotency-Key was already used with a different request or by another member."
           }
         },
         "summary": "Create a reimbursement",
