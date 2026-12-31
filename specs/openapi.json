@@ -425,7 +425,7 @@
             "name": "start",
             "required": false,
             "schema": {
-              "description": "Earliest date to filter transactions. If not provided, defaults to 30 days before the current date. Format: YYYY-MM-DD or ISO 8601 string",
+              "description": "Earliest date to filter transactions. If not provided, defaults to 30 days before the current date. Format: YYYY-MM-DD or an ISO 8601 timestamp with Z or a numeric timezone offset such as -05:00 (URL-encode + as %2B in query strings).",
               "type": "string"
             }
           },
@@ -434,7 +434,7 @@
             "name": "end",
             "required": false,
             "schema": {
-              "description": "Latest date to filter transactions. If not provided, defaults to the current date. Format: YYYY-MM-DD or ISO 8601 string",
+              "description": "Latest date to filter transactions. If not provided, defaults to the current date. Format: YYYY-MM-DD or an ISO 8601 timestamp with Z or a numeric timezone offset such as -05:00 (URL-encode + as %2B in query strings).",
               "type": "string"
             }
           },
@@ -504,6 +504,47 @@
             "required": false,
             "schema": {
               "description": "Name of mercuryCategory you want to filter on. Merchant Type in the UI.",
+              "enum": [
+                "Other",
+                "Advertising",
+                "Airlines",
+                "AlcoholAndBars",
+                "BooksAndNewspaper",
+                "CarRental",
+                "Charity",
+                "Clothing",
+                "Conferences",
+                "Education",
+                "Electronics",
+                "Entertainment",
+                "FacilitiesExpenses",
+                "Fees",
+                "FoodDelivery",
+                "FuelAndGas",
+                "Gambling",
+                "GovernmentServices",
+                "Grocery",
+                "GroundTransportation",
+                "Insurance",
+                "InternetAndTelephone",
+                "Legal",
+                "Lodging",
+                "Medical",
+                "Memberships",
+                "OfficeSupplies",
+                "OtherTravel",
+                "Parking",
+                "Political",
+                "ProfessionalServices",
+                "Restaurants",
+                "Retail",
+                "RideshareAndTaxis",
+                "Shipping",
+                "Software",
+                "Taxes",
+                "Utilities",
+                "VehicleExpenses"
+              ],
               "type": "string"
             }
           },
@@ -3826,7 +3867,7 @@
     },
     "/books/line-entries": {
       "get": {
-        "description": "Returns line-level general ledger (GL) activity for a date range. Each line entry is one debit or credit posted by a journal entry to one ledger, i.e. a general ledger account in the organization's chart of accounts. Each line entry includes its ledger ID and name, its journal entry ID and description, when it was posted, its amount and whether it is a debit or a credit, its own description, its opposing ledger IDs (the ledgers on the other side of the journal entry, e.g. the bank account that paid an expense), and its tags. startDate and endDate are required. Filter with ledgerIds to read activity in specific accounts (omit it to search every ledger), with opposingLedgerIds to find lines whose other side hit specific accounts, and with debitCredit, minAmount, and maxAmount. Results are paginated: pass a response's nextPageToken as pageToken to fetch the next page. To discover ledger IDs, use getBooksLedgers; to read one ledger, use getBooksLedger; to read whole journal entries with all of their lines, use getBooksJournalEntries.",
+        "description": "Returns line-level general ledger (GL) activity for a date range. Each line entry is one debit or credit posted by a journal entry to one ledger, i.e. a general ledger account in the organization's chart of accounts. Each line entry includes its ledger ID and name, its journal entry ID and description, when it was posted, its amount and whether it is a debit or a credit, its own description, its opposing ledger IDs (the ledgers on the other side of the journal entry, e.g. the bank account that paid an expense), and its tags. startDate and endDate are required. Filter with ledgerIds to read activity in specific accounts (omit it to search every ledger), with opposingLedgerIds to find lines whose other side hit specific accounts, and with debitCredit, minAmount, and maxAmount. Results are paginated: pass a response's nextPageToken as pageToken to fetch the next page. To discover ledger IDs, use getBooksLedgers; to read one ledger, use getBooksLedger; to read whole journal entries with all of their lines, use listBooksJournalEntries.",
         "operationId": "getBooksLineEntries",
         "parameters": [
           {
@@ -9479,7 +9520,7 @@
         "x-business-only": true
       },
       "post": {
-        "description": "Update the mutable fields of a pending spend request. Only pending requests can be edited. Omitting `duration` keeps the stored duration. For card requests, resend `amount` to keep the requested spending limit; omitting `amount` or sending `null` clears the stored limit. For limit requests, `amount` is required and is the requested new total spending limit on `cardLimit`-funded cards or the requested additional budget allocation increase on `budgets`-funded cards.",
+        "description": "Update the mutable fields of a pending spend request. Only pending requests can be edited. Omitting `duration` keeps the stored duration. For card requests, resend `amount` to keep the requested spending limit; omitting `amount` or sending `null` clears the stored limit. For limit requests, `amount` is required and is the requested new total spending limit on `cardLimit`-funded cards or the requested additional budget allocation increase on `budgets`-funded cards. When `extendsTemporaryLimit` is true, the request asks only for more time on the card's temporary limit: only `memo` and `expirationDate` can change, so resend the current `amount`.",
         "operationId": "updateSpendRequest",
         "parameters": [
           {
@@ -9528,7 +9569,7 @@
             "description": "`spendRequestId` not found"
           },
           "409": {
-            "description": "The spend request is no longer pending, is held by an in-progress approval, or targets a shared budget (do not retry); or another request with the same `Idempotency-Key` is still in flight or did not cache its response (retry with the same key while in flight; if the earlier attempt failed with a server error or timed out, check the original request's outcome before retrying with a new key, because the write may have committed)."
+            "description": "The spend request is no longer pending, is held by an in-progress approval, targets a shared budget, or extends a temporary limit that has changed or can't be extended (do not retry); or another request with the same `Idempotency-Key` is still in flight or did not cache its response (retry with the same key while in flight; if the earlier attempt failed with a server error or timed out, check the original request's outcome before retrying with a new key, because the write may have committed)."
           },
           "422": {
             "description": "The requested limit is not greater than the card's current limit or exceeds the maximum storable amount, or the Idempotency-Key was reused with a different request payload or user."
@@ -10161,7 +10202,7 @@
             "name": "start",
             "required": false,
             "schema": {
-              "description": "Earliest createdAt date to filter for. If not provided, it defaults to the date of your first transaction. Format: YYYY-MM-DD or an ISO 8601 string. Please note that your Mercury transactions on your Dashboard might have their postedAt date displayed, as opposed to createdAt",
+              "description": "Earliest createdAt date to filter for. If not provided, it defaults to the date of your first transaction. Format: YYYY-MM-DD or an ISO 8601 timestamp with Z or a numeric timezone offset such as -05:00 (URL-encode + as %2B in query strings). Please note that your Mercury transactions on your Dashboard might have their postedAt date displayed, as opposed to createdAt",
               "type": "string"
             }
           },
@@ -10170,7 +10211,7 @@
             "name": "end",
             "required": false,
             "schema": {
-              "description": "Latest createdAt date to filter for. If it’s not provided, it defaults to current day. Format: YYYY-MM-DD or an ISO 8601 string. Please note that your Mercury transactions on your Dashboard might have their postedAt date displayed, as opposed to createdAt",
+              "description": "Latest createdAt date to filter for. If it’s not provided, it defaults to current day. Format: YYYY-MM-DD or an ISO 8601 timestamp with Z or a numeric timezone offset such as -05:00 (URL-encode + as %2B in query strings). Please note that your Mercury transactions on your Dashboard might have their postedAt date displayed, as opposed to createdAt",
               "type": "string"
             }
           },
@@ -10179,7 +10220,7 @@
             "name": "postedStart",
             "required": false,
             "schema": {
-              "description": "Earliest postedAt date to filter for. Format: YYYY-MM-DD or an ISO 8601 string",
+              "description": "Earliest postedAt date to filter for. Format: YYYY-MM-DD or an ISO 8601 timestamp with Z or a numeric timezone offset such as -05:00 (URL-encode + as %2B in query strings).",
               "type": "string"
             }
           },
@@ -10188,7 +10229,7 @@
             "name": "postedEnd",
             "required": false,
             "schema": {
-              "description": "Latest postedAt date to filter for. Format: YYYY-MM-DD or an ISO 8601 string",
+              "description": "Latest postedAt date to filter for. Format: YYYY-MM-DD or an ISO 8601 timestamp with Z or a numeric timezone offset such as -05:00 (URL-encode + as %2B in query strings).",
               "type": "string"
             }
           },
@@ -10221,6 +10262,47 @@
             "required": false,
             "schema": {
               "description": "Name of mercuryCategory you want to filter on. Merchant Type in the UI.",
+              "enum": [
+                "Other",
+                "Advertising",
+                "Airlines",
+                "AlcoholAndBars",
+                "BooksAndNewspaper",
+                "CarRental",
+                "Charity",
+                "Clothing",
+                "Conferences",
+                "Education",
+                "Electronics",
+                "Entertainment",
+                "FacilitiesExpenses",
+                "Fees",
+                "FoodDelivery",
+                "FuelAndGas",
+                "Gambling",
+                "GovernmentServices",
+                "Grocery",
+                "GroundTransportation",
+                "Insurance",
+                "InternetAndTelephone",
+                "Legal",
+                "Lodging",
+                "Medical",
+                "Memberships",
+                "OfficeSupplies",
+                "OtherTravel",
+                "Parking",
+                "Political",
+                "ProfessionalServices",
+                "Restaurants",
+                "Retail",
+                "RideshareAndTaxis",
+                "Shipping",
+                "Software",
+                "Taxes",
+                "Utilities",
+                "VehicleExpenses"
+              ],
               "type": "string"
             }
           },
@@ -14716,7 +14798,7 @@
                 "$ref": "#/components/schemas/Dollar"
               },
               {
-                "description": " Requested USD amount. For @card@ requests, optional spending limit. For @limit@ requests,\n the requested new total spending limit when @spendLimitType@ is @cardLimit@, or the requested\n additional budget allocation increase when @spendLimitType@ is @budgets@."
+                "description": " Requested USD amount. For @card@ requests, optional spending limit. For @limit@ requests,\n the requested new total spending limit when @spendLimitType@ is @cardLimit@, or the requested\n additional budget allocation increase when @spendLimitType@ is @budgets@. When\n @extendsTemporaryLimit@ is true, the unchanged amount of the temporary limit being extended."
               }
             ],
             "nullable": true
@@ -14774,6 +14856,11 @@
               }
             ],
             "nullable": true
+          },
+          "extendsTemporaryLimit": {
+            "description": " Whether a @limit@ request asks only to move the last day of the card's current temporary limit,\n keeping its amount. Only @memo@ and @expirationDate@ of such a request can be updated. Omitted on\n @card@ requests.",
+            "nullable": true,
+            "type": "boolean"
           },
           "id": {
             "allOf": [
@@ -15108,13 +15195,13 @@
                 "$ref": "#/components/schemas/Dollar"
               },
               {
-                "description": " Updated positive USD amount. Optional for @card@ requests, where omitting it removes the\n requested spending limit; required for @limit@ requests.\n For @limit@ requests on @cardLimit@-funded cards, this is the requested new total spending\n limit; on @budgets@-funded cards, this is the requested additional budget allocation increase."
+                "description": " Updated positive USD amount. Optional for @card@ requests, where omitting it removes the\n requested spending limit; required for @limit@ requests.\n For @limit@ requests on @cardLimit@-funded cards, this is the requested new total spending\n limit; on @budgets@-funded cards, this is the requested additional budget allocation increase.\n When @extendsTemporaryLimit@ is true, resend the request's current amount."
               }
             ],
             "nullable": true
           },
           "clearExpirationDate": {
-            "description": " When true, clears a previously set expiration date on a temporary limit request. Cannot be\n combined with @expirationDate@.",
+            "description": " When true, clears a previously set expiration date on a temporary limit request. Cannot be\n combined with @expirationDate@, or used when @extendsTemporaryLimit@ is true.",
             "nullable": true,
             "type": "boolean"
           },
@@ -15124,7 +15211,7 @@
                 "$ref": "#/components/schemas/ApiV1SpendRequestDuration"
               },
               {
-                "description": " Updated @permanent@ or @temporary@ duration. Omit to keep the stored duration."
+                "description": " Updated @permanent@ or @temporary@ duration. Omit to keep the stored duration. When\n @extendsTemporaryLimit@ is true, only @temporary@ is accepted."
               }
             ],
             "nullable": true
@@ -15135,7 +15222,7 @@
                 "$ref": "#/components/schemas/Day"
               },
               {
-                "description": " Updated expiration date. Cannot be combined with @clearExpirationDate: true@."
+                "description": " Updated expiration date. Cannot be combined with @clearExpirationDate: true@. When\n @extendsTemporaryLimit@ is true, it must be after the temporary limit's current last day."
               }
             ],
             "nullable": true

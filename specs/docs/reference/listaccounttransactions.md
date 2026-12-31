@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-21T19:31:25.000Z
+updatedAt: 2026-12-30T20:19:51.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -1748,7 +1748,7 @@ Retrieve a paginated list of transactions for a specific account. Supports filte
             "name": "start",
             "required": false,
             "schema": {
-              "description": "Earliest date to filter transactions. If not provided, defaults to 30 days before the current date. Format: YYYY-MM-DD or ISO 8601 string",
+              "description": "Earliest date to filter transactions. If not provided, defaults to 30 days before the current date. Format: YYYY-MM-DD or an ISO 8601 timestamp with Z or a numeric timezone offset such as -05:00 (URL-encode + as %2B in query strings).",
               "type": "string"
             }
           },
@@ -1757,7 +1757,7 @@ Retrieve a paginated list of transactions for a specific account. Supports filte
             "name": "end",
             "required": false,
             "schema": {
-              "description": "Latest date to filter transactions. If not provided, defaults to the current date. Format: YYYY-MM-DD or ISO 8601 string",
+              "description": "Latest date to filter transactions. If not provided, defaults to the current date. Format: YYYY-MM-DD or an ISO 8601 timestamp with Z or a numeric timezone offset such as -05:00 (URL-encode + as %2B in query strings).",
               "type": "string"
             }
           },
@@ -1827,6 +1827,47 @@ Retrieve a paginated list of transactions for a specific account. Supports filte
             "required": false,
             "schema": {
               "description": "Name of mercuryCategory you want to filter on. Merchant Type in the UI.",
+              "enum": [
+                "Other",
+                "Advertising",
+                "Airlines",
+                "AlcoholAndBars",
+                "BooksAndNewspaper",
+                "CarRental",
+                "Charity",
+                "Clothing",
+                "Conferences",
+                "Education",
+                "Electronics",
+                "Entertainment",
+                "FacilitiesExpenses",
+                "Fees",
+                "FoodDelivery",
+                "FuelAndGas",
+                "Gambling",
+                "GovernmentServices",
+                "Grocery",
+                "GroundTransportation",
+                "Insurance",
+                "InternetAndTelephone",
+                "Legal",
+                "Lodging",
+                "Medical",
+                "Memberships",
+                "OfficeSupplies",
+                "OtherTravel",
+                "Parking",
+                "Political",
+                "ProfessionalServices",
+                "Restaurants",
+                "Retail",
+                "RideshareAndTaxis",
+                "Shipping",
+                "Software",
+                "Taxes",
+                "Utilities",
+                "VehicleExpenses"
+              ],
               "type": "string"
             }
           },

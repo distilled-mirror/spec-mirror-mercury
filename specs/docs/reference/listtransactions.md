@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-21T19:31:25.000Z
+updatedAt: 2026-12-30T20:19:51.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -1793,7 +1793,7 @@ Retrieve a paginated list of all transactions across all accounts: the bank tran
             "name": "start",
             "required": false,
             "schema": {
-              "description": "Earliest createdAt date to filter for. If not provided, it defaults to the date of your first transaction. Format: YYYY-MM-DD or an ISO 8601 string. Please note that your Mercury transactions on your Dashboard might have their postedAt date displayed, as opposed to createdAt",
+              "description": "Earliest createdAt date to filter for. If not provided, it defaults to the date of your first transaction. Format: YYYY-MM-DD or an ISO 8601 timestamp with Z or a numeric timezone offset such as -05:00 (URL-encode + as %2B in query strings). Please note that your Mercury transactions on your Dashboard might have their postedAt date displayed, as opposed to createdAt",
               "type": "string"
             }
           },
@@ -1802,7 +1802,7 @@ Retrieve a paginated list of all transactions across all accounts: the bank tran
             "name": "end",
             "required": false,
             "schema": {
-              "description": "Latest createdAt date to filter for. If it’s not provided, it defaults to current day. Format: YYYY-MM-DD or an ISO 8601 string. Please note that your Mercury transactions on your Dashboard might have their postedAt date displayed, as opposed to createdAt",
+              "description": "Latest createdAt date to filter for. If it’s not provided, it defaults to current day. Format: YYYY-MM-DD or an ISO 8601 timestamp with Z or a numeric timezone offset such as -05:00 (URL-encode + as %2B in query strings). Please note that your Mercury transactions on your Dashboard might have their postedAt date displayed, as opposed to createdAt",
               "type": "string"
             }
           },
@@ -1811,7 +1811,7 @@ Retrieve a paginated list of all transactions across all accounts: the bank tran
             "name": "postedStart",
             "required": false,
             "schema": {
-              "description": "Earliest postedAt date to filter for. Format: YYYY-MM-DD or an ISO 8601 string",
+              "description": "Earliest postedAt date to filter for. Format: YYYY-MM-DD or an ISO 8601 timestamp with Z or a numeric timezone offset such as -05:00 (URL-encode + as %2B in query strings).",
               "type": "string"
             }
           },
@@ -1820,7 +1820,7 @@ Retrieve a paginated list of all transactions across all accounts: the bank tran
             "name": "postedEnd",
             "required": false,
             "schema": {
-              "description": "Latest postedAt date to filter for. Format: YYYY-MM-DD or an ISO 8601 string",
+              "description": "Latest postedAt date to filter for. Format: YYYY-MM-DD or an ISO 8601 timestamp with Z or a numeric timezone offset such as -05:00 (URL-encode + as %2B in query strings).",
               "type": "string"
             }
           },
@@ -1853,6 +1853,47 @@ Retrieve a paginated list of all transactions across all accounts: the bank tran
             "required": false,
             "schema": {
               "description": "Name of mercuryCategory you want to filter on. Merchant Type in the UI.",
+              "enum": [
+                "Other",
+                "Advertising",
+                "Airlines",
+                "AlcoholAndBars",
+                "BooksAndNewspaper",
+                "CarRental",
+                "Charity",
+                "Clothing",
+                "Conferences",
+                "Education",
+                "Electronics",
+                "Entertainment",
+                "FacilitiesExpenses",
+                "Fees",
+                "FoodDelivery",
+                "FuelAndGas",
+                "Gambling",
+                "GovernmentServices",
+                "Grocery",
+                "GroundTransportation",
+                "Insurance",
+                "InternetAndTelephone",
+                "Legal",
+                "Lodging",
+                "Medical",
+                "Memberships",
+                "OfficeSupplies",
+                "OtherTravel",
+                "Parking",
+                "Political",
+                "ProfessionalServices",
+                "Restaurants",
+                "Retail",
+                "RideshareAndTaxis",
+                "Shipping",
+                "Software",
+                "Taxes",
+                "Utilities",
+                "VehicleExpenses"
+              ],
               "type": "string"
             }
           },

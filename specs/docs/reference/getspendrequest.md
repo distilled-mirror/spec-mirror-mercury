@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-23T00:20:57.000Z
+updatedAt: 2026-12-30T22:16:43.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -46,7 +46,7 @@ Retrieve details of a specific spend request (card request or limit increase req
                 "$ref": "#/components/schemas/Dollar"
               },
               {
-                "description": " Requested USD amount. For @card@ requests, optional spending limit. For @limit@ requests,\n the requested new total spending limit when @spendLimitType@ is @cardLimit@, or the requested\n additional budget allocation increase when @spendLimitType@ is @budgets@."
+                "description": " Requested USD amount. For @card@ requests, optional spending limit. For @limit@ requests,\n the requested new total spending limit when @spendLimitType@ is @cardLimit@, or the requested\n additional budget allocation increase when @spendLimitType@ is @budgets@. When\n @extendsTemporaryLimit@ is true, the unchanged amount of the temporary limit being extended."
               }
             ],
             "nullable": true
@@ -104,6 +104,11 @@ Retrieve details of a specific spend request (card request or limit increase req
               }
             ],
             "nullable": true
+          },
+          "extendsTemporaryLimit": {
+            "description": " Whether a @limit@ request asks only to move the last day of the card's current temporary limit,\n keeping its amount. Only @memo@ and @expirationDate@ of such a request can be updated. Omitted on\n @card@ requests.",
+            "nullable": true,
+            "type": "boolean"
           },
           "id": {
             "allOf": [

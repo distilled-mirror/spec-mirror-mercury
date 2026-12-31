@@ -1,12 +1,12 @@
 ---
-updatedAt: 2026-12-23T00:20:57.000Z
+updatedAt: 2026-12-30T22:16:43.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
 
 # Update a spend request
 
-Update the mutable fields of a pending spend request. Only pending requests can be edited. Omitting `duration` keeps the stored duration. For card requests, resend `amount` to keep the requested spending limit; omitting `amount` or sending `null` clears the stored limit. For limit requests, `amount` is required and is the requested new total spending limit on `cardLimit`-funded cards or the requested additional budget allocation increase on `budgets`-funded cards.
+Update the mutable fields of a pending spend request. Only pending requests can be edited. Omitting `duration` keeps the stored duration. For card requests, resend `amount` to keep the requested spending limit; omitting `amount` or sending `null` clears the stored limit. For limit requests, `amount` is required and is the requested new total spending limit on `cardLimit`-funded cards or the requested additional budget allocation increase on `budgets`-funded cards. When `extendsTemporaryLimit` is true, the request asks only for more time on the card's temporary limit: only `memo` and `expirationDate` can change, so resend the current `amount`.
 
 # OpenAPI definition
 
@@ -46,7 +46,7 @@ Update the mutable fields of a pending spend request. Only pending requests can 
                 "$ref": "#/components/schemas/Dollar"
               },
               {
-                "description": " Requested USD amount. For @card@ requests, optional spending limit. For @limit@ requests,\n the requested new total spending limit when @spendLimitType@ is @cardLimit@, or the requested\n additional budget allocation increase when @spendLimitType@ is @budgets@."
+                "description": " Requested USD amount. For @card@ requests, optional spending limit. For @limit@ requests,\n the requested new total spending limit when @spendLimitType@ is @cardLimit@, or the requested\n additional budget allocation increase when @spendLimitType@ is @budgets@. When\n @extendsTemporaryLimit@ is true, the unchanged amount of the temporary limit being extended."
               }
             ],
             "nullable": true
@@ -104,6 +104,11 @@ Update the mutable fields of a pending spend request. Only pending requests can 
               }
             ],
             "nullable": true
+          },
+          "extendsTemporaryLimit": {
+            "description": " Whether a @limit@ request asks only to move the last day of the card's current temporary limit,\n keeping its amount. Only @memo@ and @expirationDate@ of such a request can be updated. Omitted on\n @card@ requests.",
+            "nullable": true,
+            "type": "boolean"
           },
           "id": {
             "allOf": [
@@ -237,13 +242,13 @@ Update the mutable fields of a pending spend request. Only pending requests can 
                 "$ref": "#/components/schemas/Dollar"
               },
               {
-                "description": " Updated positive USD amount. Optional for @card@ requests, where omitting it removes the\n requested spending limit; required for @limit@ requests.\n For @limit@ requests on @cardLimit@-funded cards, this is the requested new total spending\n limit; on @budgets@-funded cards, this is the requested additional budget allocation increase."
+                "description": " Updated positive USD amount. Optional for @card@ requests, where omitting it removes the\n requested spending limit; required for @limit@ requests.\n For @limit@ requests on @cardLimit@-funded cards, this is the requested new total spending\n limit; on @budgets@-funded cards, this is the requested additional budget allocation increase.\n When @extendsTemporaryLimit@ is true, resend the request's current amount."
               }
             ],
             "nullable": true
           },
           "clearExpirationDate": {
-            "description": " When true, clears a previously set expiration date on a temporary limit request. Cannot be\n combined with @expirationDate@.",
+            "description": " When true, clears a previously set expiration date on a temporary limit request. Cannot be\n combined with @expirationDate@, or used when @extendsTemporaryLimit@ is true.",
             "nullable": true,
             "type": "boolean"
           },
@@ -253,7 +258,7 @@ Update the mutable fields of a pending spend request. Only pending requests can 
                 "$ref": "#/components/schemas/ApiV1SpendRequestDuration"
               },
               {
-                "description": " Updated @permanent@ or @temporary@ duration. Omit to keep the stored duration."
+                "description": " Updated @permanent@ or @temporary@ duration. Omit to keep the stored duration. When\n @extendsTemporaryLimit@ is true, only @temporary@ is accepted."
               }
             ],
             "nullable": true
@@ -264,7 +269,7 @@ Update the mutable fields of a pending spend request. Only pending requests can 
                 "$ref": "#/components/schemas/Day"
               },
               {
-                "description": " Updated expiration date. Cannot be combined with @clearExpirationDate: true@."
+                "description": " Updated expiration date. Cannot be combined with @clearExpirationDate: true@. When\n @extendsTemporaryLimit@ is true, it must be after the temporary limit's current last day."
               }
             ],
             "nullable": true
@@ -348,7 +353,7 @@ Update the mutable fields of a pending spend request. Only pending requests can 
   "paths": {
     "/spend/spend-requests/{spendRequestId}": {
       "post": {
-        "description": "Update the mutable fields of a pending spend request. Only pending requests can be edited. Omitting `duration` keeps the stored duration. For card requests, resend `amount` to keep the requested spending limit; omitting `amount` or sending `null` clears the stored limit. For limit requests, `amount` is required and is the requested new total spending limit on `cardLimit`-funded cards or the requested additional budget allocation increase on `budgets`-funded cards.",
+        "description": "Update the mutable fields of a pending spend request. Only pending requests can be edited. Omitting `duration` keeps the stored duration. For card requests, resend `amount` to keep the requested spending limit; omitting `amount` or sending `null` clears the stored limit. For limit requests, `amount` is required and is the requested new total spending limit on `cardLimit`-funded cards or the requested additional budget allocation increase on `budgets`-funded cards. When `extendsTemporaryLimit` is true, the request asks only for more time on the card's temporary limit: only `memo` and `expirationDate` can change, so resend the current `amount`.",
         "operationId": "updateSpendRequest",
         "parameters": [
           {
@@ -397,7 +402,7 @@ Update the mutable fields of a pending spend request. Only pending requests can 
             "description": "`spendRequestId` not found"
           },
           "409": {
-            "description": "The spend request is no longer pending, is held by an in-progress approval, or targets a shared budget (do not retry); or another request with the same `Idempotency-Key` is still in flight or did not cache its response (retry with the same key while in flight; if the earlier attempt failed with a server error or timed out, check the original request's outcome before retrying with a new key, because the write may have committed)."
+            "description": "The spend request is no longer pending, is held by an in-progress approval, targets a shared budget, or extends a temporary limit that has changed or can't be extended (do not retry); or another request with the same `Idempotency-Key` is still in flight or did not cache its response (retry with the same key while in flight; if the earlier attempt failed with a server error or timed out, check the original request's outcome before retrying with a new key, because the write may have committed)."
           },
           "422": {
             "description": "The requested limit is not greater than the card's current limit or exceeds the maximum storable amount, or the Idempotency-Key was reused with a different request payload or user."
