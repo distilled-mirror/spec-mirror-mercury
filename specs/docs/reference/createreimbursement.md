@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-29T19:24:10.000Z
+updatedAt: 2027-01-01T00:33:20.000Z
 agentTools:
   projectIndex: https://docs.mercury.com/llms.txt
 ---
@@ -29,7 +29,6 @@ To attach receipts, request an upload URL for each file with createAttachmentUpl
             "items": {
               "$ref": "#/components/schemas/AttachmentId"
             },
-            "nullable": true,
             "type": "array"
           },
           "categoryId": {

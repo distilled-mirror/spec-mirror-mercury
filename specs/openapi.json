@@ -14035,7 +14035,6 @@
             "items": {
               "$ref": "#/components/schemas/AttachmentId"
             },
-            "nullable": true,
             "type": "array"
           },
           "categoryId": {
